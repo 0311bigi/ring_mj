@@ -1133,14 +1133,16 @@
                 setEditingTx(null); 
                 const defaultAccId = viewingAccount ? viewingAccount.id : (accounts.length > 0 ? accounts[0].id : '');
                 setTxForm({ 
-                    ...txForm, 
-                    type, 
+                    ...txForm,
+					type, 
                     category: categories[type] && categories[type].length > 0 ? categories[type][0].name : '', 
                     subCategory: '', 
                     accountId: defaultAccId, 
+                    toAccountId: '', // ✨ 新增：確實清空目的帳戶
+                    toAmount: '',    // ✨ 新增：徹底消滅幽靈數字
                     amount: '', 
                     note: '', 
-                    date: getLocalToday() 
+                    date: getLocalToday(),
                 }); 
                 setIsAdvanceSplit(false); 
                 setIsOffset(false); 
