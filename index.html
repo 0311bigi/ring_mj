@@ -220,9 +220,18 @@
 
         /* 手機牌桌遠距閱讀字體加大 */
         @media (max-width: 768px) {
-            .text-\[11px\] { font-size: 12.5px !important; }
-            .text-xs { font-size: 13.5px !important; line-height: 1.4 !important; }
-            .text-sm { font-size: 15px !important; line-height: 1.45 !important; }
+            :root { font-size: 17.5px; }
+            .text-\[9px\] { font-size: 11px !important; }
+            .text-\[10px\] { font-size: 12.5px !important; }
+            .text-\[11px\] { font-size: 13.5px !important; }
+            .text-xs { font-size: 14.5px !important; line-height: 1.45 !important; }
+            .text-sm { font-size: 16px !important; line-height: 1.45 !important; }
+            .text-base { font-size: 17.5px !important; line-height: 1.5 !important; }
+            .text-lg { font-size: 19.5px !important; }
+        }
+        @media (max-width: 390px) {
+            #view-lobby .tech-pill,
+            #view-game .sticky .tech-pill { font-size: 13px !important; }
         }
         .safe-pt { padding-top: max(0.875rem, env(safe-area-inset-top)); }
         .safe-pb { padding-bottom: max(1rem, env(safe-area-inset-bottom)); }
@@ -1555,7 +1564,7 @@
                         <div class="w-full py-2.5 pb-4 px-1 tech-subcard flex flex-col items-center justify-center relative overflow-hidden group-hover:border-cyan-400 transition active:scale-95">
                             ${buildTechAvatarHtml(currentPlayer.charAt(0), i, 'w-11 h-11 text-lg mb-1.5')}
                             <select onchange="updateLobbyPlayer(this, ${i})" class="absolute inset-0 opacity-0 cursor-pointer w-full h-full text-center z-20">${options}</select>
-                            <span class="text-xs font-black text-main pointer-events-none player-name-display truncate max-w-[92%] leading-tight">${escapeHtml(currentPlayer)}</span>
+                            <span class="text-sm font-black text-main pointer-events-none player-name-display truncate max-w-[94%] leading-tight">${escapeHtml(currentPlayer)}</span>
                             <i class="fa-solid fa-caret-down text-[10px] text-cyan-accent opacity-60 absolute bottom-0.5"></i>
                         </div>
                     </div>
