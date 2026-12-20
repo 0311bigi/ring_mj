@@ -1,0 +1,21 @@
+{
+  "name": "麻將",
+  "short_name": "麻將",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#060b14",
+  "theme_color": "#060b14",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "cute_mj.png",
+      "sizes": "1024x1024",
+      "type": "image/png"
+    },
+    {
+      "src": "cute_mj.png",
+      "sizes": "1024x1024",
+      "type": "image/png"
+    }
+  ]
+}

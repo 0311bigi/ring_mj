@@ -1,0 +1,3032 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>188之戰 // 戰績分析終端</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&family=Orbitron:wght@600;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#060b14" id="meta-theme-color">
+    <link rel="icon" href="cute_mj.png">
+    <link rel="apple-touch-icon" href="cute_mj.png">
+    <script>
+        try {
+            if (localStorage.getItem('ring_mj_tech_theme') === 'light') {
+                document.documentElement.classList.add('light-tech');
+                var mt = document.getElementById('meta-theme-color');
+                if (mt) mt.setAttribute('content', '#eef4fa');
+            }
+        } catch (e) {}
+    </script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans TC"', 'sans-serif'],
+                        tech: ['"Orbitron"', '"Noto Sans TC"', 'sans-serif']
+                    },
+                    colors: {
+                        cyber: {
+                            bg: '#060b14',
+                            surface: '#0e172a',
+                            panel: '#131f38',
+                            cyan: '#22d3ee',
+                            blue: '#3b82f6',
+                            amber: '#f59e0b',
+                            win: '#fb7185',
+                            lose: '#34d399'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root {
+            color-scheme: dark;
+            font-size: 16px;
+            --bg-main: #060b14;
+            --bg-surface: rgba(14, 23, 42, 0.86);
+            --bg-surface-solid: #0f192e;
+            --bg-elevated: rgba(20, 33, 58, 0.92);
+            --bg-input: #081020;
+            --border-subtle: rgba(34, 211, 238, 0.22);
+            --border-strong: rgba(34, 211, 238, 0.5);
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --accent-cyan: #22d3ee;
+            --accent-glow: rgba(34, 211, 238, 0.22);
+        }
+
+        html.light-tech {
+            color-scheme: light;
+            --bg-main: #eef4fa;
+            --bg-surface: rgba(255, 255, 255, 0.9);
+            --bg-surface-solid: #ffffff;
+            --bg-elevated: #f1f6fc;
+            --bg-input: #f8fbff;
+            --border-subtle: rgba(14, 116, 144, 0.2);
+            --border-strong: rgba(2, 132, 199, 0.45);
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #64748b;
+            --accent-cyan: #0284c7;
+            --accent-glow: rgba(2, 132, 199, 0.16);
+        }
+
+        select option,
+        select optgroup {
+            background-color: var(--bg-surface-solid);
+            color: var(--text-primary);
+        }
+
+        @media (max-width: 768px) {
+            .text-\[10px\] { font-size: 11.5px !important; }
+            .text-\[11px\] { font-size: 12.5px !important; }
+            .text-\[9px\] { font-size: 10.5px !important; }
+            .text-xs { font-size: 13.5px !important; line-height: 1.4 !important; }
+            .text-sm { font-size: 15px !important; line-height: 1.45 !important; }
+            .text-base { font-size: 16.5px !important; }
+            .calendar-day span { font-size: 15px !important; }
+            body.px-4 { padding-left: 12px !important; padding-right: 12px !important; }
+        }
+
+        body {
+            background-color: var(--bg-main);
+            background-image:
+                radial-gradient(circle at 50% -10%, rgba(34, 211, 238, 0.16), transparent 50%),
+                radial-gradient(circle at 85% 90%, rgba(59, 130, 246, 0.12), transparent 45%),
+                linear-gradient(rgba(34, 211, 238, 0.055) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(34, 211, 238, 0.055) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 26px 26px, 26px 26px;
+            background-attachment: fixed;
+            color: var(--text-primary);
+            -webkit-tap-highlight-color: transparent;
+            font-family: 'Noto Sans TC', sans-serif;
+            overflow-x: hidden;
+            width: 100%;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        html.light-tech body {
+            background-image:
+                radial-gradient(circle at 50% -10%, rgba(2, 132, 199, 0.12), transparent 50%),
+                linear-gradient(rgba(2, 132, 199, 0.06) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(2, 132, 199, 0.06) 1px, transparent 1px);
+            background-size: 100% 100%, 26px 26px, 26px 26px;
+        }
+
+        .tech-card {
+            background: var(--bg-surface);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-radius: 1.5rem;
+            border: 1px solid var(--border-subtle);
+            box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+        }
+        html.light-tech .tech-card {
+            box-shadow: 0 10px 28px -8px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+        }
+
+        .tech-subcard {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-subtle);
+            border-radius: 1.15rem;
+        }
+
+        .tech-modal {
+            background: var(--bg-surface-solid);
+            border: 1px solid var(--border-strong);
+            box-shadow: 0 0 40px -8px var(--accent-glow), 0 24px 48px -12px rgba(0, 0, 0, 0.72);
+        }
+
+        .neon-line {
+            background: linear-gradient(90deg, transparent, #22d3ee 25%, #3b82f6 75%, transparent);
+        }
+
+        .btn-push { transition: transform 0.12s ease, filter 0.15s ease, box-shadow 0.15s ease; }
+        .btn-push:active { transform: scale(0.97); }
+
+        .btn-cyber-primary {
+            background: linear-gradient(135deg, #06b6d4 0%, #2563eb 100%);
+            color: #ffffff;
+            border: 1px solid rgba(103, 232, 249, 0.55);
+            box-shadow: 0 8px 24px -6px rgba(6, 182, 212, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+        }
+        .btn-cyber-primary:hover { filter: brightness(1.08); }
+
+        .input-box {
+            background: var(--bg-input);
+            border: 1.5px solid var(--border-subtle);
+            border-radius: 0.9rem;
+            font-weight: 700;
+            transition: all 0.2s;
+            color: var(--text-primary);
+        }
+        .input-box:focus {
+            border-color: var(--accent-cyan);
+            outline: none;
+            box-shadow: 0 0 0 3px var(--accent-glow);
+        }
+
+        .tech-pill {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-primary);
+        }
+
+        .tech-divider { border-color: var(--border-subtle); }
+        .text-main { color: var(--text-primary); }
+        .text-sub { color: var(--text-secondary); }
+        .text-dim { color: var(--text-muted); }
+        .text-cyan-accent { color: var(--accent-cyan); }
+
+        .text-score-win { color: #fb7185; }
+        .text-score-lose { color: #34d399; }
+        html.light-tech .text-score-win { color: #e11d48; }
+        html.light-tech .text-score-lose { color: #059669; }
+
+        .tab-btn { transition: all 0.2s; color: var(--text-secondary); }
+        .tab-btn:hover { color: var(--text-primary); }
+        .tab-btn.active {
+            background: linear-gradient(135deg, #06b6d4 0%, #2563eb 100%);
+            color: #ffffff !important;
+            box-shadow: 0 4px 14px -2px rgba(6, 182, 212, 0.5);
+        }
+
+        .rule-filter-pill { transition: all 0.18s; }
+        .rule-filter-pill.is-active {
+            background: linear-gradient(135deg, #06b6d4 0%, #2563eb 100%);
+            color: #ffffff;
+            border: 1px solid rgba(103, 232, 249, 0.6);
+        }
+        .rule-filter-pill.is-inactive {
+            background: var(--bg-elevated);
+            color: var(--text-secondary);
+            border: 1px solid var(--border-subtle);
+        }
+
+        .rule-cat-opt { transition: all 0.18s; }
+        .rule-cat-opt.is-selected {
+            background: rgba(6, 182, 212, 0.2);
+            border-color: #22d3ee;
+            color: var(--accent-cyan);
+        }
+        .rule-cat-opt.is-unselected {
+            background: var(--bg-elevated);
+            border-color: var(--border-subtle);
+            color: var(--text-secondary);
+        }
+
+        .rule-note {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-subtle);
+            border-radius: 1.2rem;
+            transition: transform 0.15s ease, border-color 0.2s ease;
+        }
+        .rule-note.is-pinned {
+            border-color: rgba(245, 158, 11, 0.65);
+            box-shadow: 0 0 18px -6px rgba(245, 158, 11, 0.35);
+        }
+
+        /* 日曆樣式 */
+        .calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+        .calendar-day {
+            aspect-ratio: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-radius: 0.7rem;
+            font-weight: 800;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.18s;
+            border: 1px solid transparent;
+            color: var(--text-secondary);
+        }
+        .calendar-day:hover { background-color: rgba(34, 211, 238, 0.12); color: var(--text-primary); z-index: 10; }
+        .calendar-day.has-game {
+            background-color: rgba(34, 211, 238, 0.14);
+            color: var(--accent-cyan);
+            border-color: rgba(34, 211, 238, 0.42);
+        }
+        .calendar-day.selected {
+            background: linear-gradient(135deg, #06b6d4 0%, #2563eb 100%) !important;
+            color: #ffffff !important;
+            box-shadow: 0 0 16px rgba(34, 211, 238, 0.5);
+            transform: translateY(-1px);
+            border-color: rgba(165, 243, 252, 0.8);
+            z-index: 20;
+        }
+        .calendar-day.empty { pointer-events: none; background: transparent; border-color: transparent; }
+
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .tabular-nums { font-variant-numeric: tabular-nums; }
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type="number"] {
+            -moz-appearance: textfield;
+            appearance: textfield;
+        }
+        .modal-enter { animation: slideUp 0.26s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+        @keyframes slideUp { from { transform: translateY(36px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+        .animate-fade-in { animation: fadeIn 0.35s ease-out forwards; }
+        @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        @keyframes spinReverse { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+        .ring-spin { animation: spinSlow 4s linear infinite; }
+        .ring-spin-rev { animation: spinReverse 6s linear infinite; }
+        @keyframes toastIn { from { transform: translateY(24px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        @keyframes toastOut { from { transform: translateY(0); opacity: 1; } to { transform: translateY(16px); opacity: 0; } }
+        .toast-enter { animation: toastIn 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+        .toast-exit { animation: toastOut 0.2s ease-in forwards; }
+
+        .safe-pt { padding-top: max(1rem, env(safe-area-inset-top)); }
+        .safe-pb { padding-bottom: max(5rem, env(safe-area-inset-bottom)); }
+        .safe-sheet-pb { padding-bottom: max(2.25rem, calc(env(safe-area-inset-bottom) + 1rem)); }
+
+        /* 淺色科技模式覆寫深色 utility 色階 */
+        html.light-tech .bg-slate-800\/80,
+        html.light-tech .bg-slate-800 { background-color: #e2e8f0 !important; color: #334155 !important; }
+        html.light-tech .text-amber-300 { color: #b45309 !important; }
+        html.light-tech .text-amber-200 { color: #92400e !important; }
+        html.light-tech .text-cyan-300 { color: #0369a1 !important; }
+        html.light-tech .text-cyan-200 { color: #0284c7 !important; }
+        html.light-tech .text-emerald-300 { color: #047857 !important; }
+        html.light-tech .text-purple-300 { color: #6d28d9 !important; }
+        html.light-tech .text-sky-300 { color: #0369a1 !important; }
+        html.light-tech .text-orange-300 { color: #c2410c !important; }
+        html.light-tech .text-pink-300 { color: #be185d !important; }
+        html.light-tech .bg-amber-500\/15 { background-color: #fef3c7 !important; border-color: #fcd34d !important; }
+        html.light-tech .bg-emerald-500\/15 { background-color: #d1fae5 !important; border-color: #6ee7b7 !important; }
+        html.light-tech .bg-sky-500\/15 { background-color: #e0f2fe !important; border-color: #7dd3fc !important; }
+        html.light-tech .bg-purple-500\/20,
+        html.light-tech .bg-purple-500\/15 { background-color: #ede9fe !important; border-color: #a78bfa !important; }
+        html.light-tech .bg-orange-500\/15 { background-color: #ffedd5 !important; border-color: #fdba74 !important; }
+        html.light-tech .bg-rose-500\/15,
+        html.light-tech .bg-rose-500\/20 { background-color: #ffe4e6 !important; border-color: #fda4af !important; }
+        html.light-tech .bg-cyan-500\/10,
+        html.light-tech .bg-cyan-500\/15 { background-color: #e0f2fe !important; border-color: #7dd3fc !important; }
+        html.light-tech .bg-indigo-500\/15 { background-color: #e0e7ff !important; border-color: #a5b4fc !important; }
+        html.light-tech .bg-teal-500\/15 { background-color: #ccfbf1 !important; border-color: #5eead4 !important; }
+        html.light-tech .bg-pink-500\/15 { background-color: #fce7f3 !important; border-color: #f9a8d4 !important; }
+        html.light-tech .calendar-day.has-game { background-color: #e0f2fe; color: #0369a1; border-color: #38bdf8; }
+    </style>
+</head>
+<body class="safe-pt safe-pb px-4 min-h-screen">
+
+    <!-- Toast 輕提示 -->
+    <div id="toast-container" class="fixed bottom-8 left-1/2 -translate-x-1/2 z-[100] pointer-events-none w-[90%] max-w-sm flex flex-col items-center gap-2"></div>
+
+    <!-- 讀取遮罩（科技掃描核心） -->
+    <div id="loading-overlay" class="fixed inset-0 z-[60] bg-[#060b14]/90 backdrop-blur-md flex flex-col items-center justify-center hidden">
+        <div class="relative w-28 h-28 flex items-center justify-center mb-6">
+            <div class="absolute inset-0 rounded-full border-2 border-dashed border-cyan-400/60 ring-spin"></div>
+            <div class="absolute inset-2.5 rounded-full border-2 border-t-blue-500 border-r-cyan-400 border-b-transparent border-l-transparent ring-spin-rev"></div>
+            <div class="w-16 h-16 rounded-2xl bg-slate-900/90 border border-cyan-400/50 shadow-[0_0_24px_rgba(34,211,238,0.4)] flex items-center justify-center">
+                <span class="text-4xl">🀄</span>
+            </div>
+        </div>
+        <h3 class="font-tech text-2xl font-black text-cyan-300 tracking-[0.2em]">DATA SYNCING</h3>
+        <p class="text-slate-300 text-sm font-bold mt-2 animate-pulse bg-cyan-500/15 border border-cyan-400/30 px-5 py-1.5 rounded-full">雲端戰績載入中...</p>
+    </div>
+
+    <!-- 頂部 HUD 標頭 -->
+    <div class="w-full max-w-lg mx-auto flex justify-between items-center gap-2 mb-5 relative z-10">
+        <div class="min-w-0">
+            <div class="font-tech text-[10px] tracking-[0.22em] text-cyan-accent font-bold uppercase">ANALYTICS HUD</div>
+            <div class="flex items-center gap-2">
+                <h1 class="text-2xl sm:text-3xl font-black tracking-wide bg-gradient-to-r from-cyan-400 via-sky-300 to-blue-400 bg-clip-text text-transparent whitespace-nowrap">戰績排行榜</h1>
+            </div>
+            <p class="text-[11px] font-bold text-sub mt-0.5 whitespace-nowrap" id="last-update">資料讀取中...</p>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" onclick="toggleThemeMode()" aria-label="切換日夜間科技模式" title="切換深淺科技模式" class="tech-pill w-9 h-9 rounded-xl text-sm font-black hover:border-cyan-400 transition active:scale-95 flex items-center justify-center">
+                <span class="theme-toggle-icon">☀️</span>
+            </button>
+            <button type="button" onclick="manualRefreshStats()" id="btn-manual-sync" aria-label="重新整理雲端資料" title="手動同步最新戰績" class="tech-pill w-9 h-9 rounded-xl text-sm font-black hover:border-cyan-400 transition active:scale-95 flex items-center justify-center">
+                <i id="manual-sync-icon" class="fa-solid fa-rotate text-cyan-accent"></i>
+            </button>
+            <button type="button" onclick="openChipCalcModal()" aria-label="籌碼計算機" title="籌碼計算機" class="tech-pill w-9 h-9 rounded-xl text-base font-black hover:border-cyan-400 transition active:scale-95 flex items-center justify-center">
+                <span>🪙</span>
+            </button>
+            <a id="back-home-btn" href="index.html" class="tech-pill px-3 py-2 rounded-xl text-xs sm:text-sm font-black hover:border-cyan-400 transition active:scale-95 flex items-center gap-1.5 whitespace-nowrap no-underline">
+                <i class="fa-solid fa-house text-cyan-accent"></i><span>大廳</span>
+            </a>
+        </div>
+    </div>
+
+    <div class="w-full max-w-lg mx-auto relative z-20">
+
+        <!-- 五大主分頁導覽列 -->
+        <div class="tech-card p-1.5 rounded-2xl grid grid-cols-5 gap-1 mb-4">
+            <button type="button" onclick="switchTab('overview')" id="btn-overview" class="tab-btn active py-2.5 rounded-xl text-xs sm:text-sm font-black whitespace-nowrap px-1">日曆</button>
+            <button type="button" onclick="switchTab('ranking')" id="btn-ranking" class="tab-btn py-2.5 rounded-xl text-xs sm:text-sm font-black whitespace-nowrap px-1">風雲榜</button>
+            <button type="button" onclick="switchTab('achievement')" id="btn-achievement" class="tab-btn py-2.5 rounded-xl text-xs sm:text-sm font-black whitespace-nowrap px-1">成就</button>
+            <button type="button" onclick="switchTab('rules')" id="btn-rules" class="tab-btn py-2.5 rounded-xl text-xs sm:text-sm font-black whitespace-nowrap px-1">📌規則</button>
+            <button type="button" onclick="switchTab('guestbook')" id="btn-guestbook" class="tab-btn py-2.5 rounded-xl text-xs sm:text-sm font-black whitespace-nowrap px-1">留言</button>
+        </div>
+
+        <!-- ==================== Tab 1: 戰況日曆 (Overview) ==================== -->
+        <div id="tab-overview" class="space-y-4 animate-fade-in">
+
+            <!-- 今日雀運卡 -->
+            <div id="fortune-card" class="rounded-[1.5rem] p-4 bg-gradient-to-br from-slate-900 via-cyan-950 to-blue-950 text-white relative overflow-hidden border border-cyan-400/40 shadow-[0_12px_30px_-8px_rgba(6,182,212,0.35)] transition-all duration-300">
+                <div class="neon-line h-[2px] w-full absolute top-0 left-0 right-0"></div>
+                <div class="relative z-10">
+                    <div class="flex items-center justify-between gap-2 mb-2.5">
+                        <h3 class="font-black text-xs flex items-center gap-1.5 min-w-0">
+                            <i class="fa-solid fa-sparkles text-cyan-300 shrink-0"></i>
+                            <span class="whitespace-nowrap">今日雀運預測</span>
+                            <span id="fortune-tier" class="bg-cyan-400/20 border border-cyan-300/40 text-cyan-200 px-2 py-0.5 rounded-full text-[10px] font-tech tracking-wider whitespace-nowrap">ORACLE</span>
+                        </h3>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <button type="button" onclick="copyFortune()" aria-label="複製今日雀運" title="複製今日雀運" class="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 active:scale-95 transition flex items-center justify-center text-xs border border-white/15">
+                                <i class="fa-regular fa-copy"></i>
+                            </button>
+                            <button type="button" onclick="toggleFortuneCollapse()" id="btn-toggle-fortune" class="h-7 px-2.5 rounded-full bg-white/10 hover:bg-white/20 active:scale-95 transition flex items-center gap-1 text-[11px] font-black whitespace-nowrap border border-white/15">
+                                <span id="fortune-toggle-text">收合</span>
+                                <i id="fortune-toggle-chevron" class="fa-solid fa-chevron-up text-[9px] transition-transform"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 收合精簡條 -->
+                    <div id="fortune-collapsed-bar" onclick="toggleFortuneCollapse()" class="hidden cursor-pointer bg-black/25 hover:bg-black/35 rounded-xl px-3 py-2 flex items-center justify-between gap-2 transition border border-white/10">
+                        <div class="text-xs font-black truncate" id="fortune-collapsed-summary">⚡ 今日運勢已收合，點此展開</div>
+                        <span class="text-[11px] font-bold text-cyan-300 whitespace-nowrap shrink-0">展開詳情</span>
+                    </div>
+
+                    <!-- 展開內容 -->
+                    <div id="fortune-expanded-body">
+                        <div class="flex items-center gap-3.5">
+                            <div class="text-3xl bg-white/10 border border-cyan-300/30 w-14 h-14 rounded-2xl flex items-center justify-center backdrop-blur-sm shrink-0" id="fortune-icon">🀄</div>
+                            <div class="min-w-0 flex-1">
+                                <div class="flex items-center gap-2">
+                                    <div class="font-black text-2xl tracking-wide truncate" id="fortune-text">載入中...</div>
+                                    <span id="fortune-stars" class="text-xs text-amber-300 tracking-tighter shrink-0"></span>
+                                </div>
+                                <div class="text-xs sm:text-sm font-bold text-slate-200 mt-0.5 leading-snug" id="fortune-desc">...</div>
+                            </div>
+                        </div>
+
+                        <!-- 宜 / 忌 -->
+                        <div class="mt-3 bg-white/10 border border-white/10 rounded-xl px-3 py-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs font-bold">
+                            <span class="flex items-center gap-1.5"><span class="bg-emerald-400 text-slate-950 text-[10px] font-black px-1.5 py-0.5 rounded">宜</span><span id="fortune-do">-</span></span>
+                            <span class="flex items-center gap-1.5"><span class="bg-rose-500/80 text-white text-[10px] font-black px-1.5 py-0.5 rounded">忌</span><span id="fortune-dont">-</span></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- KPI 雙卡 -->
+            <div class="grid grid-cols-2 gap-3">
+                <div class="tech-card p-3.5 flex flex-col items-center justify-center relative overflow-hidden">
+                    <div class="neon-line h-[2px] w-full absolute top-0 left-0 right-0 opacity-60"></div>
+                    <span class="text-sub text-xs font-black tracking-wider bg-cyan-500/15 border border-cyan-400/30 text-cyan-accent px-2.5 py-0.5 rounded-full mb-1">2027 總戰局</span>
+                    <span class="font-tech text-3xl font-black text-main tabular-nums" id="stat-total-games">0</span>
+                    <div class="text-[11px] font-tech font-bold text-dim mt-1">SEASON 2027</div>
+                </div>
+                <div class="tech-card p-3.5 flex flex-col items-center justify-center relative overflow-hidden">
+                    <div class="neon-line h-[2px] w-full absolute top-0 left-0 right-0 opacity-60"></div>
+                    <span class="text-emerald-300 text-xs font-black tracking-wider bg-emerald-500/15 border border-emerald-400/35 px-2.5 py-0.5 rounded-full mb-1">開打天數</span>
+                    <span class="font-tech text-3xl font-black text-emerald-300 tabular-nums" id="stat-total-days">0</span>
+                    <div class="text-[11px] font-tech font-bold text-dim mt-1">ACTIVE DAYS</div>
+                </div>
+            </div>
+
+            <!-- 戰況日曆卡片 -->
+            <div class="tech-card p-4 relative overflow-hidden">
+                <div class="neon-line h-[2px] w-full absolute top-0 left-0 right-0 opacity-70"></div>
+                <div class="flex justify-between items-center mb-4 pt-1">
+                    <button type="button" onclick="changeMonth(-1)" class="w-8 h-8 rounded-xl tech-pill text-sub hover:border-cyan-400 hover:text-cyan-accent transition flex items-center justify-center font-bold active:scale-90">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+                    <h3 class="font-black text-lg text-main font-tech tracking-wider" id="calendar-title">2027 / 01</h3>
+                    <button type="button" onclick="changeMonth(1)" class="w-8 h-8 rounded-xl tech-pill text-sub hover:border-cyan-400 hover:text-cyan-accent transition flex items-center justify-center font-bold active:scale-90">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-7 gap-1 mb-2 text-center">
+                    <div class="text-xs font-black text-score-win">日</div>
+                    <div class="text-xs font-black text-dim">一</div>
+                    <div class="text-xs font-black text-dim">二</div>
+                    <div class="text-xs font-black text-dim">三</div>
+                    <div class="text-xs font-black text-dim">四</div>
+                    <div class="text-xs font-black text-dim">五</div>
+                    <div class="text-xs font-black text-cyan-accent">六</div>
+                </div>
+
+                <div id="calendar-body" class="calendar-grid mb-4"></div>
+
+                <!-- 單日詳情面板 -->
+                <div id="day-detail-panel" class="tech-subcard p-4 border-dashed hidden animate-fade-in">
+                    <div class="flex justify-between items-center mb-2.5 border-b tech-divider pb-2">
+                        <h4 class="font-black text-main flex items-center gap-2">
+                            <span id="detail-date" class="text-sm font-tech">10/24 (五)</span>
+                            <span class="bg-cyan-500/20 border border-cyan-400/40 text-cyan-accent text-[10px] px-2 py-0.5 rounded-full">本日有局</span>
+                        </h4>
+                        <span id="detail-total" class="font-black text-xs text-sub font-tech">共 0 局</span>
+                    </div>
+
+                    <div class="flex items-center gap-2 mb-2.5">
+                        <span class="text-xs font-black text-amber-300 bg-amber-500/15 border border-amber-400/35 px-2 py-0.5 rounded-full shrink-0">🏆 大贏家</span>
+                        <span id="detail-winner" class="text-sm font-black text-main truncate">載入中...</span>
+                    </div>
+
+                    <div id="detail-hands" class="flex flex-wrap gap-1 mt-2 mb-3"></div>
+                    <div id="detail-rounds-list" class="space-y-2 mt-2 border-t border-dashed tech-divider pt-2"></div>
+                </div>
+
+                <!-- 無資料面板 -->
+                <div id="day-empty-panel" class="tech-subcard p-6 text-center border-dashed">
+                    <div class="text-2xl opacity-40 mb-1.5">🀄</div>
+                    <p class="text-xs font-bold text-dim">這天系統待命，沒有開局紀錄</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== Tab 2: 風雲榜 (Ranking) ==================== -->
+        <div id="tab-ranking" class="space-y-4 hidden">
+            <!-- Top 3 雀神頒獎台 -->
+            <div id="podium-card" class="tech-card p-4 pb-5 animate-fade-in relative overflow-hidden">
+                <div class="neon-line h-[2px] w-full absolute top-0 left-0 right-0"></div>
+                <div class="flex items-center justify-between mb-3 pt-1">
+                    <h3 class="font-black text-main text-base flex items-center gap-1.5">
+                        <span>👑</span> 雀神榮耀頒獎台
+                    </h3>
+                    <span class="text-[11px] font-tech font-black text-cyan-accent bg-cyan-500/15 px-2.5 py-0.5 rounded-full border border-cyan-400/35">2027 SEASON</span>
+                </div>
+                <div id="podium-container" class="grid grid-cols-3 gap-2 items-end pt-2">
+                    <div class="col-span-3 text-center text-sub py-4 text-sm">正在載入頒獎台...</div>
+                </div>
+            </div>
+
+            <!-- 傳奇單醬（單醬神蹟 & 單醬慘案） -->
+            <div id="legend-records" class="grid grid-cols-2 gap-3 animate-fade-in"></div>
+
+            <!-- 江湖六大稱號王 -->
+            <div class="grid grid-cols-2 gap-3 animate-fade-in">
+                <div class="tech-card p-3.5 flex flex-col items-center text-center">
+                    <div class="text-2xl mb-1">👑</div>
+                    <div class="text-xs font-black text-amber-300 bg-amber-500/15 border border-amber-400/35 px-2.5 py-0.5 rounded-full mb-1">大牌王</div>
+                    <div class="font-black text-main text-sm w-full px-1 break-words leading-tight min-h-[1.5rem] flex items-center justify-center" id="king-big">...</div>
+                    <div class="text-xs text-sub font-tech font-bold tabular-nums" id="king-big-val">0次</div>
+                </div>
+                <div class="tech-card p-3.5 flex flex-col items-center text-center">
+                    <div class="text-2xl mb-1">🔥</div>
+                    <div class="text-xs font-black text-purple-300 bg-purple-500/15 border border-purple-400/35 px-2.5 py-0.5 rounded-full mb-1">連莊王</div>
+                    <div class="font-black text-main text-sm w-full px-1 break-words leading-tight min-h-[1.5rem] flex items-center justify-center" id="king-continuance">...</div>
+                    <div class="text-xs text-sub font-tech font-bold tabular-nums" id="king-continuance-val">0連莊</div>
+                </div>
+                <div class="tech-card p-3.5 flex flex-col items-center text-center">
+                    <div class="text-2xl mb-1">🏦</div>
+                    <div class="text-xs font-black text-emerald-300 bg-emerald-500/15 border border-emerald-400/35 px-2.5 py-0.5 rounded-full mb-1">瑞銀大戶</div>
+                    <div class="font-black text-main text-sm w-full px-1 break-words leading-tight min-h-[1.5rem] flex items-center justify-center" id="king-loan">...</div>
+                    <div class="text-xs text-sub font-tech font-bold tabular-nums" id="king-loan-val">0次</div>
+                </div>
+                <div class="tech-card p-3.5 flex flex-col items-center text-center">
+                    <div class="text-2xl mb-1">🎯</div>
+                    <div class="text-xs font-black text-sky-300 bg-sky-500/15 border border-sky-400/35 px-2.5 py-0.5 rounded-full mb-1">勝率之神</div>
+                    <div class="font-black text-main text-sm w-full px-1 break-words leading-tight min-h-[1.5rem] flex items-center justify-center" id="king-winrate">...</div>
+                    <div class="text-xs text-sub font-tech font-bold tabular-nums" id="king-winrate-val">0%</div>
+                </div>
+                <div class="tech-card p-3.5 flex flex-col items-center text-center">
+                    <div class="text-2xl mb-1">🙀</div>
+                    <div class="text-xs font-black text-orange-300 bg-orange-500/15 border border-orange-400/35 px-2.5 py-0.5 rounded-full mb-1">相公王</div>
+                    <div class="font-black text-main text-sm w-full px-1 break-words leading-tight min-h-[1.5rem] flex items-center justify-center" id="king-penalty">...</div>
+                    <div class="text-xs text-sub font-tech font-bold tabular-nums" id="king-penalty-val">0次</div>
+                </div>
+                <div class="tech-card p-3.5 flex flex-col items-center text-center">
+                    <div class="text-2xl mb-1">🤡</div>
+                    <div class="text-xs font-black text-score-win bg-rose-500/15 border border-rose-400/35 px-2.5 py-0.5 rounded-full mb-1">詐胡王</div>
+                    <div class="font-black text-main text-sm w-full px-1 break-words leading-tight min-h-[1.5rem] flex items-center justify-center" id="king-foul">...</div>
+                    <div class="text-xs text-sub font-tech font-bold tabular-nums" id="king-foul-val">0次</div>
+                </div>
+            </div>
+
+            <!-- 雀神排行榜（支援 3 種排序 + 點擊開啟檔案卡） -->
+            <div class="tech-card p-4 sm:p-5 animate-fade-in">
+                <div class="flex justify-between items-center mb-3">
+                    <h3 class="font-black text-main flex items-center gap-2 text-base">
+                        <i class="fa-solid fa-ranking-star text-cyan-accent"></i> 雀神排行榜
+                    </h3>
+                    <span class="text-xs text-sub font-bold">點擊看個人檔案</span>
+                </div>
+
+                <div class="grid grid-cols-3 gap-1.5 tech-subcard p-1 mb-4">
+                    <button type="button" onclick="setRankSort('total')" id="sort-btn-total" class="rank-sort-btn py-2 rounded-xl text-xs font-black transition btn-cyber-primary">💰 總戰績</button>
+                    <button type="button" onclick="setRankSort('winRate')" id="sort-btn-winRate" class="rank-sort-btn py-2 rounded-xl text-xs font-black transition text-sub hover:text-main">🎯 勝率</button>
+                    <button type="button" onclick="setRankSort('recent')" id="sort-btn-recent" class="rank-sort-btn py-2 rounded-xl text-xs font-black transition text-sub hover:text-main">🔥 近5醬</button>
+                </div>
+
+                <div id="rank-list" class="space-y-2.5">
+                    <div class="text-center text-sub py-6 text-sm">正在分析戰績...</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== Tab 3: 成就殿堂 (Achievement) ==================== -->
+        <div id="tab-achievement" class="space-y-4 hidden">
+            <div class="tech-card p-4 sm:p-5 animate-fade-in relative overflow-hidden">
+                <div class="neon-line h-[2px] w-full absolute top-0 left-0 right-0"></div>
+                <div class="flex items-center justify-between gap-2 mb-3 pt-1">
+                    <div>
+                        <h3 class="font-black text-main text-lg flex items-center gap-1.5">
+                            <i class="fa-solid fa-trophy text-amber-400"></i> 雀壇成就殿堂
+                        </h3>
+                        <p id="ach-summary-sub" class="text-xs font-bold text-sub mt-0.5">計算收集中...</p>
+                    </div>
+                    <div class="text-right shrink-0">
+                        <div id="ach-progress-pct" class="font-tech text-2xl font-black text-cyan-accent tabular-nums leading-none">0%</div>
+                        <div class="text-[11px] font-bold text-dim mt-0.5">圖鑑完成度</div>
+                    </div>
+                </div>
+                <div class="h-2.5 w-full tech-subcard rounded-full overflow-hidden mb-3">
+                    <div id="ach-progress-bar" class="h-full bg-gradient-to-r from-cyan-400 via-blue-500 to-amber-400 rounded-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+                <div class="grid grid-cols-2 gap-2 text-center">
+                    <div class="tech-subcard py-2 px-3">
+                        <div class="text-[11px] font-bold text-sub">全團累計大牌</div>
+                        <div id="ach-total-bighands" class="font-tech text-lg font-black text-cyan-accent tabular-nums">0 次</div>
+                    </div>
+                    <div class="tech-subcard py-2 px-3">
+                        <div class="text-[11px] font-bold text-sub">趣味里程碑</div>
+                        <div id="ach-milestone-progress" class="font-tech text-lg font-black text-amber-300 tabular-nums">0 / 12</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 模式切換：大牌圖鑑 vs 趣味里程碑 -->
+            <div class="tech-card p-1.5 rounded-2xl grid grid-cols-2 gap-1.5">
+                <button type="button" onclick="setAchView('bighands')" id="ach-tab-bighands" class="py-2.5 rounded-xl text-sm font-black transition btn-cyber-primary">🀄 大牌圖鑑</button>
+                <button type="button" onclick="setAchView('milestones')" id="ach-tab-milestones" class="py-2.5 rounded-xl text-sm font-black transition text-sub hover:text-main">🏅 趣味里程碑</button>
+            </div>
+
+            <!-- 大牌圖鑑篩選列 -->
+            <div id="ach-filter-bar" class="flex items-center justify-between gap-2 px-1">
+                <div class="flex gap-1.5">
+                    <button type="button" onclick="setAchFilter('all')" id="ach-filter-all" class="px-3 py-1.5 rounded-full text-xs font-black btn-cyber-primary transition">全部</button>
+                    <button type="button" onclick="setAchFilter('unlocked')" id="ach-filter-unlocked" class="px-3 py-1.5 rounded-full text-xs font-black tech-pill text-sub transition">已解鎖</button>
+                    <button type="button" onclick="setAchFilter('locked')" id="ach-filter-locked" class="px-3 py-1.5 rounded-full text-xs font-black tech-pill text-sub transition">待破蛋</button>
+                </div>
+                <span class="text-xs font-bold text-dim">點名字看檔案</span>
+            </div>
+
+            <div id="achievement-list" class="grid grid-cols-1 gap-3"></div>
+            <div id="milestone-list" class="grid grid-cols-1 gap-3 hidden"></div>
+        </div>
+
+        <!-- ==================== Tab 4: 📌 規則佈告欄 (Rules) ==================== -->
+        <div id="tab-rules" class="hidden space-y-4">
+            <div class="tech-card p-4 sm:p-5 relative overflow-hidden animate-fade-in">
+                <div class="neon-line h-[2px] w-full absolute top-0 left-0 right-0"></div>
+                <div class="flex items-start justify-between gap-2 pt-1 mb-3">
+                    <div class="min-w-0">
+                        <h3 class="font-black text-main text-lg flex items-center gap-1.5">
+                            <span>📌</span><span>牌桌規則佈告欄</span>
+                            <span id="rules-count-badge" class="text-[11px] font-tech font-black bg-cyan-500/15 text-cyan-accent border border-cyan-400/35 px-2 py-0.5 rounded-full tabular-nums">0 條</span>
+                        </h3>
+                        <p class="text-xs font-bold text-sub mt-0.5">全團公約同步記錄，有爭議一秒翻這板！</p>
+                    </div>
+                    <button type="button" onclick="copyAllRules()" title="複製全部規則貼群組" class="tech-pill hover:border-cyan-400 px-2.5 py-1.5 rounded-xl text-xs font-black shrink-0 active:scale-95 transition flex items-center gap-1 whitespace-nowrap">
+                        <i class="fa-regular fa-copy text-cyan-accent"></i><span>複製全部</span>
+                    </button>
+                </div>
+
+                <div class="flex gap-2 mb-3">
+                    <button type="button" onclick="openRuleModal()" class="btn-push flex-1 btn-cyber-primary py-2.5 px-4 rounded-2xl font-black text-sm flex items-center justify-center gap-1.5 whitespace-nowrap">
+                        <i class="fa-solid fa-thumbtack"></i><span>貼上新規則</span>
+                    </button>
+                    <div class="relative flex-1 min-w-0">
+                        <i class="fa-solid fa-magnifying-glass text-dim text-xs absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                        <input type="text" id="rules-search-input" oninput="renderRulesBoard()" placeholder="搜尋規則..." class="w-full h-full input-box pl-8 pr-3 py-2 text-xs">
+                    </div>
+                </div>
+
+                <div id="rules-filter-bar" class="flex flex-wrap gap-1.5">
+                    <button type="button" onclick="setRuleFilter('all')" id="rule-filter-all" class="rule-filter-pill is-active px-2.5 py-1 rounded-full text-xs font-black">全部</button>
+                    <button type="button" onclick="setRuleFilter('scoring')" id="rule-filter-scoring" class="rule-filter-pill is-inactive px-2.5 py-1 rounded-full text-xs font-black">🀄 台數計分</button>
+                    <button type="button" onclick="setRuleFilter('penalty')" id="rule-filter-penalty" class="rule-filter-pill is-inactive px-2.5 py-1 rounded-full text-xs font-black">⚖️ 罰則爭議</button>
+                    <button type="button" onclick="setRuleFilter('chips')" id="rule-filter-chips" class="rule-filter-pill is-inactive px-2.5 py-1 rounded-full text-xs font-black">💰 底台籌碼</button>
+                    <button type="button" onclick="setRuleFilter('table')" id="rule-filter-table" class="rule-filter-pill is-inactive px-2.5 py-1 rounded-full text-xs font-black">⚡ 牌桌公約</button>
+                </div>
+            </div>
+
+            <div class="tech-card p-3.5 sm:p-4">
+                <div id="rules-list" class="space-y-3"></div>
+            </div>
+        </div>
+
+        <!-- ==================== Tab 5: 留言板 (Guestbook) ==================== -->
+        <div id="tab-guestbook" class="hidden space-y-4">
+            <div class="tech-card p-5 relative overflow-hidden animate-fade-in">
+                <div class="neon-line h-[2px] w-full absolute top-0 left-0 right-0"></div>
+                <div class="flex items-center justify-between mb-3 pt-1">
+                    <h3 class="text-sm font-black text-main uppercase tracking-wider flex items-center gap-2">
+                        <i class="fa-solid fa-terminal text-cyan-accent"></i> 發布新留言
+                    </h3>
+                    <span class="text-[11px] font-tech font-bold text-cyan-accent bg-cyan-500/15 border border-cyan-400/35 px-2.5 py-0.5 rounded-full">LOG BOARD</span>
+                </div>
+                <div class="space-y-3">
+                    <div class="flex flex-col gap-3">
+                        <input type="date" id="msg-date" class="w-full h-11 input-box px-3 text-sm uppercase">
+                        <div class="flex gap-2 h-11 items-stretch">
+                            <input type="text" id="msg-name" placeholder="你是誰？(可手填)" class="flex-1 min-w-0 h-full input-box px-3 text-sm">
+                            <div class="relative w-24 h-full shrink-0 tech-pill rounded-xl flex items-center justify-center gap-1.5 text-sm font-black hover:border-cyan-400 transition">
+                                <span class="pointer-events-none whitespace-nowrap">選人</span>
+                                <i class="fa-solid fa-chevron-down text-[10px] text-cyan-accent pointer-events-none"></i>
+                                <select id="name-picker" onchange="document.getElementById('msg-name').value=this.value; this.value='';" aria-label="快速選擇玩家名稱" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer m-0">
+                                    <option value="" disabled selected>選人</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <textarea id="msg-content" rows="3" placeholder="寫下今日戰況、垃圾話或經典語錄..." class="w-full input-box px-3 py-3 text-sm resize-none"></textarea>
+                    <button type="button" onclick="submitMessage()" class="btn-push btn-cyber-primary w-full py-3.5 rounded-2xl font-black text-base">
+                        <i class="fa-solid fa-paper-plane mr-1.5"></i> 發布留言
+                    </button>
+                </div>
+            </div>
+            <div id="guestbook-list" class="space-y-3 pb-16"></div>
+        </div>
+
+    </div>
+
+    <!-- ==================== Modals ==================== -->
+
+    <!-- 新增規則 Modal -->
+    <div id="rule-modal" class="hidden fixed inset-0 z-[88] flex items-end sm:items-center justify-center">
+        <div class="absolute inset-0 bg-black/75 backdrop-blur-sm" onclick="closeRuleModal()"></div>
+        <div class="relative tech-modal w-full max-w-sm rounded-t-[2rem] sm:rounded-[1.75rem] modal-enter p-6 safe-sheet-pb sm:pb-6 max-h-[90vh] flex flex-col">
+            <div class="w-12 h-1 bg-cyan-400/40 rounded-full mx-auto mb-4 sm:hidden shrink-0"></div>
+            <div class="flex items-center justify-between mb-4 shrink-0">
+                <h3 class="text-xl font-black text-main flex items-center gap-2">
+                    <span>📌</span><span>貼上新規則公告</span>
+                </h3>
+                <button type="button" onclick="closeRuleModal()" class="w-8 h-8 rounded-full tech-subcard text-sub hover:text-main flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="space-y-3 overflow-y-auto hide-scrollbar flex-1 pb-1">
+                <div>
+                    <label class="text-xs font-black text-sub block mb-1.5">規則分類</label>
+                    <div class="grid grid-cols-2 gap-2" id="rule-cat-grid">
+                        <button type="button" onclick="selectRuleCat('scoring')" id="rule-cat-scoring" class="rule-cat-opt is-selected py-2 px-2.5 rounded-xl border text-xs font-black">🀄 台數計分</button>
+                        <button type="button" onclick="selectRuleCat('penalty')" id="rule-cat-penalty" class="rule-cat-opt is-unselected py-2 px-2.5 rounded-xl border text-xs font-black">⚖️ 罰則爭議</button>
+                        <button type="button" onclick="selectRuleCat('chips')" id="rule-cat-chips" class="rule-cat-opt is-unselected py-2 px-2.5 rounded-xl border text-xs font-black">💰 底台籌碼</button>
+                        <button type="button" onclick="selectRuleCat('table')" id="rule-cat-table" class="rule-cat-opt is-unselected py-2 px-2.5 rounded-xl border text-xs font-black">⚡ 牌桌公約</button>
+                    </div>
+                </div>
+                <div>
+                    <label class="text-xs font-black text-sub block mb-1">規則標題</label>
+                    <input type="text" id="rule-title-input" maxlength="30" placeholder="例如：連莊流局怎麼算？" class="w-full input-box px-3.5 py-2.5 text-sm">
+                </div>
+                <div>
+                    <label class="text-xs font-black text-sub block mb-1">詳細說明</label>
+                    <textarea id="rule-content-input" rows="4" placeholder="寫下大家講好的規則細節，支援換行條列..." class="w-full input-box px-3.5 py-2.5 text-sm resize-none"></textarea>
+                </div>
+                <div class="flex gap-2 h-11 items-stretch">
+                    <input type="text" id="rule-author-input" placeholder="記錄人 (可選填)" class="flex-1 min-w-0 h-full input-box px-3 text-sm">
+                    <div class="relative w-24 h-full shrink-0 tech-pill rounded-xl flex items-center justify-center gap-1.5 text-sm font-black hover:border-cyan-400 transition">
+                        <span class="pointer-events-none whitespace-nowrap">選人</span>
+                        <i class="fa-solid fa-chevron-down text-[10px] text-cyan-accent pointer-events-none"></i>
+                        <select id="rule-author-picker" onchange="document.getElementById('rule-author-input').value=this.value; this.value='';" aria-label="快速選擇記錄人" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer m-0">
+                            <option value="" disabled selected>選人</option>
+                        </select>
+                    </div>
+                </div>
+                <label class="flex items-center gap-2.5 tech-subcard px-3.5 py-2.5 cursor-pointer select-none">
+                    <input type="checkbox" id="rule-pin-checkbox" class="w-4 h-4 accent-cyan-400 rounded">
+                    <span class="text-xs font-black text-main">📌 設為重要置頂公告（固定排最上方）</span>
+                </label>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2.5 mt-4 shrink-0">
+                <button type="button" onclick="closeRuleModal()" class="btn-push bg-slate-800/80 text-slate-300 border border-slate-600/40 font-black py-3 rounded-2xl text-sm">取消</button>
+                <button type="button" id="btn-submit-rule" onclick="submitRule()" class="btn-push btn-cyber-primary col-span-2 font-black py-3 rounded-2xl text-base flex items-center justify-center gap-1.5">
+                    <i class="fa-solid fa-thumbtack"></i><span>貼上佈告欄</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 刪除規則確認 Modal -->
+    <div id="rule-delete-modal" class="hidden fixed inset-0 z-[92] flex items-center justify-center">
+        <div class="absolute inset-0 bg-black/75 backdrop-blur-sm" onclick="closeRuleDeleteModal()"></div>
+        <div class="relative tech-modal w-full max-w-xs rounded-[1.75rem] p-6 m-4 modal-enter text-center">
+            <div class="text-3xl mb-2">🗑️</div>
+            <h3 class="text-lg font-black text-main mb-1.5">移除這條規則？</h3>
+            <p id="rule-delete-title" class="text-xs font-bold text-sub mb-5 break-words">確定要移除這則公告嗎？</p>
+            <div class="grid grid-cols-2 gap-3">
+                <button type="button" onclick="closeRuleDeleteModal()" class="btn-push bg-slate-800/80 text-slate-300 border border-slate-600/40 font-black py-3 rounded-xl text-sm">取消</button>
+                <button type="button" id="btn-confirm-rule-delete" onclick="confirmDeleteRule()" class="btn-push bg-gradient-to-r from-rose-500 to-red-600 text-white font-black py-3 rounded-xl text-sm shadow-md">確定移除</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 帳務結算機 Modal -->
+    <div id="settle-modal" class="hidden fixed inset-0 z-[80] flex items-center justify-center">
+        <div class="absolute inset-0 bg-black/75 backdrop-blur-sm" onclick="closeSettleModal()"></div>
+        <div class="relative tech-modal w-full max-w-sm rounded-[1.75rem] modal-enter p-6 mx-4 max-h-[85vh] flex flex-col">
+            <div class="flex justify-between items-center mb-4 border-b tech-divider pb-3 shrink-0">
+                <h3 class="text-lg font-black text-main flex items-center gap-2">
+                    <i class="fa-solid fa-calculator text-emerald-400"></i> 帳務結算機
+                </h3>
+                <button type="button" onclick="closeSettleModal()" class="w-8 h-8 rounded-full tech-subcard text-sub hover:text-main flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div id="settle-list" class="space-y-3 mb-5 min-h-[140px] overflow-y-auto flex-1"></div>
+
+            <button type="button" id="btn-copy-settle" onclick="copySettlement()" class="hidden btn-push btn-cyber-primary w-full py-3.5 rounded-2xl font-black transition flex items-center justify-center gap-2 shrink-0">
+                <i class="fa-regular fa-copy"></i> 複製轉帳清單
+            </button>
+            <p class="text-center text-[10px] text-dim mt-2 font-bold shrink-0">※ 請確認總分平衡，系統已自動計算最簡轉帳路徑</p>
+        </div>
+    </div>
+
+    <!-- 玩家個人戰績檔案卡 Modal -->
+    <div id="player-profile-modal" class="hidden fixed inset-0 z-[85] flex items-end sm:items-center justify-center">
+        <div class="absolute inset-0 bg-black/75 backdrop-blur-sm" onclick="closePlayerProfileModal()"></div>
+        <div class="relative tech-modal w-full max-w-sm rounded-t-[2rem] sm:rounded-[1.75rem] modal-enter p-6 safe-sheet-pb sm:pb-6 max-h-[88vh] flex flex-col">
+            <div class="w-12 h-1 bg-cyan-400/50 rounded-full mx-auto mb-4 sm:hidden shrink-0"></div>
+
+            <div class="flex items-center justify-between gap-3 mb-3 shrink-0">
+                <div class="flex items-center gap-3 min-w-0">
+                    <div id="profile-avatar-wrap" class="shrink-0"></div>
+                    <div class="min-w-0">
+                        <h3 id="profile-name" class="text-2xl font-black text-main truncate">玩家</h3>
+                        <span id="profile-rank" class="inline-block text-xs font-black text-cyan-accent bg-cyan-500/15 px-2.5 py-0.5 rounded-full mt-0.5 border border-cyan-400/35">總榜第 1 名</span>
+                    </div>
+                </div>
+                <button type="button" onclick="closePlayerProfileModal()" class="w-9 h-9 rounded-full tech-subcard text-sub hover:text-main flex items-center justify-center transition shrink-0">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div id="profile-badges" class="flex flex-wrap gap-1.5 mb-4 shrink-0"></div>
+
+            <div class="overflow-y-auto hide-scrollbar space-y-3.5 flex-1 pb-2">
+                <div id="profile-stats-grid" class="grid grid-cols-2 gap-2.5"></div>
+                <div id="profile-fun-bar" class="grid grid-cols-5 gap-1 tech-subcard p-2.5"></div>
+                <div id="profile-thermometer" class="tech-subcard p-3.5"></div>
+
+                <div class="tech-subcard p-3.5">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-black text-main">📈 近期 10 醬走勢</span>
+                        <span class="text-[11px] font-bold text-dim">紅贏 / 綠輸</span>
+                    </div>
+                    <div id="profile-trend-chart" class="flex items-center gap-1"></div>
+                </div>
+
+                <div>
+                    <div class="text-xs font-black text-main mb-2">🀄 拿手大牌紀錄</div>
+                    <div id="profile-big-hands" class="flex flex-wrap gap-1.5"></div>
+                </div>
+            </div>
+
+            <button type="button" onclick="copyPlayerProfileCard()" class="btn-push btn-cyber-primary w-full py-3.5 rounded-2xl font-black transition flex items-center justify-center gap-2 mt-4 shrink-0">
+                <i class="fa-regular fa-copy"></i> 複製個人戰績嗆聲卡
+            </button>
+        </div>
+    </div>
+
+    <!-- 籌碼計算機 Modal (500 / 200 / 50 / 20) -->
+    <div id="chip-calc-modal" class="hidden fixed inset-0 z-[90] flex items-end sm:items-center justify-center">
+        <div class="absolute inset-0 bg-black/75 backdrop-blur-sm" onclick="closeChipCalcModal()"></div>
+        <div class="relative tech-modal w-full max-w-sm rounded-t-[2rem] sm:rounded-[1.75rem] p-5 safe-sheet-pb sm:pb-5 modal-enter flex flex-col max-h-[92vh]">
+            <div class="w-12 h-1 bg-cyan-400/50 rounded-full mx-auto mb-3 sm:hidden shrink-0"></div>
+
+            <div class="flex items-center justify-between gap-2 mb-3 shrink-0">
+                <div class="flex items-center gap-2 min-w-0">
+                    <span class="text-xl">🪙</span>
+                    <h3 class="text-lg font-black text-main truncate">籌碼計算機</h3>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                    <button type="button" onclick="presetBaseChips()" title="帶入標準底 $3000 (500×4+200×3+50×6+20×5)" class="text-xs font-black text-amber-300 bg-amber-500/15 border border-amber-400/40 hover:bg-amber-400 hover:text-slate-950 px-2.5 py-1.5 rounded-full active:scale-95 transition">
+                        底$3000
+                    </button>
+                    <button type="button" onclick="clearChipCalc()" class="text-xs font-black text-sub tech-subcard hover:border-cyan-400 px-2.5 py-1.5 rounded-full active:scale-95 transition">
+                        <i class="fa-solid fa-rotate-left mr-1"></i>歸零
+                    </button>
+                </div>
+            </div>
+
+            <div class="tech-subcard px-4 py-3 mb-3 shrink-0">
+                <div class="flex items-baseline justify-between gap-2">
+                    <div>
+                        <span class="text-xs font-bold text-sub block">目前手上總金額</span>
+                        <div class="text-3xl sm:text-4xl font-tech font-black text-cyan-accent tabular-nums leading-tight mt-0.5" id="chip-total-display">$0</div>
+                    </div>
+                    <div class="text-right">
+                        <div id="chip-total-count" class="text-sm font-black text-main tabular-nums">共 0 枚</div>
+                        <div class="text-[11px] font-tech font-bold text-dim mt-0.5">500 / 200 / 50 / 20</div>
+                    </div>
+                </div>
+                <div id="chip-breakdown" class="mt-2 pt-2 border-t tech-divider text-xs font-bold text-sub leading-relaxed min-h-[1.25rem] tabular-nums">
+                    點擊下方籌碼累加手上金額
+                </div>
+            </div>
+
+            <div id="chip-pad-list" class="space-y-2 overflow-y-auto hide-scrollbar py-0.5 flex-1"></div>
+
+            <div class="grid grid-cols-2 gap-2.5 mt-3.5 shrink-0">
+                <button type="button" onclick="clearChipCalc()" class="btn-push bg-slate-800/80 text-slate-300 border border-slate-600/40 font-black py-3.5 rounded-2xl text-base">全部歸零</button>
+                <button type="button" onclick="closeChipCalcModal()" class="btn-push btn-cyber-primary font-black py-3.5 rounded-2xl text-lg">算完了</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'https://script.google.com/macros/s/AKfycbx9AtjzhXK0mKDlbxc8anfcwzbdgIZAq0ylElTZBW4YFETdR9DtkdittimSVx8CW1FA/exec';
+        const DEFAULT_PLAYERS = ['Hiki', 'Ring', 'Nissan', 'Bigi'];
+        const SETTLE_GROUPS = [
+            { rep: 'Ring', members: ['Hiki', 'Ring'] },
+            { rep: 'Bigi', members: ['Nissan', 'Bigi'] }
+        ];
+
+        const currentPath = window.location.pathname;
+        const folderPath = currentPath.substring(0, currentPath.lastIndexOf('/'));
+        const indexPath = folderPath + '/index.html';
+        const indexPrefix = indexPath.replace(/[^a-zA-Z0-9]/g, '_');
+        const folderPrefix = (folderPath + '/').replace(/[^a-zA-Z0-9]/g, '_');
+        const KEY_ALL_PLAYERS = `${indexPrefix}_mj_all_players_v2`;
+        const KEY_STATS_CACHE = `${indexPrefix}_mj_stats_cache_v2`;
+        const KEY_LOCAL_RULES = `${indexPrefix}_mj_local_rules_v1`;
+        const THEME_STORAGE_KEY = 'ring_mj_tech_theme';
+        const FORTUNE_STORAGE_KEY = 'ring_mj_fortune_tech_v2';
+        const FORTUNE_DATE_KEY = 'ring_mj_fortune_tech_date_v2';
+        const FORTUNE_COLLAPSE_DATE_KEY = 'ring_mj_fortune_collapsed_date';
+
+        let selectedDateKey = null;
+        let hasCloudRuleField = false;
+
+        // --- 科技感頭像 ---
+        function buildTechAvatarHtml(initialChar, idx, sizeClass = 'w-10 h-10 text-base') {
+            const palettes = [
+                'from-cyan-400 to-blue-600 shadow-[0_0_12px_rgba(34,211,238,0.35)]',
+                'from-blue-400 to-indigo-600 shadow-[0_0_12px_rgba(99,102,241,0.35)]',
+                'from-teal-400 to-emerald-600 shadow-[0_0_12px_rgba(16,185,129,0.35)]',
+                'from-sky-400 to-cyan-600 shadow-[0_0_12px_rgba(56,189,248,0.35)]'
+            ];
+            const cls = palettes[idx % palettes.length];
+            return `
+                <div class="${sizeClass} rounded-xl bg-gradient-to-br ${cls} text-white border border-white/25 shrink-0 flex items-center justify-center font-black select-none">
+                    <span class="leading-none">${escapeHtml(initialChar)}</span>
+                </div>
+            `;
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+            const styles = {
+                success: 'bg-emerald-950/95 text-emerald-200 border-emerald-400/60',
+                error: 'bg-rose-950/95 text-rose-200 border-rose-400/60',
+                warning: 'bg-amber-950/95 text-amber-200 border-amber-400/60',
+                info: 'bg-slate-900/95 text-cyan-200 border-cyan-400/60'
+            };
+            const icons = {
+                success: 'fa-circle-check',
+                error: 'fa-circle-exclamation',
+                warning: 'fa-triangle-exclamation',
+                info: 'fa-microchip'
+            };
+            const toast = document.createElement('div');
+            toast.className = `toast-enter backdrop-blur-md px-5 py-3 rounded-2xl border shadow-2xl font-black text-sm flex items-center gap-2 max-w-full ${styles[type] || styles.info}`;
+            toast.innerHTML = `<i class="fa-solid ${icons[type] || icons.info} shrink-0"></i><span>${escapeHtml(message)}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.classList.remove('toast-enter');
+                toast.classList.add('toast-exit');
+                setTimeout(() => toast.remove(), 220);
+            }, 2400);
+        }
+
+        function copyTextToClipboard(text) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                return navigator.clipboard.writeText(text).catch(() => fallbackCopyText(text));
+            }
+            return Promise.resolve(fallbackCopyText(text));
+        }
+
+        function fallbackCopyText(text) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); } finally { document.body.removeChild(ta); }
+        }
+
+        // --- 深／淺科技主題切換（與 index.html 同步） ---
+        function syncThemeButtons() {
+            const isLight = document.documentElement.classList.contains('light-tech');
+            document.querySelectorAll('.theme-toggle-icon').forEach(el => {
+                el.innerText = isLight ? '🌙' : '☀️';
+            });
+            const meta = document.getElementById('meta-theme-color');
+            if (meta) meta.setAttribute('content', isLight ? '#eef4fa' : '#060b14');
+        }
+
+        function toggleThemeMode() {
+            const isLight = document.documentElement.classList.toggle('light-tech');
+            try { localStorage.setItem(THEME_STORAGE_KEY, isLight ? 'light' : 'dark'); } catch (e) {}
+            syncThemeButtons();
+            showToast(isLight ? '已切換極地白科技模式 ☀️' : '已切換深空暗黑科技模式 🌙', 'info');
+        }
+        syncThemeButtons();
+
+        // --- 偵測進行中牌局 ---
+        function checkActiveGameButton() {
+            try {
+                const raw = localStorage.getItem(`${indexPrefix}_mj_game_state`) || localStorage.getItem(`${folderPrefix}_mj_game_state`);
+                if (!raw) return;
+                const state = JSON.parse(raw);
+                if (state && state.active) {
+                    const btn = document.getElementById('back-home-btn');
+                    if (btn) {
+                        btn.className = "btn-cyber-primary px-3 py-2 rounded-xl text-xs sm:text-sm font-black transition active:scale-95 flex items-center gap-1.5 whitespace-nowrap no-underline";
+                        btn.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-300 animate-pulse"></span><span>回第 ${state.round || 1} 醬</span>`;
+                    }
+                }
+            } catch (e) {}
+        }
+        checkActiveGameButton();
+
+        // --- 全域資料狀態 ---
+        let rawData = [];
+        let msgRecords = [];
+        let ruleRecords = [];
+        let configBigTypes = [];
+
+        let currentYear = new Date().getFullYear();
+        let currentMonth = new Date().getMonth();
+        let dailyStats = {};
+
+        let currentPage = 1;
+        const ITEMS_PER_PAGE = 10;
+        let latestPlayersMap = {};
+        let latestPlayersList = [];
+        let currentRankSort = 'total';
+        let activeProfilePlayerName = null;
+        let lastGlobalLegend = { best: null, worst: null };
+        let latestAchievementMap = {};
+        let currentAchView = 'bighands';
+        let currentAchFilter = 'all';
+
+        // === 今日雀運系統 ===
+        let currentFortuneObj = null;
+        let isFortuneCollapsed = false;
+
+        const FORTUNE_POOL = [
+            { t: "超頻自摸神", tier: "SSR 大爆吉", stars: "★★★★★", bg: "from-slate-900 via-cyan-950 to-indigo-950", i: "👑", d: "手氣算力全開！今天摸什麼進什麼，門清一摸三只是基本盤！", doText: "全力衝刺做大牌", dontText: "太早收手" },
+            { t: "連莊永動機", tier: "SSR 極吉", stars: "★★★★★", bg: "from-slate-900 via-purple-950 to-blue-950", i: "🔥", d: "莊家位直接鎖死，拉莊拉到三家系統過載喊救命！", doText: "積極搶莊連拉", dontText: "放過聽牌機會" },
+            { t: "天聽光速掛", tier: "SR 上上吉", stars: "★★★★☆", bg: "from-slate-900 via-sky-950 to-cyan-950", i: "⚡", d: "起手配牌訊號滿格，三巡內即刻進入聽牌收割模式！", doText: "順勢門清自摸", dontText: "猶豫亂改張" },
+            { t: "清一色磁場", tier: "SR 上吉", stars: "★★★★☆", bg: "from-slate-900 via-blue-950 to-teal-950", i: "🌈", d: "同花色牌自動靠攏，今天牌型純度特別高！", doText: "順勢組清一色", dontText: "亂吃破壞牌型" },
+            { t: "海底撈月神", tier: "SR 大吉", stars: "★★★★☆", bg: "from-slate-900 via-indigo-950 to-cyan-950", i: "🌊", d: "越到後段手氣越燙，最後幾張絕張直接精準入袋！", doText: "撐到尾盤自摸", dontText: "中盤就棄胡" },
+            { t: "槓上開花態", tier: "SR 大吉", stars: "★★★★☆", bg: "from-slate-900 via-fuchsia-950 to-indigo-950", i: "🌸", d: "暗槓明槓通通有驚喜，補牌一補直接命中要害！", doText: "有暗槓別客氣", dontText: "過度保守" },
+            { t: "碰碰發大財", tier: "R 中吉", stars: "★★★★", bg: "from-slate-900 via-amber-950 to-slate-900", i: "🀄", d: "對子特別多，一路碰碰胡收台收到手軟！", doText: "果斷碰牌搶節奏", dontText: "死守門清" },
+            { t: "精準中洞手", tier: "R 中吉", stars: "★★★☆", bg: "from-slate-900 via-cyan-950 to-slate-900", i: "🎯", d: "偏偏最難進的中洞與邊張，今天一摸就中！", doText: "相信直覺單釣", dontText: "亂拆好搭子" },
+            { t: "穩定收割型", tier: "R 小吉", stars: "★★★", bg: "from-slate-900 via-emerald-950 to-slate-900", i: "🪙", d: "屁胡也是胡，小胡連發默默堆出全場最高分！", doText: "快胡先搶底台", dontText: "硬凹超大牌" },
+            { t: "逆轉超車體", tier: "R 小吉", stars: "★★★", bg: "from-slate-900 via-violet-950 to-slate-900", i: "🎢", d: "前面小輸別慌，北風圈才是你火力全開的主場！", doText: "沉住氣打後段", dontText: "開局心態炸裂" },
+            { t: "銅牆鐵壁盾", tier: "N 平運", stars: "★★★", bg: "from-slate-900 via-teal-950 to-slate-900", i: "🛡️", d: "防禦演算法滿點，不放槍就已經先贏一半！", doText: "盯緊熟張安全牌", dontText: "硬衝危險生張" },
+            { t: "過水玄學局", tier: "N 微妙", stars: "★★☆", bg: "from-slate-900 via-slate-800 to-blue-950", i: "💧", d: "想抓自摸容易被截胡，該胡就先落袋為安！", doText: "見好就收先胡", dontText: "貪心亂過水" },
+            { t: "防槍警報中", tier: "⚠️ 慎行", stars: "★★", bg: "from-slate-900 via-rose-950 to-slate-900", i: "🚨", d: "生張殺氣很重，打出去前默念三秒保平安！", doText: "跟打熟張保命", dontText: "閉眼甩危險牌" },
+            { t: "相公偵測警", tier: "⚠️ 慎行", stars: "★★", bg: "from-slate-900 via-orange-950 to-slate-900", i: "🙀", d: "吃碰完記得確認手牌張數，避免多摸少摸當相公！", doText: "出牌前默數16張", dontText: "邊滑手機邊摸牌" },
+            { t: "瑞銀警戒區", tier: "🏦 警戒", stars: "★☆", bg: "from-slate-900 via-emerald-950 to-cyan-950", i: "🏦", d: "籌碼波動較大，建議先洗手換個節奏再開打！", doText: "調整節奏穩住", dontText: "上頭亂衝送分" }
+        ];
+
+        function pickRandom(arr, excludeVal) {
+            const pool = excludeVal !== undefined && arr.length > 1 ? arr.filter(x => x !== excludeVal) : arr;
+            return pool[Math.floor(Math.random() * pool.length)];
+        }
+
+        function generateDailyFortune(excludeTitle) {
+            return { ...pickRandom(FORTUNE_POOL, FORTUNE_POOL.find(x => x.t === excludeTitle)) };
+        }
+
+        function renderFortuneUI(f) {
+            currentFortuneObj = f;
+            const card = document.getElementById('fortune-card');
+            if (card) {
+                const matchedPool = FORTUNE_POOL.find(item => item.t === f.t);
+                const bgClass = (matchedPool && matchedPool.bg) ? matchedPool.bg : 'from-slate-900 via-cyan-950 to-blue-950';
+                card.className = `rounded-[1.5rem] p-4 bg-gradient-to-br ${bgClass} text-white relative overflow-hidden border border-cyan-400/40 shadow-[0_12px_30px_-8px_rgba(6,182,212,0.35)] transition-all duration-300`;
+            }
+            document.getElementById('fortune-icon').innerText = f.i;
+            document.getElementById('fortune-text').innerText = f.t;
+            document.getElementById('fortune-desc').innerText = f.d;
+            document.getElementById('fortune-tier').innerText = f.tier || 'ORACLE';
+            document.getElementById('fortune-stars').innerText = f.stars || '';
+            document.getElementById('fortune-do').innerText = f.doText || '-';
+            document.getElementById('fortune-dont').innerText = f.dontText || '-';
+        }
+
+        function updateFortuneCollapsedSummary() {
+            const el = document.getElementById('fortune-collapsed-summary');
+            if (!el) return;
+            el.innerText = currentFortuneObj
+                ? `${currentFortuneObj.i} ${currentFortuneObj.t}（${currentFortuneObj.tier}）`
+                : '今日雀運';
+        }
+
+        function applyFortuneCollapseUI() {
+            const bodyEl = document.getElementById('fortune-expanded-body');
+            const barEl = document.getElementById('fortune-collapsed-bar');
+            const txtEl = document.getElementById('fortune-toggle-text');
+            const chevEl = document.getElementById('fortune-toggle-chevron');
+            updateFortuneCollapsedSummary();
+            if (isFortuneCollapsed) {
+                if (bodyEl) bodyEl.classList.add('hidden');
+                if (barEl) barEl.classList.remove('hidden');
+                if (txtEl) txtEl.innerText = '展開';
+                if (chevEl) chevEl.classList.add('rotate-180');
+            } else {
+                if (bodyEl) bodyEl.classList.remove('hidden');
+                if (barEl) barEl.classList.add('hidden');
+                if (txtEl) txtEl.innerText = '收合';
+                if (chevEl) chevEl.classList.remove('rotate-180');
+            }
+        }
+
+        function toggleFortuneCollapse() {
+            isFortuneCollapsed = !isFortuneCollapsed;
+            try {
+                if (isFortuneCollapsed) localStorage.setItem(FORTUNE_COLLAPSE_DATE_KEY, getTodayString());
+                else localStorage.removeItem(FORTUNE_COLLAPSE_DATE_KEY);
+            } catch (e) {}
+            applyFortuneCollapseUI();
+        }
+
+        function loadFortune() {
+            const todayStr = getTodayString();
+            const savedFortune = localStorage.getItem(FORTUNE_STORAGE_KEY);
+            const savedDate = localStorage.getItem(FORTUNE_DATE_KEY);
+
+            let f = null;
+            if (savedFortune && savedDate === todayStr) {
+                try { f = JSON.parse(savedFortune); } catch (e) { f = null; }
+            }
+            if (!f || !f.t) {
+                f = generateDailyFortune();
+                localStorage.setItem(FORTUNE_STORAGE_KEY, JSON.stringify(f));
+                localStorage.setItem(FORTUNE_DATE_KEY, todayStr);
+            }
+            renderFortuneUI(f);
+            try {
+                isFortuneCollapsed = (localStorage.getItem(FORTUNE_COLLAPSE_DATE_KEY) === todayStr);
+            } catch (e) { isFortuneCollapsed = false; }
+            applyFortuneCollapseUI();
+        }
+
+        function copyFortune() {
+            if (!currentFortuneObj) return;
+            const f = currentFortuneObj;
+            const lines = [
+                `⚡ 【188之戰・今日雀運預測】`,
+                `${f.i} ${f.t}（${f.tier} ${f.stars}）`,
+                `「${f.d}」`,
+                `✅ 宜：${f.doText}｜❌ 忌：${f.dontText}`
+            ];
+            copyTextToClipboard(lines.join('\n')).then(() => {
+                showToast('已複製今日雀運！⚡', 'success');
+            });
+        }
+
+        // === 資料同步（SWR 快取加速 + 手動同步） ===
+        function loadLocalRulesFallback() {
+            try {
+                const raw = localStorage.getItem(KEY_LOCAL_RULES);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed)) return parsed;
+                }
+            } catch (e) {}
+            return [];
+        }
+
+        function saveLocalRulesFallback(list) {
+            try { localStorage.setItem(KEY_LOCAL_RULES, JSON.stringify(list || [])); } catch (e) {}
+        }
+
+        function applyStatsPayload(json, preserveSelectedDate) {
+            rawData = json.data || [];
+            msgRecords = json.msgData || [];
+            if (Array.isArray(json.ruleData)) {
+                hasCloudRuleField = true;
+                ruleRecords = json.ruleData;
+                saveLocalRulesFallback(ruleRecords);
+            } else {
+                hasCloudRuleField = false;
+                ruleRecords = loadLocalRulesFallback();
+            }
+            configBigTypes = json.bigTypes || [];
+            processData(rawData, preserveSelectedDate);
+            renderGuestbook();
+            renderRulesBoard();
+        }
+
+        async function manualRefreshStats() {
+            const icon = document.getElementById('manual-sync-icon');
+            const btn = document.getElementById('btn-manual-sync');
+            if (btn && btn.disabled) return;
+            if (btn) btn.disabled = true;
+            if (icon) icon.classList.add('fa-spin');
+            try {
+                await fetchData(true);
+            } finally {
+                if (icon) icon.classList.remove('fa-spin');
+                if (btn) btn.disabled = false;
+            }
+        }
+
+        async function fetchData(isManual = false) {
+            const loader = document.getElementById('loading-overlay');
+            const updateEl = document.getElementById('last-update');
+            if (!isManual) loadFortune();
+
+            let hasCache = false;
+            if (!isManual) {
+                try {
+                    const cachedStr = localStorage.getItem(KEY_STATS_CACHE);
+                    if (cachedStr) {
+                        const cachedJson = JSON.parse(cachedStr);
+                        if (cachedJson && cachedJson.status === 'success') {
+                            hasCache = true;
+                            applyStatsPayload(cachedJson, Boolean(selectedDateKey));
+                            if (updateEl) updateEl.innerHTML = `<i class="fa-solid fa-rotate fa-spin mr-1 text-cyan-accent"></i>背景同步中...`;
+                        }
+                    }
+                } catch (e) { console.warn('Cache parse failed', e); }
+            }
+
+            if (!hasCache && !isManual) {
+                if (loader) loader.classList.remove('hidden');
+                if (updateEl) updateEl.innerText = "資料同步中...";
+            } else if (isManual && updateEl) {
+                updateEl.innerHTML = `<i class="fa-solid fa-rotate fa-spin mr-1 text-cyan-accent"></i>同步最新資料...`;
+            }
+
+            try {
+                const res = await fetch(API_URL);
+                const json = await res.json();
+
+                if (json.status === 'success') {
+                    try { localStorage.setItem(KEY_STATS_CACHE, JSON.stringify(json)); } catch (e) {}
+                    applyStatsPayload(json, (hasCache || isManual) && Boolean(selectedDateKey));
+                    if (isManual) showToast('雲端戰績已同步最新資料！⚡', 'success');
+                } else {
+                    if (updateEl) updateEl.innerText = hasCache ? "已顯示快取 (同步失敗)" : "讀取錯誤";
+                    if (isManual) showToast('同步失敗，請稍後再試', 'error');
+                }
+            } catch (e) {
+                console.error(e);
+                if (updateEl) updateEl.innerText = (hasCache || isManual) ? "離線模式 (顯示快取)" : "連線失敗";
+                if (!hasCache || isManual) showToast('連線失敗，請檢查網路', 'error');
+            } finally {
+                if (loader) loader.classList.add('hidden');
+            }
+        }
+
+        function normalizeDate(rawInput) {
+            if (!rawInput) return null;
+            let d;
+            const str = String(rawInput);
+            if (str.includes('T')) d = new Date(str);
+            else d = new Date(str.replace(/-/g, '/'));
+            if (isNaN(d.getTime())) return null;
+            const y = d.getFullYear();
+            const m = String(d.getMonth() + 1).padStart(2, '0');
+            const dd = String(d.getDate()).padStart(2, '0');
+            return `${y}-${m}-${dd}`;
+        }
+
+        function getTodayString() {
+            const d = new Date();
+            const y = d.getFullYear();
+            const m = String(d.getMonth() + 1).padStart(2, '0');
+            const dd = String(d.getDate()).padStart(2, '0');
+            return `${y}-${m}-${dd}`;
+        }
+
+        function processData(allData, preserveSelectedDate = false) {
+            const safeAllData = allData || [];
+
+            let totalGames = 0;
+            const processedAllGames = new Set();
+            dailyStats = {};
+
+            if (safeAllData.length > 0) {
+                const lastItem = safeAllData[safeAllData.length - 1];
+                const stdDate = normalizeDate(lastItem.date);
+                document.getElementById('last-update').innerText = `最後同步：${stdDate || "未知"}`;
+            } else {
+                document.getElementById('last-update').innerText = "尚無戰績紀錄";
+            }
+
+            if (!preserveSelectedDate) {
+                const now = new Date();
+                currentYear = now.getFullYear();
+                currentMonth = now.getMonth();
+            }
+
+            safeAllData.forEach((row) => {
+                const name = String(row.name);
+                const score = parseInt(row.score) || 0;
+                const dateStr = normalizeDate(row.date);
+                if (!dateStr) return;
+
+                const gameKey = `${dateStr}-R${row.round}`;
+                if (!dailyStats[dateStr]) dailyStats[dateStr] = { count: 0, scores: {}, bigHands: [], rounds: {}, loans: [] };
+                if (!dailyStats[dateStr].scores[name]) dailyStats[dateStr].scores[name] = 0;
+                dailyStats[dateStr].scores[name] += score;
+
+                if (!dailyStats[dateStr].rounds[row.round]) dailyStats[dateStr].rounds[row.round] = [];
+                dailyStats[dateStr].rounds[row.round].push({ name: name, score: score });
+
+                if (row.topUp) dailyStats[dateStr].loans.push(name);
+                if (row.bigNames) {
+                    const hands = String(row.bigNames).split(',').filter(h => h);
+                    hands.forEach(h => dailyStats[dateStr].bigHands.push({ name: name, type: h }));
+                }
+                if (!processedAllGames.has(gameKey)) {
+                    processedAllGames.add(gameKey);
+                    totalGames++;
+                    dailyStats[dateStr].count++;
+                }
+            });
+
+            const data = safeAllData;
+
+            const players = {};
+            const achievementMap = {};
+            const targetTypes = (configBigTypes.length > 0) ? configBigTypes : ["天胡", "八仙過海", "字一色", "七搶一", "Migi", "大四喜", "小四喜", "清一色", "混一色", "大三元", "小三元", "碰碰胡", "五暗刻", "四暗刻"];
+            targetTypes.forEach(t => { achievementMap[t] = { count: 0, users: {}, firstBlood: null }; });
+
+            let bestSingle = null;
+            let worstSingle = null;
+
+            data.forEach((row, rowIdx) => {
+                const name = String(row.name);
+                const score = parseInt(row.score) || 0;
+                const dateStr = normalizeDate(row.date);
+                if (!dateStr) return;
+
+                if (!players[name]) players[name] = {
+                    name: name, total: 0, rounds: 0, wins: 0, losses: 0,
+                    bigCount: 0, penaltyCount: 0, foulCount: 0, bigHands: [], maxContinuance: 0,
+                    loanTotal: 0, loanCount: 0, scoresHistory: [],
+                    maxWin: null, maxWinDate: '', maxLoss: null, maxLossDate: ''
+                };
+
+                players[name].total += score;
+                players[name].rounds += 1;
+                if (score > 0) players[name].wins += 1;
+                if (score < 0) players[name].losses += 1;
+                players[name].penaltyCount += (parseInt(row.penalty) || 0);
+                players[name].foulCount += (parseInt(row.foul) || 0);
+
+                const topUpNum = parseInt(row.topUp) || 0;
+                if (topUpNum > 0) {
+                    players[name].loanTotal += topUpNum;
+                    players[name].loanCount += 1;
+                } else if (row.topUp && topUpNum === 0) {
+                    players[name].loanCount += 1;
+                }
+
+                players[name].scoresHistory.push({
+                    date: dateStr,
+                    round: parseInt(row.round) || 0,
+                    seq: rowIdx,
+                    score: score
+                });
+
+                if (score > 0 && (players[name].maxWin === null || score > players[name].maxWin)) {
+                    players[name].maxWin = score;
+                    players[name].maxWinDate = dateStr;
+                }
+                if (score < 0 && (players[name].maxLoss === null || score < players[name].maxLoss)) {
+                    players[name].maxLoss = score;
+                    players[name].maxLossDate = dateStr;
+                }
+                if (score > 0 && (!bestSingle || score > bestSingle.score)) {
+                    bestSingle = { name, score, date: dateStr, round: row.round };
+                }
+                if (score < 0 && (!worstSingle || score < worstSingle.score)) {
+                    worstSingle = { name, score, date: dateStr, round: row.round };
+                }
+
+                const currentContinuance = parseInt(row.continuance) || 0;
+                if (currentContinuance > players[name].maxContinuance) players[name].maxContinuance = currentContinuance;
+
+                if (row.bigNames) {
+                    const hands = String(row.bigNames).split(',').filter(h => h);
+                    players[name].bigCount += hands.length;
+                    players[name].bigHands.push(...hands);
+                    hands.forEach(h => {
+                        const type = h.trim();
+                        if (achievementMap[type]) {
+                            achievementMap[type].count++;
+                            if (!achievementMap[type].users[name]) achievementMap[type].users[name] = 0;
+                            achievementMap[type].users[name]++;
+                            const fbSortKey = `${dateStr}-${String(parseInt(row.round) || 0).padStart(4, '0')}-${String(rowIdx).padStart(6, '0')}`;
+                            if (!achievementMap[type].firstBlood || fbSortKey < achievementMap[type].firstBlood.sortKey) {
+                                achievementMap[type].firstBlood = { name, date: dateStr, sortKey: fbSortKey };
+                            }
+                        }
+                    });
+                }
+            });
+
+            enrichPlayersStats(players);
+            lastGlobalLegend = { best: bestSingle, worst: worstSingle };
+            latestPlayersMap = players;
+            latestPlayersList = Object.values(players);
+
+            document.getElementById('stat-total-games').innerText = totalGames;
+            const daysEl = document.getElementById('stat-total-days');
+            if (daysEl) daysEl.innerText = Object.keys(dailyStats).length;
+
+            renderCalendar();
+            selectDate(preserveSelectedDate && selectedDateKey ? selectedDateKey : getTodayString());
+
+            const sortedByTotal = Object.values(players).sort((a, b) => b.total - a.total);
+            renderPodium(sortedByTotal);
+            renderLegendRecords(lastGlobalLegend.best, lastGlobalLegend.worst);
+            renderKings(players);
+            renderLeaderboard();
+            renderAchievements(achievementMap);
+
+            let localPlayers = [];
+            try {
+                const saved = localStorage.getItem(KEY_ALL_PLAYERS) || localStorage.getItem(`${folderPrefix}_mj_all_players_v2`);
+                if (saved) localPlayers = JSON.parse(saved);
+            } catch (e) { console.error("讀取名單失敗", e); }
+
+            const allHistoricNames = safeAllData.map(r => String(r.name)).filter(Boolean);
+            const allNamesSet = new Set([
+                ...DEFAULT_PLAYERS,
+                ...localPlayers,
+                ...allHistoricNames,
+                ...Object.keys(players)
+            ]);
+            renderPlayerOptions(Array.from(allNamesSet));
+        }
+
+        function renderPlayerOptions(names) {
+            const sorted = [...names].sort();
+            const html = '<option value="" disabled selected>選人</option>' +
+                sorted.map(n => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join('');
+            const picker = document.getElementById('name-picker');
+            if (picker) picker.innerHTML = html;
+            const rulePicker = document.getElementById('rule-author-picker');
+            if (rulePicker) rulePicker.innerHTML = html;
+        }
+
+        // === 戰況日曆 ===
+        function renderCalendar() {
+            const grid = document.getElementById('calendar-body');
+            const title = document.getElementById('calendar-title');
+            grid.innerHTML = '';
+            title.innerText = `${currentYear} / ${String(currentMonth + 1).padStart(2, '0')}`;
+
+            const firstDay = new Date(currentYear, currentMonth, 1).getDay();
+            const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+
+            for (let i = 0; i < firstDay; i++) {
+                grid.innerHTML += `<div class="calendar-day empty"></div>`;
+            }
+
+            for (let d = 1; d <= daysInMonth; d++) {
+                const dateKey = `${currentYear}-${String(currentMonth + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+                const hasData = dailyStats[dateKey];
+
+                let className = 'calendar-day';
+                let content = `<span class="tabular-nums">${d}</span>`;
+
+                if (hasData) {
+                    className += ' has-game';
+                    content += `<div class="text-[10px] mt-0.5 leading-none">🀄</div>`;
+                    if (dailyStats[dateKey].loans && dailyStats[dateKey].loans.length > 0) {
+                        content += `<div class="absolute top-0 right-0.5 text-[9px] leading-none" title="瑞銀增貸">🏦</div>`;
+                    }
+                } else {
+                    content += `<div class="h-3"></div>`;
+                }
+
+                grid.innerHTML += `
+                    <div class="${className}" id="day-${dateKey}" onclick="selectDate('${dateKey}')">
+                        ${content}
+                    </div>
+                `;
+            }
+        }
+
+        function changeMonth(delta) {
+            currentMonth += delta;
+            if (currentMonth > 11) { currentMonth = 0; currentYear++; }
+            else if (currentMonth < 0) { currentMonth = 11; currentYear--; }
+            renderCalendar();
+            document.getElementById('day-detail-panel').classList.add('hidden');
+            document.getElementById('day-empty-panel').classList.remove('hidden');
+        }
+
+        function selectDate(dateKey) {
+            selectedDateKey = dateKey;
+            document.querySelectorAll('.calendar-day').forEach(el => el.classList.remove('selected'));
+            const target = document.getElementById(`day-${dateKey}`);
+
+            const [y, m, d] = dateKey.split('-').map(Number);
+
+            if (y !== currentYear || (m - 1) !== currentMonth) {
+                currentYear = y;
+                currentMonth = m - 1;
+                renderCalendar();
+                const newTarget = document.getElementById(`day-${dateKey}`);
+                if (newTarget) newTarget.classList.add('selected');
+            } else {
+                if (target) target.classList.add('selected');
+            }
+
+            const detailPanel = document.getElementById('day-detail-panel');
+            const emptyPanel = document.getElementById('day-empty-panel');
+            const stat = dailyStats[dateKey];
+
+            if (stat) {
+                emptyPanel.classList.add('hidden');
+                detailPanel.classList.remove('hidden');
+
+                const weekDay = ['日', '一', '二', '三', '四', '五', '六'][new Date(dateKey.replace(/-/g, '/')).getDay()];
+                document.getElementById('detail-date').innerText = `${m}/${d} (${weekDay})`;
+                document.getElementById('detail-total').innerText = `共 ${stat.count} 局`;
+
+                let maxScore = -99999;
+                let winnerName = "無";
+                for (const [name, s] of Object.entries(stat.scores)) {
+                    if (s > maxScore) { maxScore = s; winnerName = name; }
+                }
+                const color = maxScore > 0 ? 'text-score-win' : 'text-sub';
+                document.getElementById('detail-winner').innerHTML = `${escapeHtml(winnerName)} <span class="font-tech ${color} ml-1 tabular-nums">(${maxScore > 0 ? '+' : ''}${maxScore})</span>`;
+
+                const winnerDiv = document.getElementById('detail-winner').parentNode;
+                if (!document.getElementById('btn-open-settle')) {
+                    const settleBtn = document.createElement('button');
+                    settleBtn.id = 'btn-open-settle';
+                    settleBtn.type = 'button';
+                    settleBtn.className = "ml-auto bg-emerald-500/15 text-emerald-300 text-xs px-3 py-1.5 rounded-full font-black border border-emerald-400/40 hover:bg-emerald-500 hover:text-slate-950 transition flex items-center gap-1 shrink-0";
+                    settleBtn.innerHTML = `<i class="fa-solid fa-money-bill-transfer"></i> 結算`;
+                    settleBtn.onclick = function() { calculateSettlement(dateKey); };
+                    winnerDiv.appendChild(settleBtn);
+                } else {
+                    document.getElementById('btn-open-settle').onclick = function() { calculateSettlement(dateKey); };
+                }
+
+                const roundsList = document.getElementById('detail-rounds-list');
+                let loanArea = document.getElementById('detail-loan-display');
+                if (!loanArea) {
+                    loanArea = document.createElement('div');
+                    loanArea.id = 'detail-loan-display';
+                    loanArea.className = 'mt-2 mb-2';
+                    roundsList.parentNode.insertBefore(loanArea, roundsList);
+                }
+
+                if (stat.loans && stat.loans.length > 0) {
+                    const uniqueLoans = [...new Set(stat.loans)];
+                    loanArea.innerHTML = `
+                        <div class="flex items-center gap-2 bg-emerald-500/15 p-2.5 rounded-xl border border-emerald-400/35">
+                            <span class="text-xs font-black text-emerald-300 flex items-center gap-1 shrink-0">
+                                <i class="fa-solid fa-sack-dollar"></i> 瑞銀增貸
+                            </span>
+                            <span class="text-sm font-black text-main">${escapeHtml(uniqueLoans.join('、'))}</span>
+                        </div>`;
+                } else {
+                    loanArea.innerHTML = '';
+                }
+
+                const handsContainer = document.getElementById('detail-hands');
+                handsContainer.innerHTML = '';
+                if (stat.bigHands.length > 0) {
+                    const grouped = new Map();
+                    stat.bigHands.forEach(h => {
+                        const key = `${h.name}::${h.type.trim()}`;
+                        if (!grouped.has(key)) grouped.set(key, { name: h.name, type: h.type.trim(), count: 0 });
+                        grouped.get(key).count += 1;
+                    });
+                    grouped.forEach(g => {
+                        const countTag = g.count > 1 ? ` ×${g.count}` : '';
+                        handsContainer.innerHTML += `<span class="text-xs bg-amber-500/15 text-amber-300 px-2.5 py-0.5 rounded-full font-bold border border-amber-400/40 mr-1 mb-1 inline-block tabular-nums">${escapeHtml(g.name)}:${escapeHtml(g.type)}${countTag}</span>`;
+                    });
+                } else {
+                    handsContainer.innerHTML = `<span class="text-xs text-dim">本日無特殊大牌</span>`;
+                }
+
+                roundsList.innerHTML = '';
+                const roundsObj = stat.rounds || {};
+                const sortedRounds = Object.keys(roundsObj).sort((a, b) => parseInt(a) - parseInt(b));
+
+                if (sortedRounds.length > 0) {
+                    roundsList.innerHTML = `<h5 class="font-bold text-xs text-sub mb-2 mt-3 flex items-center gap-1"><i class="fa-solid fa-list-ol text-cyan-accent"></i> 詳細戰績</h5>`;
+                    sortedRounds.forEach(rNum => {
+                        const players = roundsObj[rNum];
+                        players.sort((a, b) => b.score - a.score);
+
+                        const roundCols = players.length <= 4 ? 'grid-cols-4' : 'grid-cols-3';
+                        let roundHtml = `<div class="tech-card p-3 text-xs mb-2 animate-fade-in">
+                            <div class="font-black text-cyan-accent mb-2 border-b tech-divider pb-1 flex items-center">
+                                <span class="mr-2 font-tech">第 ${rNum} 醬</span>
+                            </div>
+                            <div class="grid ${roundCols} gap-1.5">`;
+
+                        players.forEach(p => {
+                            const pColor = p.score > 0 ? 'text-score-win' : (p.score < 0 ? 'text-score-lose' : 'text-dim');
+                            const scoreStr = p.score > 0 ? `+${p.score}` : p.score;
+                            roundHtml += `<div class="text-center flex flex-col items-center">
+                                <div class="font-bold text-sub mb-0.5 whitespace-nowrap overflow-hidden text-ellipsis max-w-full text-[11px]">${escapeHtml(p.name)}</div>
+                                <div class="font-tech font-black ${pColor} text-sm tabular-nums">${scoreStr}</div>
+                             </div>`;
+                        });
+
+                        roundHtml += `</div></div>`;
+                        roundsList.innerHTML += roundHtml;
+                    });
+                }
+            } else {
+                emptyPanel.classList.remove('hidden');
+                detailPanel.classList.add('hidden');
+            }
+        }
+
+        // === 分頁切換 ===
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            const targetBtn = document.getElementById(`btn-${tabName}`);
+            if (targetBtn) targetBtn.classList.add('active');
+
+            ['overview', 'ranking', 'achievement', 'rules', 'guestbook'].forEach(t => {
+                const el = document.getElementById(`tab-${t}`);
+                if (el) el.classList.add('hidden');
+            });
+            const target = document.getElementById(`tab-${tabName}`);
+            if (target) target.classList.remove('hidden');
+
+            if (tabName === 'rules') renderRulesBoard();
+        }
+
+        // === 📌 規則佈告欄（雲端同步 + 本地降級雙支援） ===
+        const RULE_CATEGORIES = {
+            scoring: { label: '🀄 台數計分', cls: 'bg-cyan-500/15 text-cyan-300 border-cyan-400/35' },
+            penalty: { label: '⚖️ 罰則爭議', cls: 'bg-rose-500/15 text-score-win border-rose-400/35' },
+            chips:   { label: '💰 底台籌碼', cls: 'bg-emerald-500/15 text-emerald-300 border-emerald-400/35' },
+            table:   { label: '⚡ 牌桌公約', cls: 'bg-amber-500/15 text-amber-300 border-amber-400/35' }
+        };
+        const RULE_TEMPLATES = [
+            { cat: 'scoring', title: '連莊與流局規定', content: '・連一拉一（2N+1 台）\n・流局是否算連莊：待大家確認填寫\n・過水後不可再胡同一張' },
+            { cat: 'penalty', title: '相公與詐胡罰則', content: '・相公：該局不可胡牌，需打完\n・詐胡：依約定賠付三家或固定籌碼' },
+            { cat: 'chips', title: '底台與籌碼規則', content: '・底 / 台：例如 50 / 20\n・開局底籌碼：預設 $3000（500×4 + 200×3 + 50×6 + 20×5）' }
+        ];
+        let currentRuleFilter = 'all';
+        let selectedRuleCat = 'scoring';
+        let deletingRuleId = null;
+
+        function getNormalizedRules() {
+            return (ruleRecords || [])
+                .filter(r => r && (String(r.title || '').trim() || String(r.content || '').trim()))
+                .map((r, idx) => ({
+                    id: String(r.id || `row_${idx}`),
+                    cat: RULE_CATEGORIES[r.category || r.cat] ? (r.category || r.cat) : 'table',
+                    pinned: r.pinned === true || r.pinned === 1 || String(r.pinned).toLowerCase() === 'true' || String(r.pinned) === '1',
+                    title: String(r.title || '未命名規則').trim(),
+                    content: String(r.content || '').trim(),
+                    author: String(r.author || '牌咖公約').trim(),
+                    date: normalizeDate(r.date) || String(r.date || ''),
+                    seq: idx
+                }))
+                .sort((a, b) => {
+                    if (a.pinned !== b.pinned) return a.pinned ? -1 : 1;
+                    return b.seq - a.seq;
+                });
+        }
+
+        function setRuleFilter(cat) {
+            currentRuleFilter = cat;
+            ['all', 'scoring', 'penalty', 'chips', 'table'].forEach(c => {
+                const btn = document.getElementById(`rule-filter-${c}`);
+                if (!btn) return;
+                if (c === cat) { btn.classList.add('is-active'); btn.classList.remove('is-inactive'); }
+                else { btn.classList.add('is-inactive'); btn.classList.remove('is-active'); }
+            });
+            renderRulesBoard();
+        }
+
+        function renderRulesBoard() {
+            const listEl = document.getElementById('rules-list');
+            const badgeEl = document.getElementById('rules-count-badge');
+            if (!listEl) return;
+
+            const allRules = getNormalizedRules();
+            if (badgeEl) badgeEl.innerText = `${allRules.length} 條`;
+
+            const queryEl = document.getElementById('rules-search-input');
+            const q = queryEl ? queryEl.value.trim().toLowerCase() : '';
+
+            const filtered = allRules.filter(r => {
+                if (currentRuleFilter !== 'all' && r.cat !== currentRuleFilter) return false;
+                if (q) {
+                    const hay = `${r.title} ${r.content} ${r.author}`.toLowerCase();
+                    if (!hay.includes(q)) return false;
+                }
+                return true;
+            });
+
+            if (allRules.length === 0) {
+                listEl.innerHTML = `
+                    <div class="rule-note p-6 text-center animate-fade-in">
+                        <div class="text-4xl mb-2">📌</div>
+                        <div class="font-black text-main text-base mb-1">佈告欄目前為空</div>
+                        <p class="text-xs font-bold text-sub mb-4 leading-relaxed">把大家講好的台數、相公詐胡、底台籌碼規定貼上來，<br>牌桌有爭議一秒就能查閱！</p>
+                        <div class="text-[11px] font-black text-dim mb-2">👇 或點常用範本快速建立：</div>
+                        <div class="flex flex-wrap justify-center gap-1.5">
+                            ${RULE_TEMPLATES.map((tpl, i) => `
+                                <button type="button" onclick="openRuleModal(${i})" class="tech-pill hover:border-cyan-400 px-3 py-1.5 rounded-full text-xs font-black active:scale-95 transition">
+                                    ＋ ${escapeHtml(tpl.title)}
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            if (filtered.length === 0) {
+                listEl.innerHTML = `<div class="rule-note p-6 text-center text-sub text-xs font-bold">找不到符合條件的規則，試試切換分類或清除關鍵字</div>`;
+                return;
+            }
+
+            listEl.innerHTML = filtered.map((r, idx) => {
+                const catMeta = RULE_CATEGORIES[r.cat] || RULE_CATEGORIES.table;
+                const dateShow = r.date ? r.date.replace(/-/g, '/') : '';
+                const safeId = escapeHtml(r.id);
+                return `
+                    <div class="rule-note ${r.pinned ? 'is-pinned' : ''} p-4 animate-fade-in" style="animation-delay: ${Math.min(idx * 0.04, 0.24)}s">
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <div class="flex items-center flex-wrap gap-1.5 min-w-0">
+                                ${r.pinned ? `<span class="text-[10px] font-black bg-amber-400 text-slate-950 px-2 py-0.5 rounded-full whitespace-nowrap">📌 置頂</span>` : ''}
+                                <span class="text-[11px] font-black px-2 py-0.5 rounded-full border ${catMeta.cls} whitespace-nowrap">${catMeta.label}</span>
+                            </div>
+                            <div class="flex items-center gap-1 shrink-0">
+                                <button type="button" onclick="toggleRulePin('${safeId}')" title="${r.pinned ? '取消置頂' : '設為置頂'}" aria-label="${r.pinned ? '取消置頂' : '設為置頂'}" class="w-7 h-7 rounded-lg ${r.pinned ? 'bg-amber-400 text-slate-950' : 'tech-pill text-sub hover:text-cyan-accent'} flex items-center justify-center text-xs transition active:scale-90">
+                                    <i class="fa-solid fa-thumbtack"></i>
+                                </button>
+                                <button type="button" onclick="copySingleRule('${safeId}')" title="複製這條規則" aria-label="複製規則" class="w-7 h-7 rounded-lg tech-pill text-sub hover:text-cyan-accent flex items-center justify-center text-xs transition active:scale-90">
+                                    <i class="fa-regular fa-copy"></i>
+                                </button>
+                                <button type="button" onclick="requestDeleteRule('${safeId}')" title="移除這條規則" aria-label="移除規則" class="w-7 h-7 rounded-lg tech-pill text-sub hover:text-score-win flex items-center justify-center text-xs transition active:scale-90">
+                                    <i class="fa-regular fa-trash-can"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <h4 class="font-black text-main text-base leading-snug mb-1.5 break-words">${escapeHtml(r.title)}</h4>
+                        ${r.content ? `<p class="text-sm font-bold text-sub leading-relaxed whitespace-pre-wrap break-words">${escapeHtml(r.content)}</p>` : ''}
+                        <div class="mt-2.5 pt-2 border-t border-dashed tech-divider flex items-center justify-between text-[11px] font-bold text-dim">
+                            <span class="truncate">✍️ ${escapeHtml(r.author)} 記錄</span>
+                            <span class="font-tech tabular-nums shrink-0">${escapeHtml(dateShow)}</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function selectRuleCat(cat) {
+            selectedRuleCat = cat;
+            ['scoring', 'penalty', 'chips', 'table'].forEach(c => {
+                const btn = document.getElementById(`rule-cat-${c}`);
+                if (!btn) return;
+                if (c === cat) { btn.classList.add('is-selected'); btn.classList.remove('is-unselected'); }
+                else { btn.classList.add('is-unselected'); btn.classList.remove('is-selected'); }
+            });
+        }
+
+        function openRuleModal(templateIdx = null) {
+            const titleInput = document.getElementById('rule-title-input');
+            const contentInput = document.getElementById('rule-content-input');
+            const authorInput = document.getElementById('rule-author-input');
+            const pinBox = document.getElementById('rule-pin-checkbox');
+
+            if (templateIdx !== null && RULE_TEMPLATES[templateIdx]) {
+                const tpl = RULE_TEMPLATES[templateIdx];
+                selectRuleCat(tpl.cat);
+                titleInput.value = tpl.title;
+                contentInput.value = tpl.content;
+                pinBox.checked = true;
+            } else {
+                selectRuleCat(currentRuleFilter !== 'all' ? currentRuleFilter : 'scoring');
+                titleInput.value = '';
+                contentInput.value = '';
+                pinBox.checked = false;
+            }
+            if (authorInput && !authorInput.value) {
+                authorInput.value = localStorage.getItem('ring_last_rule_author') || '';
+            }
+            document.getElementById('rule-modal').classList.remove('hidden');
+            setTimeout(() => titleInput.focus(), 120);
+        }
+
+        function closeRuleModal() {
+            document.getElementById('rule-modal').classList.add('hidden');
+        }
+
+        async function submitRule() {
+            const titleRaw = document.getElementById('rule-title-input').value.trim();
+            const contentRaw = document.getElementById('rule-content-input').value.trim();
+            const authorRaw = document.getElementById('rule-author-input').value.trim() || '牌咖公約';
+            const pinned = document.getElementById('rule-pin-checkbox').checked;
+
+            if (!titleRaw) { showToast('請輸入規則標題喔！', 'warning'); document.getElementById('rule-title-input').focus(); return; }
+            if (!contentRaw) { showToast('請輸入詳細規則內容喔！', 'warning'); document.getElementById('rule-content-input').focus(); return; }
+
+            const btn = document.getElementById('btn-submit-rule');
+            const originalHtml = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i>`;
+
+            const ruleId = `r_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
+            const newRule = {
+                id: ruleId,
+                date: getTodayString(),
+                category: selectedRuleCat,
+                pinned: pinned ? 1 : 0,
+                title: titleRaw,
+                content: contentRaw,
+                author: authorRaw
+            };
+
+            try {
+                if (authorRaw !== '牌咖公約') {
+                    try { localStorage.setItem('ring_last_rule_author', authorRaw); } catch (e) {}
+                }
+                await fetch(API_URL, {
+                    method: 'POST', mode: 'no-cors',
+                    body: JSON.stringify({ type: 'rule_add', ...newRule })
+                });
+                ruleRecords.push(newRule);
+                saveLocalRulesFallback(ruleRecords);
+                closeRuleModal();
+                renderRulesBoard();
+                showToast('新規則已貼上佈告欄！📌', 'success');
+                if (hasCloudRuleField) setTimeout(() => fetchData(true), 1000);
+            } catch (e) {
+                showToast('上傳失敗，請檢查網路', 'error');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = originalHtml;
+            }
+        }
+
+        async function toggleRulePin(ruleId) {
+            const rules = getNormalizedRules();
+            const target = rules.find(r => r.id === ruleId);
+            if (!target) return;
+            const nextPin = target.pinned ? 0 : 1;
+
+            const rawTarget = ruleRecords.find(r => String(r.id) === ruleId);
+            if (rawTarget) rawTarget.pinned = nextPin;
+            saveLocalRulesFallback(ruleRecords);
+            renderRulesBoard();
+            showToast(nextPin === 1 ? '已置頂這條規則 📌' : '已取消置頂', 'info');
+
+            try {
+                await fetch(API_URL, {
+                    method: 'POST', mode: 'no-cors',
+                    body: JSON.stringify({ type: 'rule_pin', id: ruleId, pinned: nextPin })
+                });
+                if (hasCloudRuleField) setTimeout(() => fetchData(true), 1000);
+            } catch (e) {
+                showToast('同步置頂狀態失敗', 'error');
+            }
+        }
+
+        function requestDeleteRule(ruleId) {
+            const rules = getNormalizedRules();
+            const target = rules.find(r => r.id === ruleId);
+            if (!target) return;
+            deletingRuleId = ruleId;
+            const titleEl = document.getElementById('rule-delete-title');
+            if (titleEl) titleEl.innerText = `確定要移除「${target.title}」嗎？`;
+            document.getElementById('rule-delete-modal').classList.remove('hidden');
+        }
+
+        function closeRuleDeleteModal() {
+            document.getElementById('rule-delete-modal').classList.add('hidden');
+            deletingRuleId = null;
+        }
+
+        async function confirmDeleteRule() {
+            if (!deletingRuleId) return;
+            const targetId = deletingRuleId;
+            closeRuleDeleteModal();
+
+            ruleRecords = ruleRecords.filter(r => String(r.id) !== targetId);
+            saveLocalRulesFallback(ruleRecords);
+            renderRulesBoard();
+            showToast('已從佈告欄移除規則 🗑️', 'info');
+
+            try {
+                await fetch(API_URL, {
+                    method: 'POST', mode: 'no-cors',
+                    body: JSON.stringify({ type: 'rule_delete', id: targetId })
+                });
+                if (hasCloudRuleField) setTimeout(() => fetchData(true), 1000);
+            } catch (e) {
+                showToast('雲端移除失敗，請檢查網路', 'error');
+            }
+        }
+
+        function copySingleRule(ruleId) {
+            const rules = getNormalizedRules();
+            const r = rules.find(x => x.id === ruleId);
+            if (!r) return;
+            const catMeta = RULE_CATEGORIES[r.cat] || RULE_CATEGORIES.table;
+            const text = [
+                `📌 【188之戰・牌桌規則】${r.title}`,
+                `分類：${catMeta.label}`,
+                r.content,
+                `（✍️ ${r.author} · ${r.date ? r.date.replace(/-/g, '/') : ''}）`
+            ].filter(Boolean).join('\n');
+            copyTextToClipboard(text).then(() => {
+                showToast(`已複製規則「${r.title}」📋`, 'success');
+            });
+        }
+
+        function copyAllRules() {
+            const rules = getNormalizedRules();
+            if (rules.length === 0) { showToast('佈告欄目前還沒有規則可以複製喔！', 'warning'); return; }
+            const lines = [`📌 【188之戰・牌桌規則佈告欄（共 ${rules.length} 條）】`];
+            rules.forEach((r, idx) => {
+                const catMeta = RULE_CATEGORIES[r.cat] || RULE_CATEGORIES.table;
+                lines.push(`\n${idx + 1}. ${r.pinned ? '📌 ' : ''}${r.title}（${catMeta.label}）`);
+                if (r.content) lines.push(r.content);
+            });
+            copyTextToClipboard(lines.join('\n')).then(() => {
+                showToast(`已複製全部 ${rules.length} 條規則！📌`, 'success');
+            });
+        }
+
+        // === 留言板 ===
+        async function submitMessage() {
+            const date = document.getElementById('msg-date').value;
+            const name = document.getElementById('msg-name').value.trim();
+            const content = document.getElementById('msg-content').value.trim();
+            const btn = document.querySelector('button[onclick="submitMessage()"]');
+
+            if (!date || !name || !content) { showToast('請填寫日期、名字與留言內容喔！', 'warning'); return; }
+
+            const originalText = btn.innerHTML;
+            btn.disabled = true; btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i>`;
+
+            try {
+                await fetch(API_URL, {
+                    method: 'POST', mode: 'no-cors',
+                    body: JSON.stringify({ type: 'message', date: date, name: name, message: content })
+                });
+                document.getElementById('msg-content').value = '';
+                document.getElementById('msg-date').value = getTodayString();
+                showToast('留言已發布！⚡', 'success');
+                await fetchData(true);
+            } catch (e) { showToast('發布失敗，請檢查網路', 'error'); } finally {
+                btn.disabled = false; btn.innerHTML = originalText;
+            }
+        }
+
+        function renderGuestbook() {
+            const list = document.getElementById('guestbook-list');
+            if (msgRecords.length === 0) {
+                list.innerHTML = `<div class="tech-card p-8 text-center text-dim text-xs font-bold">目前尚無留言紀錄...</div>`;
+                return;
+            }
+            const sortedMsgs = [...msgRecords].reverse();
+            const totalPages = Math.ceil(sortedMsgs.length / ITEMS_PER_PAGE);
+            if (currentPage < 1) currentPage = 1;
+            if (currentPage > totalPages) currentPage = totalPages;
+            const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
+            const currentData = sortedMsgs.slice(startIndex, startIndex + ITEMS_PER_PAGE);
+
+            const itemsHtml = currentData.map((msg, index) => {
+                const dStr = normalizeDate(msg.date);
+                const dateShow = dStr ? dStr.replace(/-/g, '/') : msg.date;
+                const safeName = escapeHtml(String(msg.name));
+                const safeMsg = escapeHtml(String(msg.message));
+                const firstChar = String(msg.name).substring(0, 1);
+
+                return `
+                <div class="flex gap-3 tech-card p-4 animate-fade-in" style="animation-delay: ${index * 0.04}s">
+                    ${buildTechAvatarHtml(firstChar, index, 'w-10 h-10 text-base')}
+                    <div class="flex-1 min-w-0">
+                        <div class="flex justify-between items-start mb-1 gap-2">
+                            <div class="font-black text-main text-sm truncate">${safeName}</div>
+                            <div class="text-[11px] font-tech text-sub tech-subcard px-2 py-0.5 rounded-full shrink-0 tabular-nums">${escapeHtml(dateShow)}</div>
+                        </div>
+                        <p class="text-sub text-sm font-bold leading-relaxed whitespace-pre-wrap break-words">${safeMsg}</p>
+                    </div>
+                </div>`;
+            }).join('');
+
+            const paginationHtml = `
+                <div class="flex justify-center items-center gap-4 mt-5 pt-2">
+                    <button type="button" onclick="changePage(-1)" ${currentPage === 1 ? 'disabled' : ''} class="w-10 h-10 rounded-xl tech-pill text-cyan-accent hover:border-cyan-400 transition disabled:opacity-35 disabled:cursor-not-allowed flex items-center justify-center font-bold"><i class="fa-solid fa-chevron-left"></i></button>
+                    <span class="text-xs font-tech font-black text-main tech-pill px-3.5 py-1.5 rounded-full">第 ${currentPage} / ${totalPages} 頁</span>
+                    <button type="button" onclick="changePage(1)" ${currentPage === totalPages ? 'disabled' : ''} class="w-10 h-10 rounded-xl tech-pill text-cyan-accent hover:border-cyan-400 transition disabled:opacity-35 disabled:cursor-not-allowed flex items-center justify-center font-bold"><i class="fa-solid fa-chevron-right"></i></button>
+                </div>`;
+
+            list.innerHTML = itemsHtml + paginationHtml;
+        }
+
+        function changePage(delta) {
+            currentPage += delta;
+            renderGuestbook();
+            document.getElementById('tab-guestbook').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        // === 玩家進階數據、稱號、頒獎台、排行榜 ===
+        function enrichPlayersStats(playersObj) {
+            const list = Object.values(playersObj);
+            if (list.length === 0) return;
+
+            list.forEach(p => {
+                p.scoresHistory.sort((a, b) => {
+                    if (a.date !== b.date) return a.date.localeCompare(b.date);
+                    if (a.round !== b.round) return a.round - b.round;
+                    return a.seq - b.seq;
+                });
+                p.avgScore = p.rounds > 0 ? Math.round(p.total / p.rounds) : 0;
+                p.winRate = p.rounds > 0 ? Math.round((p.wins / p.rounds) * 100) : 0;
+                p.recent5Scores = p.scoresHistory.slice(-5);
+                p.recent5Score = p.recent5Scores.reduce((acc, item) => acc + item.score, 0);
+                p.recent10Scores = p.scoresHistory.slice(-10);
+
+                let streakType = 'flat';
+                let streakCount = 0;
+                for (let i = p.scoresHistory.length - 1; i >= 0; i--) {
+                    const s = p.scoresHistory[i].score;
+                    if (streakCount === 0) {
+                        if (s > 0) { streakType = 'win'; streakCount = 1; }
+                        else if (s < 0) { streakType = 'loss'; streakCount = 1; }
+                        else break;
+                    } else {
+                        if ((streakType === 'win' && s > 0) || (streakType === 'loss' && s < 0)) streakCount++;
+                        else break;
+                    }
+                }
+                p.streakType = streakType;
+                p.streakCount = streakCount;
+
+                let maxW = 0, curW = 0, maxL = 0, curL = 0;
+                p.scoresHistory.forEach(item => {
+                    if (item.score > 0) { curW++; curL = 0; if (curW > maxW) maxW = curW; }
+                    else if (item.score < 0) { curL++; curW = 0; if (curL > maxL) maxL = curL; }
+                    else { curW = 0; curL = 0; }
+                });
+                p.maxWinStreak = maxW;
+                p.maxLossStreak = maxL;
+                p.swing = (p.maxWin || 0) - (p.maxLoss || 0);
+
+                const bhMap = {};
+                p.bigHands.forEach(h => {
+                    const key = String(h).trim();
+                    if (key) bhMap[key] = (bhMap[key] || 0) + 1;
+                });
+                p.bigHandCounts = Object.entries(bhMap)
+                    .map(([type, count]) => ({ type, count }))
+                    .sort((a, b) => b.count - a.count);
+                p.badges = [];
+            });
+
+            const byTotal = [...list].sort((a, b) => b.total - a.total);
+            byTotal.forEach((p, idx) => { p.totalRank = idx + 1; });
+
+            const maxBig = Math.max(0, ...list.map(p => p.bigCount));
+            const maxCont = Math.max(0, ...list.map(p => p.maxContinuance));
+            const maxLoanScore = Math.max(0, ...list.map(p => p.loanTotal > 0 ? p.loanTotal : p.loanCount));
+            const maxPen = Math.max(0, ...list.map(p => p.penaltyCount));
+            const maxFoul = Math.max(0, ...list.map(p => p.foulCount));
+            const qualifiedForRate = list.filter(p => p.rounds >= 3);
+            const ratePool = qualifiedForRate.length > 0 ? qualifiedForRate : list;
+            const maxWinRate = Math.max(0, ...ratePool.map(p => p.winRate));
+            const maxSwing = Math.max(0, ...ratePool.map(p => p.swing));
+
+            list.forEach(p => {
+                const badges = [];
+                if (p.totalRank === 1 && p.total > 0) badges.push({ text: '👑 雀神本尊', cls: 'bg-amber-500/15 text-amber-300 border-amber-400/40' });
+                else if (list.length >= 3 && p.totalRank === list.length && p.total < 0) badges.push({ text: '😇 慈善總裁', cls: 'bg-emerald-500/15 text-emerald-300 border-emerald-400/40' });
+                if (p.streakType === 'win' && p.streakCount >= 3) badges.push({ text: `🔥 ${p.streakCount}連勝中`, cls: 'bg-rose-500/15 text-score-win border-rose-400/40' });
+                else if (p.streakType === 'loss' && p.streakCount >= 3) badges.push({ text: `❄️ ${p.streakCount}連敗中`, cls: 'bg-sky-500/15 text-sky-300 border-sky-400/40' });
+                if (maxBig > 0 && p.bigCount === maxBig) badges.push({ text: '🀄 大牌製造機', cls: 'bg-amber-500/15 text-amber-300 border-amber-400/35' });
+                if (maxLoanScore > 0 && (p.loanTotal > 0 ? p.loanTotal : p.loanCount) === maxLoanScore) badges.push({ text: '🏦 瑞銀VIP', cls: 'bg-emerald-500/15 text-emerald-300 border-emerald-400/35' });
+                if (maxCont >= 3 && p.maxContinuance === maxCont) badges.push({ text: '🔥 連莊狂魔', cls: 'bg-purple-500/15 text-purple-300 border-purple-400/35' });
+                if (p.rounds >= 3 && maxWinRate >= 55 && p.winRate === maxWinRate) badges.push({ text: '🎯 勝率之神', cls: 'bg-sky-500/15 text-sky-300 border-sky-400/35' });
+                if (p.rounds >= 3 && maxSwing >= 600 && p.swing === maxSwing) badges.push({ text: '🎢 雲霄飛車', cls: 'bg-pink-500/15 text-pink-300 border-pink-400/35' });
+                if (maxPen >= 2 && p.penaltyCount === maxPen) badges.push({ text: '🙀 相公達人', cls: 'bg-orange-500/15 text-orange-300 border-orange-400/35' });
+                if (maxFoul >= 1 && p.foulCount === maxFoul) badges.push({ text: '🤡 詐胡慣犯', cls: 'bg-rose-500/15 text-score-win border-rose-400/35' });
+                if (badges.length === 0) {
+                    if (p.rounds < 3) badges.push({ text: '⚡ 潛力新星', cls: 'bg-cyan-500/15 text-cyan-300 border-cyan-400/35' });
+                    else badges.push({ text: '⚖️ 穩健雀友', cls: 'bg-cyan-500/15 text-cyan-300 border-cyan-400/35' });
+                }
+                p.badges = badges;
+            });
+        }
+
+        function formatShortDate(dateStr) {
+            if (!dateStr) return '';
+            const parts = String(dateStr).split('-');
+            if (parts.length === 3) return `${parseInt(parts[1])}/${parseInt(parts[2])}`;
+            return dateStr;
+        }
+
+        function renderPodium(sortedByTotal) {
+            const container = document.getElementById('podium-container');
+            if (!container) return;
+            if (!sortedByTotal || sortedByTotal.length === 0) {
+                container.innerHTML = `<div class="col-span-3 text-center text-sub py-5 text-sm font-bold flex flex-col items-center">
+                    <div class="text-3xl mb-1.5">🀄</div>
+                    <div class="leading-relaxed">2027 賽季全新開跑！<br>等待首位雀神登基 👑</div>
+                </div>`;
+                return;
+            }
+            const [first, second, third] = sortedByTotal;
+
+            const buildSlot = (p, rank) => {
+                if (!p) return `<div></div>`;
+                const encoded = encodeURIComponent(p.name);
+                const scoreColor = p.total >= 0 ? 'text-score-win' : 'text-score-lose';
+                const config = {
+                    1: {
+                        medal: '🥇',
+                        avatar: 'w-14 h-14 text-2xl from-amber-300 to-amber-500 text-slate-950 ring-2 ring-amber-300 shadow-[0_0_18px_rgba(251,191,36,0.45)]',
+                        box: 'bg-amber-500/15 border-amber-400/50 pt-3 pb-3.5 min-h-[116px]',
+                        crown: '<div class="text-xl leading-none mb-1">👑</div>'
+                    },
+                    2: {
+                        medal: '🥈',
+                        avatar: 'w-12 h-12 text-lg from-slate-300 to-slate-500 text-slate-950 ring-2 ring-slate-300/60',
+                        box: 'tech-subcard pt-2.5 pb-2.5 min-h-[94px]',
+                        crown: ''
+                    },
+                    3: {
+                        medal: '🥉',
+                        avatar: 'w-12 h-12 text-lg from-cyan-400 to-blue-600 text-white ring-2 ring-cyan-300/60',
+                        box: 'tech-subcard pt-2.5 pb-2.5 min-h-[84px]',
+                        crown: ''
+                    }
+                }[rank];
+
+                return `
+                    <button type="button" onclick="openPlayerProfile(decodeURIComponent('${encoded}'))" class="flex flex-col items-center group active:scale-95 transition w-full">
+                        ${config.crown}
+                        <div class="${config.avatar} bg-gradient-to-br rounded-2xl flex items-center justify-center font-black mb-1.5 relative">
+                            ${escapeHtml(p.name.charAt(0))}
+                            <span class="absolute -bottom-1 -right-1 text-sm">${config.medal}</span>
+                        </div>
+                        <div class="w-full rounded-2xl border px-1.5 flex flex-col items-center justify-center ${config.box}">
+                            <div class="font-black text-main text-sm truncate max-w-full">${escapeHtml(p.name)}</div>
+                            <div class="font-tech font-black text-base tabular-nums ${scoreColor} mt-0.5">${p.total > 0 ? '+' : ''}${p.total}</div>
+                            <div class="text-[11px] font-bold text-sub tabular-nums mt-0.5">勝率 ${p.winRate}%</div>
+                        </div>
+                    </button>
+                `;
+            };
+
+            container.innerHTML = `${buildSlot(second, 2)}${buildSlot(first, 1)}${buildSlot(third, 3)}`;
+        }
+
+        function renderLegendRecords(best, worst) {
+            const box = document.getElementById('legend-records');
+            if (!box) return;
+            if (!best && !worst) { box.innerHTML = ''; return; }
+
+            const bestHtml = best ? `
+                <button type="button" onclick="openPlayerProfile(decodeURIComponent('${encodeURIComponent(best.name)}'))" class="tech-card p-3.5 flex flex-col items-center text-center hover:border-rose-400/60 active:scale-95 transition">
+                    <div class="text-2xl mb-1">🚀</div>
+                    <div class="text-xs font-black text-score-win bg-rose-500/15 border border-rose-400/35 px-2.5 py-0.5 rounded-full mb-1">單醬神蹟</div>
+                    <div class="font-black text-main text-sm w-full px-1 truncate">${escapeHtml(best.name)}</div>
+                    <div class="font-tech font-black text-xl sm:text-2xl text-score-win tabular-nums leading-tight mt-0.5">+${best.score}</div>
+                    <div class="text-[11px] font-tech font-bold text-dim tabular-nums mt-0.5">${formatShortDate(best.date)}</div>
+                </button>` : `<div class="tech-card p-3.5 text-center text-xs text-dim font-bold flex items-center justify-center">尚無單醬神蹟</div>`;
+
+            const worstHtml = worst ? `
+                <button type="button" onclick="openPlayerProfile(decodeURIComponent('${encodeURIComponent(worst.name)}'))" class="tech-card p-3.5 flex flex-col items-center text-center hover:border-emerald-400/60 active:scale-95 transition">
+                    <div class="text-2xl mb-1">💸</div>
+                    <div class="text-xs font-black text-emerald-300 bg-emerald-500/15 border border-emerald-400/35 px-2.5 py-0.5 rounded-full mb-1">單醬慘案</div>
+                    <div class="font-black text-main text-sm w-full px-1 truncate">${escapeHtml(worst.name)}</div>
+                    <div class="font-tech font-black text-xl sm:text-2xl text-score-lose tabular-nums leading-tight mt-0.5">${worst.score}</div>
+                    <div class="text-[11px] font-tech font-bold text-dim tabular-nums mt-0.5">${formatShortDate(worst.date)}</div>
+                </button>` : `<div class="tech-card p-3.5 text-center text-xs text-dim font-bold flex items-center justify-center">尚無單醬慘案</div>`;
+
+            box.innerHTML = bestHtml + worstHtml;
+        }
+
+        function setRankSort(mode) {
+            currentRankSort = mode;
+            ['total', 'winRate', 'recent'].forEach(m => {
+                const btn = document.getElementById(`sort-btn-${m}`);
+                if (!btn) return;
+                if (m === mode) btn.className = 'rank-sort-btn py-2 rounded-xl text-xs font-black transition btn-cyber-primary';
+                else btn.className = 'rank-sort-btn py-2 rounded-xl text-xs font-black transition text-sub hover:text-main';
+            });
+            renderLeaderboard();
+        }
+
+        function renderLeaderboard() {
+            const container = document.getElementById('rank-list');
+            if (!container) return;
+            if (!latestPlayersList || latestPlayersList.length === 0) {
+                container.innerHTML = `<div class="text-center text-sub py-6 text-sm font-bold">目前尚無戰績資料</div>`;
+                return;
+            }
+
+            const players = [...latestPlayersList].sort((a, b) => {
+                if (currentRankSort === 'winRate') {
+                    const aQ = a.rounds >= 3 ? 1 : 0;
+                    const bQ = b.rounds >= 3 ? 1 : 0;
+                    if (aQ !== bQ) return bQ - aQ;
+                    return b.winRate - a.winRate || b.total - a.total;
+                }
+                if (currentRankSort === 'recent') return b.recent5Score - a.recent5Score || b.total - a.total;
+                return b.total - a.total;
+            });
+
+            const getMetricVal = (p) => {
+                if (currentRankSort === 'winRate') return p.winRate;
+                if (currentRankSort === 'recent') return p.recent5Score;
+                return p.total;
+            };
+            const maxAbs = Math.max(1, ...players.map(p => Math.abs(getMetricVal(p))));
+
+            container.innerHTML = players.map((p, index) => {
+                let rankStyle = "tech-subcard";
+                let badgeBg = "bg-cyan-500/15 text-cyan-accent border-cyan-400/35";
+                let rankLabel = `${index + 1}`;
+
+                if (index === 0) { rankLabel = `🥇`; rankStyle = "bg-amber-500/15 border-amber-400/50"; badgeBg = "bg-amber-400 text-slate-950 border-amber-200"; }
+                else if (index === 1) { rankLabel = `🥈`; badgeBg = "bg-slate-300/20 text-main border-slate-400/40"; }
+                else if (index === 2) { rankLabel = `🥉`; badgeBg = "bg-orange-500/15 text-orange-300 border-orange-400/35"; }
+
+                const val = getMetricVal(p);
+                let metricDisplay = '', metricSub = '', scoreColor = 'text-sub', barColor = 'bg-slate-500';
+                let barWidth = Math.max(6, Math.round((Math.abs(val) / maxAbs) * 100));
+
+                if (currentRankSort === 'winRate') {
+                    metricDisplay = `${p.winRate}%`;
+                    metricSub = `${p.wins}勝/${p.rounds}局`;
+                    scoreColor = p.winRate >= 50 ? 'text-cyan-accent' : 'text-sky-300';
+                    barColor = p.winRate >= 50 ? 'bg-cyan-400' : 'bg-blue-500';
+                    barWidth = Math.max(6, p.winRate);
+                } else if (currentRankSort === 'recent') {
+                    metricDisplay = `${val > 0 ? '+' : ''}${val}`;
+                    metricSub = `近${p.recent5Scores.length}醬`;
+                    scoreColor = val > 0 ? 'text-score-win' : (val < 0 ? 'text-score-lose' : 'text-dim');
+                    barColor = val >= 0 ? 'bg-rose-400' : 'bg-emerald-400';
+                } else {
+                    metricDisplay = `${val > 0 ? '+' : ''}${val}`;
+                    metricSub = '累計總分';
+                    scoreColor = val >= 0 ? 'text-score-win' : 'text-score-lose';
+                    barColor = val >= 0 ? 'bg-rose-400' : 'bg-emerald-400';
+                }
+
+                const topBadges = p.badges.slice(0, 2).map(b =>
+                    `<span class="text-[11px] font-black px-2 py-0.5 rounded-full border ${b.cls}">${b.text}</span>`
+                ).join('');
+
+                const recentDots = p.recent5Scores.map(r => {
+                    if (r.score > 0) return `<span class="w-2.5 h-2.5 rounded-full bg-rose-400 inline-block" title="+${r.score}"></span>`;
+                    if (r.score < 0) return `<span class="w-2.5 h-2.5 rounded-full bg-emerald-400 inline-block" title="${r.score}"></span>`;
+                    return `<span class="w-2.5 h-2.5 rounded-full bg-slate-500 inline-block" title="0"></span>`;
+                }).join('');
+
+                const encoded = encodeURIComponent(p.name);
+                return `
+                    <button type="button" onclick="openPlayerProfile(decodeURIComponent('${encoded}'))" class="w-full text-left p-3.5 rounded-2xl border ${rankStyle} active:scale-[0.98] transition hover:border-cyan-400/60 block">
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-3 min-w-0 flex-1">
+                                <div class="text-base font-tech font-black ${badgeBg} w-10 h-10 flex items-center justify-center rounded-xl border shrink-0 tabular-nums">${rankLabel}</div>
+                                <div class="min-w-0 flex-1">
+                                    <div class="flex items-center flex-wrap gap-1.5">
+                                        <span class="font-black text-main text-base truncate">${escapeHtml(p.name)}</span>
+                                        ${topBadges}
+                                    </div>
+                                    <div class="flex items-center flex-wrap gap-x-2 gap-y-1 mt-1 text-xs text-sub font-bold">
+                                        <span class="tabular-nums whitespace-nowrap">共 ${p.rounds} 局 · 勝率 ${p.winRate}%</span>
+                                        <span class="inline-flex items-center gap-1 tech-pill px-1.5 py-0.5 rounded-full shrink-0" title="近期走勢 (紅贏/綠輸)">${recentDots}</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="text-right shrink-0 flex items-center gap-1.5">
+                                <div>
+                                    <div class="font-tech font-black text-lg ${scoreColor} tabular-nums leading-tight">${metricDisplay}</div>
+                                    <div class="text-[11px] font-bold text-dim tabular-nums">${metricSub}</div>
+                                </div>
+                                <i class="fa-solid fa-chevron-right text-xs text-cyan-accent opacity-60"></i>
+                            </div>
+                        </div>
+                        <div class="mt-2.5 h-1.5 w-full bg-black/25 rounded-full overflow-hidden">
+                            <div class="h-full rounded-full ${barColor} opacity-90 transition-all duration-300" style="width: ${barWidth}%"></div>
+                        </div>
+                    </button>`;
+            }).join('');
+        }
+
+        function renderKings(playersObj) {
+            const list = Object.values(playersObj || {});
+            const findKings = (getter, pool = list) => {
+                if (pool.length === 0) return null;
+                const maxVal = Math.max(...pool.map(getter));
+                if (maxVal <= 0) return null;
+                const winners = pool.filter(p => getter(p) === maxVal);
+                return { names: winners.map(p => p.name).join(' & '), count: maxVal, winners };
+            };
+
+            const bigKing = findKings(p => p.bigCount);
+            const foulKing = findKings(p => p.foulCount);
+            const penaltyKing = findKings(p => p.penaltyCount);
+            const continuanceKing = findKings(p => p.maxContinuance);
+
+            const hasLoanAmount = list.some(p => p.loanTotal > 0);
+            const loanKing = hasLoanAmount ? findKings(p => p.loanTotal) : findKings(p => p.loanCount);
+            const ratePool = list.filter(p => p.rounds >= 3);
+            const winRateKing = findKings(p => p.winRate, ratePool.length > 0 ? ratePool : list);
+
+            const updateKingUI = (id, data, formatter) => {
+                const nameEl = document.getElementById(id);
+                const valEl = document.getElementById(id + '-val');
+                if (!nameEl || !valEl) return;
+                nameEl.classList.remove('text-xs');
+                nameEl.classList.add('text-sm');
+                if (data) {
+                    nameEl.innerText = data.names;
+                    if (data.names.length > 10) nameEl.classList.replace('text-sm', 'text-xs');
+                    valEl.innerText = formatter(data);
+                } else {
+                    nameEl.innerText = "從缺";
+                    valEl.innerText = formatter(null);
+                }
+            };
+
+            updateKingUI('king-big', bigKing, d => d ? `${d.count}次` : '0次');
+            updateKingUI('king-foul', foulKing, d => d ? `${d.count}次` : '0次');
+            updateKingUI('king-penalty', penaltyKing, d => d ? `${d.count}次` : '0次');
+            updateKingUI('king-continuance', continuanceKing, d => d ? `${d.count}連莊` : '0連莊');
+            updateKingUI('king-loan', loanKing, d => {
+                if (!d) return '0次';
+                if (hasLoanAmount) {
+                    const cnt = d.winners.length === 1 ? ` (${d.winners[0].loanCount}次)` : '';
+                    return `$${d.count}${cnt}`;
+                }
+                return `${d.count}次`;
+            });
+            updateKingUI('king-winrate', winRateKing, d => d ? `${d.count}%` : '0%');
+        }
+
+        // === 玩家個人檔案卡 Modal ===
+        function getHandThermometer(p) {
+            const r5 = p.recent5Score || 0;
+            if ((p.streakType === 'win' && p.streakCount >= 3) || r5 >= 1000) {
+                return { icon: '🔥', temp: '98°C', label: '核心過熱', pct: 95, barCls: 'from-amber-400 via-orange-500 to-rose-500', textCls: 'text-score-win', quip: '手氣滾燙！三家看到你摸牌都在抖' };
+            }
+            if ((p.streakType === 'win' && p.streakCount >= 2) || r5 > 200) {
+                return { icon: '⚡', temp: '76°C', label: '高壓順風', pct: 74, barCls: 'from-cyan-400 to-amber-400', textCls: 'text-amber-300', quip: '手感正溫熱，坐上桌就是賺' };
+            }
+            if ((p.streakType === 'loss' && p.streakCount >= 3) || r5 <= -1000) {
+                return { icon: '🥶', temp: '-5°C', label: '低溫冰庫', pct: 12, barCls: 'from-blue-600 to-cyan-400', textCls: 'text-cyan-accent', quip: '冷凍庫模式！建議重開機換手氣' };
+            }
+            if ((p.streakType === 'loss' && p.streakCount >= 2) || r5 < -200) {
+                return { icon: '🧊', temp: '28°C', label: '微涼逆風', pct: 32, barCls: 'from-sky-500 to-teal-400', textCls: 'text-sky-300', quip: '最近小逆風，隨時準備反彈大逆轉' };
+            }
+            return { icon: '🌤️', temp: '55°C', label: '系統穩定', pct: 54, barCls: 'from-emerald-400 to-cyan-400', textCls: 'text-score-lose', quip: '穩如泰山，進可攻退可守' };
+        }
+
+        function openPlayerProfile(playerName) {
+            const p = latestPlayersMap[playerName];
+            if (!p) return;
+            activeProfilePlayerName = playerName;
+
+            const avatarContainer = document.getElementById('profile-avatar-wrap');
+            if (avatarContainer) {
+                avatarContainer.innerHTML = buildTechAvatarHtml(p.name.charAt(0), (p.totalRank || 1) - 1, 'w-14 h-14 text-2xl');
+            }
+            document.getElementById('profile-name').innerText = p.name;
+            document.getElementById('profile-rank').innerText = `2027 總榜第 ${p.totalRank} 名`;
+
+            document.getElementById('profile-badges').innerHTML = p.badges.map(b =>
+                `<span class="text-xs font-black px-2.5 py-0.5 rounded-full border ${b.cls}">${b.text}</span>`
+            ).join('');
+
+            const totalColor = p.total >= 0 ? 'text-score-win' : 'text-score-lose';
+            document.getElementById('profile-stats-grid').innerHTML = `
+                <div class="tech-subcard p-3 text-center">
+                    <div class="text-xs font-bold text-sub">累計總分</div>
+                    <div class="text-xl font-tech font-black tabular-nums ${totalColor}">${p.total > 0 ? '+' : ''}${p.total}</div>
+                </div>
+                <div class="tech-subcard p-3 text-center">
+                    <div class="text-xs font-bold text-sub">總出賽</div>
+                    <div class="text-xl font-tech font-black text-main tabular-nums">${p.rounds} 局</div>
+                    <div class="text-[11px] font-bold text-dim tabular-nums">${p.wins}勝 ${p.losses}敗</div>
+                </div>
+                <div class="tech-subcard p-3 text-center">
+                    <div class="text-xs font-bold text-sub">單局勝率</div>
+                    <div class="text-xl font-tech font-black text-cyan-accent tabular-nums">${p.winRate}%</div>
+                </div>
+                <div class="tech-subcard p-3 text-center">
+                    <div class="text-xs font-bold text-sub">近5醬手氣</div>
+                    <div class="text-xl font-tech font-black tabular-nums ${p.recent5Score >= 0 ? 'text-score-win' : 'text-score-lose'}">${p.recent5Score > 0 ? '+' : ''}${p.recent5Score}</div>
+                </div>
+                <div class="tech-subcard p-3 text-center">
+                    <div class="text-xs font-bold text-sub">單醬最神</div>
+                    <div class="text-lg font-tech font-black text-score-win tabular-nums">${p.maxWin !== null ? '+' + p.maxWin : '-'}</div>
+                    <div class="text-[11px] font-tech font-bold text-dim tabular-nums">${p.maxWinDate ? formatShortDate(p.maxWinDate) : ''}</div>
+                </div>
+                <div class="tech-subcard p-3 text-center">
+                    <div class="text-xs font-bold text-sub">單醬最慘</div>
+                    <div class="text-lg font-tech font-black text-score-lose tabular-nums">${p.maxLoss !== null ? p.maxLoss : '-'}</div>
+                    <div class="text-[11px] font-tech font-bold text-dim tabular-nums">${p.maxLossDate ? formatShortDate(p.maxLossDate) : ''}</div>
+                </div>
+            `;
+
+            document.getElementById('profile-fun-bar').innerHTML = `
+                <div class="text-center"><div class="text-[11px] text-sub font-bold">連莊</div><div class="font-tech font-black text-purple-300 tabular-nums">${p.maxContinuance}</div></div>
+                <div class="text-center"><div class="text-[11px] text-sub font-bold">大牌</div><div class="font-tech font-black text-amber-300 tabular-nums">${p.bigCount}</div></div>
+                <div class="text-center"><div class="text-[11px] text-sub font-bold">相公</div><div class="font-tech font-black text-orange-300 tabular-nums">${p.penaltyCount}</div></div>
+                <div class="text-center"><div class="text-[11px] text-sub font-bold">詐胡</div><div class="font-tech font-black text-score-win tabular-nums">${p.foulCount}</div></div>
+                <div class="text-center"><div class="text-[11px] text-sub font-bold">增貸</div><div class="font-tech font-black text-emerald-300 tabular-nums">${p.loanTotal > 0 ? '$' + p.loanTotal : p.loanCount + '次'}</div></div>
+            `;
+
+            const thermo = getHandThermometer(p);
+            document.getElementById('profile-thermometer').innerHTML = `
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                    <span class="text-xs font-black text-main">🌡️ 近期手氣溫度計</span>
+                    <span class="text-xs font-tech font-black ${thermo.textCls} tabular-nums">${thermo.icon} ${thermo.temp} · ${thermo.label}</span>
+                </div>
+                <div class="h-2 w-full bg-black/25 rounded-full overflow-hidden mb-1.5">
+                    <div class="h-full rounded-full bg-gradient-to-r ${thermo.barCls} transition-all duration-500" style="width: ${thermo.pct}%"></div>
+                </div>
+                <div class="text-[11px] font-bold text-sub">${thermo.quip}</div>
+            `;
+
+            const chartEl = document.getElementById('profile-trend-chart');
+            const recent = p.recent10Scores;
+            if (recent.length === 0) {
+                chartEl.innerHTML = `<div class="text-center text-xs text-dim py-4 w-full">尚無走勢資料</div>`;
+            } else {
+                const maxVal = Math.max(100, ...recent.map(r => Math.abs(r.score)));
+                chartEl.innerHTML = recent.map(r => {
+                    const pct = Math.max(12, Math.round((Math.abs(r.score) / maxVal) * 100));
+                    const isPos = r.score > 0;
+                    const isNeg = r.score < 0;
+                    return `
+                        <div class="flex-1 flex flex-col items-center h-28 min-w-0" title="${r.date} 第${r.round}醬: ${r.score > 0 ? '+' : ''}${r.score}">
+                            <div class="flex-1 w-full flex flex-col justify-end items-center pb-0.5">
+                                ${isPos ? `<span class="text-[9px] font-tech font-black text-score-win leading-none mb-0.5 tabular-nums">+${r.score}</span><div class="w-full max-w-[16px] bg-rose-400 rounded-t-md" style="height: ${pct}%"></div>` : ''}
+                            </div>
+                            <div class="w-full h-[1px] bg-cyan-400/40"></div>
+                            <div class="flex-1 w-full flex flex-col justify-start items-center pt-0.5">
+                                ${isNeg ? `<div class="w-full max-w-[16px] bg-emerald-400 rounded-b-md" style="height: ${pct}%"></div><span class="text-[9px] font-tech font-black text-score-lose leading-none mt-0.5 tabular-nums">${r.score}</span>` : (!isPos ? `<div class="w-2 h-2 rounded-full bg-slate-500 mt-1"></div>` : '')}
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            const handsEl = document.getElementById('profile-big-hands');
+            if (p.bigHandCounts.length > 0) {
+                handsEl.innerHTML = p.bigHandCounts.map(g =>
+                    `<span class="text-xs font-black bg-amber-500/15 text-amber-300 border border-amber-400/40 px-2.5 py-1 rounded-full tabular-nums">🀄 ${escapeHtml(g.type)} ×${g.count}</span>`
+                ).join('');
+            } else {
+                handsEl.innerHTML = `<span class="text-xs text-dim font-bold">目前還沒有胡過特殊大牌，繼續加油！</span>`;
+            }
+
+            document.getElementById('player-profile-modal').classList.remove('hidden');
+        }
+
+        function closePlayerProfileModal() {
+            document.getElementById('player-profile-modal').classList.add('hidden');
+            activeProfilePlayerName = null;
+        }
+
+        function copyPlayerProfileCard() {
+            const p = latestPlayersMap[activeProfilePlayerName];
+            if (!p) return;
+            const titleStr = p.badges.slice(0, 2).map(b => b.text).join(' ');
+            const thermo = getHandThermometer(p);
+            const lines = [
+                `⚡ 【188之戰・2027 戰績卡】`,
+                `👤 ${p.name}（總榜第 ${p.totalRank} 名） ${titleStr}`,
+                `💰 累計總分：${p.total > 0 ? '+' : ''}${p.total}（共 ${p.rounds} 局｜${p.wins}勝 ${p.losses}敗）`,
+                `🎯 單局勝率：${p.winRate}%｜🔥 近5醬：${p.recent5Score > 0 ? '+' : ''}${p.recent5Score}`,
+                `🌡️ 手氣溫度：${thermo.icon} ${thermo.temp} ${thermo.label}（${thermo.quip}）`,
+                `🚀 單醬最神：${p.maxWin !== null ? '+' + p.maxWin : '-'}｜💸 最慘：${p.maxLoss !== null ? p.maxLoss : '-'}`,
+                `👑 最高連莊 ${p.maxContinuance}｜🀄 大牌 ${p.bigCount}｜🙀 相公 ${p.penaltyCount}｜🤡 詐胡 ${p.foulCount}`
+            ];
+            copyTextToClipboard(lines.join('\n')).then(() => {
+                showToast(`已複製「${p.name}」的戰績卡！⚡`, 'success');
+            });
+        }
+
+        // === 成就圖鑑與趣味里程碑 ===
+        const SSR_BIG_HANDS = new Set(['天胡', '地胡', '人胡', '八仙過海', '字一色', '大四喜', '七搶一', '五暗刻']);
+        const SR_BIG_HANDS = new Set(['小四喜', '清一色', '大三元', '四暗刻', 'Migi', 'migi', 'MIGI']);
+
+        function getBigHandRarity(type) {
+            if (SSR_BIG_HANDS.has(type)) {
+                return {
+                    tier: 'SSR', icon: '🌟',
+                    badgeCls: 'bg-gradient-to-r from-amber-400 to-purple-500 text-slate-950',
+                    cardUnlocked: 'border-amber-400/60 shadow-[0_0_20px_-8px_rgba(251,191,36,0.4)]',
+                    lockedHint: '傳說級神牌，胡到直接封神！'
+                };
+            }
+            if (SR_BIG_HANDS.has(type)) {
+                return {
+                    tier: 'SR', icon: '🔥',
+                    badgeCls: 'bg-gradient-to-r from-cyan-400 to-blue-500 text-slate-950',
+                    cardUnlocked: 'border-cyan-400/55 shadow-[0_0_18px_-8px_rgba(34,211,238,0.35)]',
+                    lockedHint: '高難度稀有牌型，等你來破蛋！'
+                };
+            }
+            return {
+                tier: 'R', icon: '🀄',
+                badgeCls: 'bg-emerald-400/20 text-emerald-300 border border-emerald-400/40',
+                cardUnlocked: 'border-emerald-400/40',
+                lockedHint: '經典大牌，下一醬就靠你解鎖！'
+            };
+        }
+
+        function setAchView(view) {
+            currentAchView = view;
+            const tabBig = document.getElementById('ach-tab-bighands');
+            const tabMile = document.getElementById('ach-tab-milestones');
+            const filterBar = document.getElementById('ach-filter-bar');
+            const bigList = document.getElementById('achievement-list');
+            const mileList = document.getElementById('milestone-list');
+
+            if (view === 'bighands') {
+                tabBig.className = 'py-2.5 rounded-xl text-sm font-black transition btn-cyber-primary';
+                tabMile.className = 'py-2.5 rounded-xl text-sm font-black transition text-sub hover:text-main';
+                filterBar.classList.remove('hidden');
+                bigList.classList.remove('hidden');
+                mileList.classList.add('hidden');
+            } else {
+                tabMile.className = 'py-2.5 rounded-xl text-sm font-black transition btn-cyber-primary';
+                tabBig.className = 'py-2.5 rounded-xl text-sm font-black transition text-sub hover:text-main';
+                filterBar.classList.add('hidden');
+                bigList.classList.add('hidden');
+                mileList.classList.remove('hidden');
+            }
+        }
+
+        function setAchFilter(filter) {
+            currentAchFilter = filter;
+            ['all', 'unlocked', 'locked'].forEach(f => {
+                const btn = document.getElementById(`ach-filter-${f}`);
+                if (!btn) return;
+                if (f === filter) btn.className = 'px-3 py-1.5 rounded-full text-xs font-black btn-cyber-primary transition';
+                else btn.className = 'px-3 py-1.5 rounded-full text-xs font-black tech-pill text-sub transition';
+            });
+            renderBigHandEncyclopedia();
+        }
+
+        function buildMilestones(playersList) {
+            const list = playersList || [];
+            return [
+                {
+                    id: 'ssr', icon: '👑', title: '傳說降臨', desc: '胡過任一張 SSR 傳說級大牌',
+                    holders: list.filter(p => p.bigHands.some(h => SSR_BIG_HANDS.has(String(h).trim())))
+                        .map(p => {
+                            const ssrList = [...new Set(p.bigHands.map(h => String(h).trim()).filter(h => SSR_BIG_HANDS.has(h)))];
+                            return { name: p.name, val: ssrList.join('/'), sort: ssrList.length };
+                        }).sort((a, b) => b.sort - a.sort)
+                },
+                {
+                    id: 'bigwin', icon: '🚀', title: '一戰封神', desc: '單醬狂贏 +1500 分以上',
+                    holders: list.filter(p => p.maxWin !== null && p.maxWin >= 1500)
+                        .map(p => ({ name: p.name, val: `+${p.maxWin}`, sort: p.maxWin })).sort((a, b) => b.sort - a.sort)
+                },
+                {
+                    id: 'bigloss', icon: '💸', title: '捐血英雄', desc: '單醬重傷 -1500 分以下仍屹立不搖',
+                    holders: list.filter(p => p.maxLoss !== null && p.maxLoss <= -1500)
+                        .map(p => ({ name: p.name, val: `${p.maxLoss}`, sort: Math.abs(p.maxLoss) })).sort((a, b) => b.sort - a.sort)
+                },
+                {
+                    id: 'cont', icon: '🔥', title: '連莊鬼神', desc: '單醬連莊達到 5 連莊以上',
+                    holders: list.filter(p => p.maxContinuance >= 5)
+                        .map(p => ({ name: p.name, val: `${p.maxContinuance}連莊`, sort: p.maxContinuance })).sort((a, b) => b.sort - a.sort)
+                },
+                {
+                    id: 'winstreak', icon: '⚡', title: '氣勢如虹', desc: '達成連續 5 醬以上贏錢',
+                    holders: list.filter(p => p.maxWinStreak >= 5)
+                        .map(p => ({ name: p.name, val: `${p.maxWinStreak}連勝`, sort: p.maxWinStreak })).sort((a, b) => b.sort - a.sort)
+                },
+                {
+                    id: 'lossstreak', icon: '❄️', title: '寒冬戰士', desc: '歷經 5 連敗以上仍堅持上桌',
+                    holders: list.filter(p => p.maxLossStreak >= 5)
+                        .map(p => ({ name: p.name, val: `${p.maxLossStreak}連敗`, sort: p.maxLossStreak })).sort((a, b) => b.sort - a.sort)
+                },
+                {
+                    id: 'collector', icon: '🌈', title: '牌型收藏家', desc: '個人解鎖 5 種以上不同大牌',
+                    holders: list.filter(p => p.bigHandCounts && p.bigHandCounts.length >= 5)
+                        .map(p => ({ name: p.name, val: `${p.bigHandCounts.length}種`, sort: p.bigHandCounts.length })).sort((a, b) => b.sort - a.sort)
+                },
+                {
+                    id: 'clean', icon: '😇', title: '零失誤模範生', desc: '打滿 5 局以上且 0 相公、0 詐胡',
+                    holders: list.filter(p => p.rounds >= 5 && p.penaltyCount === 0 && p.foulCount === 0)
+                        .map(p => ({ name: p.name, val: `${p.rounds}局零失誤`, sort: p.rounds })).sort((a, b) => b.sort - a.sort)
+                },
+                {
+                    id: 'ironman', icon: '🏋️', title: '麻將鐵人', desc: '累計出賽達 100 局以上',
+                    holders: list.filter(p => p.rounds >= 100)
+                        .map(p => ({ name: p.name, val: `${p.rounds}局`, sort: p.rounds })).sort((a, b) => b.sort - a.sort)
+                },
+                {
+                    id: 'ubs', icon: '🏦', title: '瑞銀貴賓', desc: '曾向瑞銀申請增貸救急',
+                    holders: list.filter(p => p.loanCount > 0)
+                        .map(p => ({ name: p.name, val: p.loanTotal > 0 ? `$${p.loanTotal}` : `${p.loanCount}次`, sort: p.loanTotal || p.loanCount })).sort((a, b) => b.sort - a.sort)
+                },
+                {
+                    id: 'penalty', icon: '🙀', title: '相公藝術家', desc: '累計相公達 3 次以上',
+                    holders: list.filter(p => p.penaltyCount >= 3)
+                        .map(p => ({ name: p.name, val: `${p.penaltyCount}次`, sort: p.penaltyCount })).sort((a, b) => b.sort - a.sort)
+                },
+                {
+                    id: 'foul', icon: '🤡', title: '詐胡勇者', desc: '曾留下詐胡歷史紀錄',
+                    holders: list.filter(p => p.foulCount >= 1)
+                        .map(p => ({ name: p.name, val: `${p.foulCount}次`, sort: p.foulCount })).sort((a, b) => b.sort - a.sort)
+                }
+            ];
+        }
+
+        function renderBigHandEncyclopedia() {
+            const container = document.getElementById('achievement-list');
+            if (!container) return;
+            const entries = Object.entries(latestAchievementMap || {});
+            const filtered = entries.filter(([, data]) => {
+                if (currentAchFilter === 'unlocked') return data.count > 0;
+                if (currentAchFilter === 'locked') return data.count === 0;
+                return true;
+            });
+
+            if (filtered.length === 0) {
+                const emptyMsg = currentAchFilter === 'locked'
+                    ? '🎉 太神啦！所有大牌都已全數解鎖！'
+                    : '目前沒有符合條件的大牌紀錄';
+                container.innerHTML = `<div class="tech-card p-8 text-center text-sub font-bold text-sm">${emptyMsg}</div>`;
+                return;
+            }
+
+            container.innerHTML = filtered.map(([type, data], idx) => {
+                const rarity = getBigHandRarity(type);
+                const unlocked = data.count > 0;
+
+                if (unlocked) {
+                    const sortedUsers = Object.entries(data.users).sort((a, b) => b[1] - a[1]);
+                    const topCount = sortedUsers[0][1];
+                    const usersHtml = sortedUsers.map(([name, count]) => {
+                        const isChamp = count === topCount;
+                        const encoded = encodeURIComponent(name);
+                        return `<button type="button" onclick="openPlayerProfile(decodeURIComponent('${encoded}'))" class="inline-flex items-center gap-1 tech-pill px-2.5 py-1 rounded-xl text-xs font-black ${isChamp ? 'border-amber-400/60' : ''} hover:border-cyan-400 active:scale-95 transition">
+                            ${isChamp ? '<span>👑</span>' : ''}<span>${escapeHtml(name)}</span><span class="font-tech text-cyan-accent tabular-nums">×${count}</span>
+                        </button>`;
+                    }).join('');
+
+                    const fbHtml = data.firstBlood
+                        ? `<div class="text-[11px] font-bold text-amber-300 bg-amber-500/15 border border-amber-400/35 px-2.5 py-1 rounded-lg inline-flex items-center gap-1 w-fit">
+                            <span>⚡ 首殺：</span><span class="font-black text-main">${escapeHtml(data.firstBlood.name)}</span>
+                            <span class="font-tech text-sub tabular-nums">(${formatShortDate(data.firstBlood.date)})</span>
+                           </div>`
+                        : '';
+
+                    return `
+                        <div class="tech-card border ${rarity.cardUnlocked} p-4 flex flex-col gap-2.5 animate-fade-in" style="animation-delay: ${Math.min(idx * 0.04, 0.25)}s">
+                            <div class="flex justify-between items-center gap-2">
+                                <div class="flex items-center gap-2 min-w-0">
+                                    <span class="text-xl shrink-0">${rarity.icon}</span>
+                                    <span class="font-black text-main text-lg truncate">${escapeHtml(type)}</span>
+                                    <span class="text-[10px] font-tech font-black px-2 py-0.5 rounded-full shrink-0 ${rarity.badgeCls}">${rarity.tier}</span>
+                                </div>
+                                <span class="text-xs font-tech font-black text-cyan-accent bg-cyan-500/15 border border-cyan-400/35 px-3 py-1 rounded-full shrink-0 tabular-nums">共 ${data.count} 次</span>
+                            </div>
+                            ${fbHtml}
+                            <div class="flex flex-wrap gap-1.5">${usersHtml}</div>
+                        </div>`;
+                }
+
+                return `
+                    <div class="tech-card border-dashed p-4 flex flex-col gap-2 opacity-65 animate-fade-in" style="animation-delay: ${Math.min(idx * 0.04, 0.25)}s">
+                        <div class="flex justify-between items-center gap-2">
+                            <div class="flex items-center gap-2 min-w-0">
+                                <span class="text-lg opacity-60 shrink-0">🔒</span>
+                                <span class="font-black text-sub text-lg truncate">${escapeHtml(type)}</span>
+                                <span class="text-[10px] font-tech font-black px-2 py-0.5 rounded-full shrink-0 opacity-60 ${rarity.badgeCls}">${rarity.tier}</span>
+                            </div>
+                            <span class="text-xs font-bold text-dim tech-subcard px-2.5 py-1 rounded-full shrink-0">待破蛋</span>
+                        </div>
+                        <div class="text-xs font-bold text-dim">${rarity.lockedHint}</div>
+                    </div>`;
+            }).join('');
+        }
+
+        function renderMilestones() {
+            const container = document.getElementById('milestone-list');
+            if (!container) return;
+            const milestones = buildMilestones(latestPlayersList);
+            const unlockedCount = milestones.filter(m => m.holders.length > 0).length;
+            const progEl = document.getElementById('ach-milestone-progress');
+            if (progEl) progEl.innerText = `${unlockedCount} / ${milestones.length}`;
+
+            const ordered = [...milestones].sort((a, b) => (b.holders.length > 0 ? 1 : 0) - (a.holders.length > 0 ? 1 : 0));
+
+            container.innerHTML = ordered.map((m, idx) => {
+                const unlocked = m.holders.length > 0;
+                if (unlocked) {
+                    const chips = m.holders.map((h, i) => {
+                        const encoded = encodeURIComponent(h.name);
+                        return `<button type="button" onclick="openPlayerProfile(decodeURIComponent('${encoded}'))" class="inline-flex items-center gap-1 tech-pill px-2.5 py-1 rounded-xl text-xs font-black ${i === 0 ? 'border-amber-400/60' : ''} hover:border-cyan-400 active:scale-95 transition">
+                            <span>${escapeHtml(h.name)}</span>
+                            <span class="font-tech text-cyan-accent tabular-nums">${escapeHtml(h.val)}</span>
+                        </button>`;
+                    }).join('');
+                    return `
+                        <div class="tech-card border-cyan-400/40 p-4 flex flex-col gap-2 animate-fade-in" style="animation-delay: ${Math.min(idx * 0.04, 0.25)}s">
+                            <div class="flex items-start justify-between gap-2">
+                                <div class="flex items-center gap-2.5 min-w-0">
+                                    <div class="w-10 h-10 rounded-xl tech-subcard flex items-center justify-center text-2xl shrink-0">${m.icon}</div>
+                                    <div class="min-w-0">
+                                        <div class="font-black text-main text-base leading-tight">${m.title}</div>
+                                        <div class="text-xs font-bold text-sub mt-0.5">${m.desc}</div>
+                                    </div>
+                                </div>
+                                <span class="text-xs font-tech font-black text-cyan-accent bg-cyan-500/15 border border-cyan-400/35 px-2.5 py-1 rounded-full shrink-0 tabular-nums">${m.holders.length} 人達成</span>
+                            </div>
+                            <div class="flex flex-wrap gap-1.5 pt-1">${chips}</div>
+                        </div>`;
+                }
+                return `
+                    <div class="tech-card border-dashed p-4 flex items-center justify-between gap-2 opacity-60 animate-fade-in" style="animation-delay: ${Math.min(idx * 0.04, 0.25)}s">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <div class="w-10 h-10 rounded-xl tech-subcard flex items-center justify-center text-xl grayscale opacity-50 shrink-0">${m.icon}</div>
+                            <div class="min-w-0">
+                                <div class="font-black text-sub text-base leading-tight">${m.title}</div>
+                                <div class="text-xs font-bold text-dim mt-0.5">${m.desc}</div>
+                            </div>
+                        </div>
+                        <span class="text-xs font-bold text-dim tech-subcard px-2.5 py-1 rounded-full shrink-0">🔒 未解鎖</span>
+                    </div>`;
+            }).join('');
+        }
+
+        function renderAchievements(map) {
+            latestAchievementMap = map || {};
+            const entries = Object.entries(latestAchievementMap);
+            const totalTypes = entries.length;
+            const unlockedTypes = entries.filter(([, d]) => d.count > 0).length;
+            const totalHits = entries.reduce((acc, [, d]) => acc + d.count, 0);
+            const pct = totalTypes > 0 ? Math.round((unlockedTypes / totalTypes) * 100) : 0;
+
+            const pctEl = document.getElementById('ach-progress-pct');
+            const barEl = document.getElementById('ach-progress-bar');
+            const subEl = document.getElementById('ach-summary-sub');
+            const totalEl = document.getElementById('ach-total-bighands');
+            if (pctEl) pctEl.innerText = `${pct}%`;
+            if (barEl) barEl.style.width = `${pct}%`;
+            if (subEl) subEl.innerText = `2027 大牌圖鑑已解鎖 ${unlockedTypes} / ${totalTypes} 種`;
+            if (totalEl) totalEl.innerText = `${totalHits} 次`;
+
+            renderBigHandEncyclopedia();
+            renderMilestones();
+            setAchView(currentAchView);
+        }
+
+        // === 智慧結算機（Hiki+Ring 合併為 Ring；Nissan+Bigi 合併為 Bigi） ===
+        let currentSettleSession = null;
+        let currentSettleDataKey = '';
+        let lastSettlementCopyText = '';
+
+        function groupPlayersForSettlement(rawPlayers) {
+            const memberToGroup = {};
+            SETTLE_GROUPS.forEach(g => g.members.forEach(m => { memberToGroup[m] = g; }));
+
+            const bucketMap = new Map();
+            const order = [];
+
+            rawPlayers.forEach(p => {
+                const score = parseInt(p.score) || 0;
+                const grp = memberToGroup[p.name];
+                if (grp) {
+                    if (!bucketMap.has(grp.rep)) {
+                        const entry = { name: grp.rep, score: 0, isGroup: true, details: [] };
+                        bucketMap.set(grp.rep, entry);
+                        order.push(entry);
+                    }
+                    const entry = bucketMap.get(grp.rep);
+                    entry.score += score;
+                    entry.details.push({ name: p.name, score });
+                } else {
+                    order.push({ name: p.name, score: score, isGroup: false, details: [{ name: p.name, score }] });
+                }
+            });
+
+            order.forEach(entry => {
+                if (entry.isGroup && entry.details.length > 1) {
+                    entry.displayLabel = `${entry.name} 組 (${entry.details.map(d => d.name).join('+')})`;
+                } else if (entry.isGroup && entry.details.length === 1 && entry.details[0].name !== entry.name) {
+                    entry.displayLabel = `${entry.name} (代${entry.details[0].name})`;
+                } else {
+                    entry.displayLabel = entry.name;
+                }
+            });
+            return order;
+        }
+
+        function renderGroupBreakdownHtml(groupedBase) {
+            return `
+                <div class="tech-subcard p-3 mb-3 space-y-2">
+                    <div class="text-[11px] font-black text-cyan-accent flex items-center gap-1.5">
+                        <i class="fa-solid fa-layer-group"></i> 分組加總明細（Hiki+Ring / Nissan+Bigi）
+                    </div>
+                    ${groupedBase.map(g => {
+                        const scoreColor = g.score > 0 ? 'text-score-win' : (g.score < 0 ? 'text-score-lose' : 'text-dim');
+                        const subText = g.details.length > 1
+                            ? g.details.map(d => `${escapeHtml(d.name)} ${d.score > 0 ? '+' : ''}${d.score}`).join(' / ')
+                            : (g.isGroup && g.details[0].name !== g.name ? `含 ${escapeHtml(g.details[0].name)}` : '');
+                        return `
+                            <div class="flex items-center justify-between gap-2 bg-black/20 rounded-xl px-3 py-2 border tech-divider">
+                                <div class="min-w-0">
+                                    <div class="font-black text-main text-sm truncate">${escapeHtml(g.displayLabel)}</div>
+                                    ${subText ? `<div class="text-[11px] font-bold text-sub tabular-nums truncate">${subText}</div>` : ''}
+                                </div>
+                                <div class="font-tech font-black text-base tabular-nums shrink-0 ${scoreColor}">${g.score > 0 ? '+' : ''}${g.score}</div>
+                            </div>
+                        `;
+                    }).join('')}
+                </div>
+            `;
+        }
+
+        function calculateSettlement(dateKey) {
+            currentSettleDataKey = dateKey;
+            lastSettlementCopyText = '';
+            const stat = dailyStats[dateKey];
+            if (!stat || !stat.scores) return;
+
+            const rawPlayers = Object.entries(stat.scores).map(([name, score]) => ({ name, score: parseInt(score) }));
+            const grouped = groupPlayersForSettlement(rawPlayers);
+            const listEl = document.getElementById('settle-list');
+            const copyBtn = document.getElementById('btn-copy-settle');
+            listEl.innerHTML = '';
+
+            const sum = grouped.reduce((acc, p) => acc + p.score, 0);
+
+            currentSettleSession = {
+                dateKey: dateKey,
+                count: stat.count || 0,
+                players: JSON.parse(JSON.stringify(grouped)),
+                sum: sum
+            };
+
+            renderFinalSettlement(currentSettleSession.players.map(p => ({ ...p })), sum);
+            document.getElementById('settle-modal').classList.remove('hidden');
+        }
+
+        function renderFinalSettlement(players, sum = 0) {
+            const listEl = document.getElementById('settle-list');
+            const copyBtn = document.getElementById('btn-copy-settle');
+
+            const debtors = players.filter(p => p.score < 0).sort((a, b) => a.score - b.score);
+            const creditors = players.filter(p => p.score > 0).sort((a, b) => b.score - a.score);
+            const transactions = [];
+            let i = 0, j = 0;
+
+            while (i < debtors.length && j < creditors.length) {
+                const amount = Math.min(Math.abs(debtors[i].score), creditors[j].score);
+                if (amount > 0) transactions.push({ from: debtors[i].name, to: creditors[j].name, amount });
+                debtors[i].score += amount;
+                creditors[j].score -= amount;
+                if (Math.abs(debtors[i].score) < 0.1) i++;
+                if (creditors[j].score < 0.1) j++;
+            }
+
+            let html = renderGroupBreakdownHtml(currentSettleSession.players);
+            if (sum !== 0) {
+                html += `<div class="bg-amber-500/15 border border-amber-400/40 text-amber-300 text-xs font-bold rounded-xl px-3 py-2 mb-3 text-center">⚠️ 本場次帳目總和差額 ${sum > 0 ? '+' : ''}${sum}，請確認分數</div>`;
+            }
+
+            if (transactions.length === 0) {
+                html += `<div class="text-center text-sub font-bold py-6 tech-subcard border-dashed">分組帳目已平，無需互轉 🀄</div>`;
+            } else {
+                html += `<div class="text-[11px] font-black text-emerald-300 mb-2 flex items-center gap-1.5"><i class="fa-solid fa-money-bill-transfer"></i> 最終互轉金額</div>`;
+                html += transactions.map((t) => `
+                    <div class="flex items-center justify-between tech-subcard border-emerald-400/40 p-3 mb-2">
+                        <div class="flex items-center gap-2 flex-1 min-w-0">
+                            <div class="font-black text-sub flex-1 text-right truncate text-sm">${escapeHtml(t.from)}</div>
+                            <div class="text-cyan-accent text-xs shrink-0"><i class="fa-solid fa-arrow-right"></i></div>
+                            <div class="font-black text-main flex-1 truncate text-sm">${escapeHtml(t.to)}</div>
+                        </div>
+                        <div class="font-tech font-black text-lg text-score-lose tabular-nums pl-2">$${t.amount}</div>
+                    </div>`).join('');
+            }
+            if (copyBtn) copyBtn.classList.remove('hidden');
+
+            const roundInfo = currentSettleSession && currentSettleSession.count ? ` (共 ${currentSettleSession.count} 局)` : '';
+            const lines = [`🀄 ${currentSettleDataKey || '本日'} 188之戰結算${roundInfo}`];
+            currentSettleSession.players.forEach(g => {
+                const detailStr = g.details.length > 1
+                    ? ` (${g.details.map(d => `${d.name} ${d.score > 0 ? '+' : ''}${d.score}`).join(', ')})`
+                    : '';
+                lines.push(`🔹 ${g.name}${detailStr}：${g.score > 0 ? '+' : ''}${g.score}`);
+            });
+            if (transactions.length === 0) lines.push('✅ 帳目已平，無需互轉');
+            else transactions.forEach(t => lines.push(`👉 ${t.from} ➔ ${t.to}：$${t.amount}`));
+            lastSettlementCopyText = lines.join('\n');
+
+            listEl.innerHTML = html;
+        }
+
+        function copySettlement() {
+            if (!lastSettlementCopyText) { showToast('目前沒有可複製的轉帳清單喔', 'warning'); return; }
+            copyTextToClipboard(lastSettlementCopyText).then(() => {
+                showToast('已複製轉帳清單，快貼去群組吧！⚡', 'success');
+            });
+        }
+
+        function closeSettleModal() {
+            document.getElementById('settle-modal').classList.add('hidden');
+        }
+
+        // === 籌碼計算機 (500 / 200 / 50 / 20；標準底 3000 = 500×4 + 200×3 + 50×6 + 20×5) ===
+        const BASE_CHIP_PRESET = { '500': 4, '200': 3, '50': 6, '20': 5 };
+        const CHIP_DENOMS = [
+            { key: '500', label: '500', value: 500, badgeCls: 'from-purple-500 to-fuchsia-600 border-purple-300/60 text-white shadow-[0_0_12px_rgba(168,85,247,0.35)]' },
+            { key: '200', label: '200', value: 200, badgeCls: 'from-amber-400 to-orange-500 border-amber-200/70 text-slate-950 shadow-[0_0_12px_rgba(245,158,11,0.35)]' },
+            { key: '50',  label: '50',  value: 50,  badgeCls: 'from-emerald-400 to-teal-600 border-emerald-200/60 text-slate-950 shadow-[0_0_12px_rgba(16,185,129,0.35)]' },
+            { key: '20',  label: '20',  value: 20,  badgeCls: 'from-rose-400 to-pink-600 border-rose-200/60 text-white shadow-[0_0_12px_rgba(244,63,94,0.35)]' }
+        ];
+        let workingChipCounts = {};
+
+        function openChipCalcModal() {
+            workingChipCounts = {};
+            renderChipCalcUI();
+            document.getElementById('chip-calc-modal').classList.remove('hidden');
+        }
+        function closeChipCalcModal() { document.getElementById('chip-calc-modal').classList.add('hidden'); }
+
+        function adjustChipCount(key, delta) {
+            const cur = parseInt(workingChipCounts[key]) || 0;
+            const next = Math.max(0, cur + delta);
+            if (next === 0) delete workingChipCounts[key];
+            else workingChipCounts[key] = next;
+            renderChipCalcUI();
+        }
+
+        function clearChipCalc() {
+            workingChipCounts = {};
+            renderChipCalcUI();
+        }
+
+        function presetBaseChips() {
+            workingChipCounts = { ...BASE_CHIP_PRESET };
+            renderChipCalcUI();
+        }
+
+        function renderChipCalcUI() {
+            let total = 0;
+            let chipCount = 0;
+            const parts = [];
+            CHIP_DENOMS.forEach(c => {
+                const n = parseInt(workingChipCounts[c.key]) || 0;
+                if (n > 0) {
+                    const sub = n * c.value;
+                    total += sub;
+                    chipCount += n;
+                    parts.push(`$${c.label}×${n}(${sub})`);
+                }
+            });
+
+            document.getElementById('chip-total-display').innerText = `$${total.toLocaleString()}`;
+            document.getElementById('chip-total-count').innerText = `共 ${chipCount} 枚`;
+            document.getElementById('chip-breakdown').innerText = parts.length > 0 ? parts.join(' + ') : '點擊下方籌碼累加手上金額';
+
+            document.getElementById('chip-pad-list').innerHTML = CHIP_DENOMS.map(c => {
+                const count = parseInt(workingChipCounts[c.key]) || 0;
+                const isSelected = count > 0;
+                const subTotal = count * c.value;
+                const rowCls = isSelected
+                    ? 'bg-cyan-500/15 border-cyan-400/60 shadow-[0_0_14px_rgba(34,211,238,0.18)]'
+                    : 'tech-subcard hover:border-cyan-400/45';
+
+                return `
+                    <div class="flex items-center justify-between gap-2 rounded-2xl border px-3 py-2.5 transition ${rowCls}">
+                        <button type="button" onclick="adjustChipCount('${c.key}', 1)" class="flex items-center gap-3 flex-1 min-w-0 text-left active:scale-95 transition">
+                            <div class="w-11 h-11 rounded-full bg-gradient-to-br ${c.badgeCls} border-2 border-dashed flex items-center justify-center font-tech font-black text-sm shrink-0 tabular-nums">
+                                ${c.label}
+                            </div>
+                            <div class="min-w-0">
+                                <div class="font-tech font-black text-main text-base leading-tight">$${c.label}</div>
+                                <div class="text-xs font-tech font-bold ${isSelected ? 'text-cyan-accent' : 'text-dim'} tabular-nums mt-0.5">
+                                    ${isSelected ? `小計 $${subTotal.toLocaleString()}` : '點按 +1 枚'}
+                                </div>
+                            </div>
+                        </button>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <button type="button" onclick="adjustChipCount('${c.key}', -1)" ${count === 0 ? 'disabled' : ''} aria-label="減少一枚 ${c.label} 籌碼" class="w-9 h-10 rounded-xl tech-pill flex items-center justify-center font-black text-sm active:scale-90 transition disabled:opacity-30">
+                                <i class="fa-solid fa-minus"></i>
+                            </button>
+                            <span class="min-w-[2.2rem] text-center font-tech font-black text-base tabular-nums ${isSelected ? 'text-cyan-accent' : 'text-dim'}">${count}</span>
+                            <button type="button" onclick="adjustChipCount('${c.key}', 1)" aria-label="增加一枚 ${c.label} 籌碼" class="w-9 h-10 rounded-xl btn-cyber-primary flex items-center justify-center font-black text-sm active:scale-90 transition">
+                                <i class="fa-solid fa-plus"></i>
+                            </button>
+                            <button type="button" onclick="adjustChipCount('${c.key}', 5)" aria-label="增加五枚 ${c.label} 籌碼" class="h-10 px-2.5 rounded-xl bg-amber-500/15 border border-amber-400/45 text-amber-300 font-tech font-black text-xs hover:bg-amber-400 hover:text-slate-950 active:scale-90 transition">
+                                +5
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // === 初始化 ===
+        const todayStr = getTodayString();
+        const msgInput = document.getElementById('msg-date');
+        if (msgInput) msgInput.value = todayStr;
+
+        try {
+            const urlTab = new URLSearchParams(window.location.search).get('tab');
+            if (urlTab && ['overview', 'ranking', 'achievement', 'rules', 'guestbook'].includes(urlTab)) {
+                switchTab(urlTab);
+            }
+        } catch (e) {}
+
+        fetchData();
+    </script>
+</body>
+</html>
