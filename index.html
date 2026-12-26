@@ -379,7 +379,7 @@
     </div>
 
     <!-- ==================== View 2: 牌局 (Game) ==================== -->
-    <div id="view-game" class="flex-1 flex flex-col hidden pb-32">
+    <div id="view-game" class="flex-1 flex flex-col hidden pb-44">
         <div class="bg-[#0b1324]/90 light-header backdrop-blur-md text-main px-4 pb-3.5 safe-pt shadow-lg flex justify-between items-center sticky top-0 z-40 border-b tech-divider" style="background: var(--bg-surface);">
             <div class="font-bold text-lg flex items-center gap-1.5">
                 <span class="bg-cyan-500/15 border border-cyan-400/50 text-cyan-accent px-3.5 py-1 rounded-full text-sm font-black inline-flex items-center gap-1.5 shadow-[0_0_12px_rgba(34,211,238,0.18)]">
@@ -424,22 +424,23 @@
                     </button>
                 </div>
 
-                <!-- 輸入模式切換：預設 ± 輸入輸贏，可切換現有籌碼 -->
-                <div class="grid grid-cols-2 gap-1.5 tech-subcard p-1 mb-3.5">
-                    <button type="button" id="input-mode-delta" onclick="setScoreInputMode('delta')" class="py-1.5 rounded-xl text-xs font-black transition btn-cyber-primary">± 輸入輸贏</button>
-                    <button type="button" id="input-mode-chips" onclick="setScoreInputMode('chips')" class="py-1.5 rounded-xl text-xs font-black transition text-sub hover:text-main">🪙 現有籌碼</button>
-                </div>
-
                 <div id="current-rows" class="space-y-3.5"></div>
             </div>
 
             <p class="text-center text-dim text-xs mt-2 font-bold tracking-wide"><i class="fa-solid fa-arrows-rotate mr-1 text-cyan-accent"></i> 點擊玩家名字或頭像可換人或改名</p>
         </div>
 
-        <div class="fixed bottom-0 left-0 right-0 backdrop-blur-md border-t tech-divider px-4 pt-3.5 safe-pb shadow-[0_-8px_24px_rgba(0,0,0,0.35)] z-50" style="background: var(--bg-surface);">
-            <div class="max-w-md mx-auto flex gap-3 items-center">
-                <div id="check-sum" class="flex-1 tech-subcard rounded-2xl py-3.5 px-3 font-black text-center text-sub text-lg transition-colors tabular-nums"><i class="fa-solid fa-scale-balanced mr-1"></i> <span>0</span></div>
-                <button type="button" id="submit-btn" onclick="openSubmitConfirmModal()" disabled class="btn-push flex-[2] btn-cyber-primary font-black py-4 rounded-2xl text-xl flex items-center justify-center gap-2 transition disabled:opacity-40 disabled:cursor-not-allowed">上傳本醬 <i class="fa-solid fa-cloud-arrow-up"></i></button>
+        <div class="fixed bottom-0 left-0 right-0 backdrop-blur-md border-t tech-divider px-4 pt-2.5 safe-pb shadow-[0_-8px_24px_rgba(0,0,0,0.35)] z-50" style="background: var(--bg-surface);">
+            <div class="max-w-md mx-auto space-y-2">
+                <!-- 底部常駐快捷切換（免往上拉；個別玩家也可在卡片上單獨切換） -->
+                <div class="grid grid-cols-2 gap-1.5 tech-subcard p-1">
+                    <button type="button" id="input-mode-delta" onclick="setScoreInputMode('delta')" class="py-1.5 rounded-xl text-xs font-black transition btn-cyber-primary">全部 ± 輸入輸贏</button>
+                    <button type="button" id="input-mode-chips" onclick="setScoreInputMode('chips')" class="py-1.5 rounded-xl text-xs font-black transition text-sub hover:text-main">全部 🪙 現有籌碼</button>
+                </div>
+                <div class="flex gap-3 items-center">
+                    <div id="check-sum" class="flex-1 tech-subcard rounded-2xl py-3.5 px-3 font-black text-center text-sub text-lg transition-colors tabular-nums"><i class="fa-solid fa-scale-balanced mr-1"></i> <span>0</span></div>
+                    <button type="button" id="submit-btn" onclick="openSubmitConfirmModal()" disabled class="btn-push flex-[2] btn-cyber-primary font-black py-4 rounded-2xl text-xl flex items-center justify-center gap-2 transition disabled:opacity-40 disabled:cursor-not-allowed">上傳本醬 <i class="fa-solid fa-cloud-arrow-up"></i></button>
+                </div>
             </div>
         </div>
     </div>
@@ -673,7 +674,7 @@
         if (![4, 5, 6].includes(lobbyPlayerCount)) lobbyPlayerCount = 4;
         let configBigTypes = ["天胡","八仙過海","字一色","七搶一", "Migi", "大四喜", "小四喜", "清一色", "混一色", "大三元", "小三元", "碰碰胡", "五暗刻", "四暗刻"];
 
-        let gameState = { active: false, round: 1, inputMode: 'delta', baseChips: {}, history: [], topUps: {}, extras: {}, offlineChips: {}, tempInputs: {}, pokerCounts: {} };
+        let gameState = { active: false, round: 1, inputMode: 'delta', playerInputModes: {}, baseChips: {}, history: [], topUps: {}, extras: {}, offlineChips: {}, tempInputs: {}, pokerCounts: {} };
 
         let editingPlayerName = null;
         let currentBigHandPlayer = null;
@@ -1053,6 +1054,13 @@
             return gameState.inputMode === 'chips' ? 'chips' : 'delta';
         }
 
+        function getPlayerInputMode(name) {
+            if (gameState.playerInputModes && gameState.playerInputModes[name]) {
+                return gameState.playerInputModes[name] === 'chips' ? 'chips' : 'delta';
+            }
+            return getScoreInputMode();
+        }
+
         function parseSignedInt(raw) {
             const s = String(raw ?? '').trim();
             if (!s || s === '-' || s === '+') return NaN;
@@ -1061,49 +1069,79 @@
         }
 
         function syncScoreInputModeButtons() {
-            const mode = getScoreInputMode();
+            const players = gameState.players || [];
+            const allDelta = players.length > 0 && players.every(p => getPlayerInputMode(p) === 'delta');
+            const allChips = players.length > 0 && players.every(p => getPlayerInputMode(p) === 'chips');
             const deltaBtn = document.getElementById('input-mode-delta');
             const chipsBtn = document.getElementById('input-mode-chips');
             if (!deltaBtn || !chipsBtn) return;
-            if (mode === 'delta') {
-                deltaBtn.className = 'py-1.5 rounded-xl text-xs font-black transition btn-cyber-primary';
-                chipsBtn.className = 'py-1.5 rounded-xl text-xs font-black transition text-sub hover:text-main';
+            deltaBtn.className = allDelta
+                ? 'py-1.5 rounded-xl text-xs font-black transition btn-cyber-primary'
+                : 'py-1.5 rounded-xl text-xs font-black transition text-sub hover:text-main';
+            chipsBtn.className = allChips
+                ? 'py-1.5 rounded-xl text-xs font-black transition btn-cyber-primary'
+                : 'py-1.5 rounded-xl text-xs font-black transition text-sub hover:text-main';
+        }
+
+        function togglePlayerInputMode(idx) {
+            const name = gameState.players[idx];
+            if (!name) return;
+            syncInputs();
+            if (!gameState.playerInputModes) gameState.playerInputModes = {};
+            const curMode = getPlayerInputMode(name);
+            const nextMode = curMode === 'delta' ? 'chips' : 'delta';
+            const base = gameState.baseChips[name] || DEFAULT_BASE_CHIPS;
+            const topUp = gameState.topUps[name] || 0;
+            const effectiveBase = base + topUp;
+            const raw = gameState.tempInputs ? gameState.tempInputs[name] : '';
+            const num = parseSignedInt(raw);
+
+            if (!gameState.tempInputs) gameState.tempInputs = {};
+            if (!isNaN(num)) {
+                gameState.tempInputs[name] = nextMode === 'chips'
+                    ? String(effectiveBase + num)
+                    : String(num - effectiveBase);
             } else {
-                deltaBtn.className = 'py-1.5 rounded-xl text-xs font-black transition text-sub hover:text-main';
-                chipsBtn.className = 'py-1.5 rounded-xl text-xs font-black transition btn-cyber-primary';
+                gameState.tempInputs[name] = '';
             }
+            gameState.playerInputModes[name] = nextMode;
+            saveState();
+            renderGameView();
         }
 
         function setScoreInputMode(nextMode) {
-            const curMode = getScoreInputMode();
             const targetMode = nextMode === 'chips' ? 'chips' : 'delta';
-            if (curMode === targetMode) return;
-
             syncInputs();
+            if (!gameState.playerInputModes) gameState.playerInputModes = {};
             const nextTemp = {};
             (gameState.players || []).forEach(name => {
+                const curMode = getPlayerInputMode(name);
                 const base = gameState.baseChips[name] || DEFAULT_BASE_CHIPS;
                 const topUp = gameState.topUps[name] || 0;
                 const effectiveBase = base + topUp;
                 const raw = gameState.tempInputs ? gameState.tempInputs[name] : '';
                 const num = parseSignedInt(raw);
-                if (!isNaN(num)) {
+                if (curMode === targetMode) {
+                    nextTemp[name] = raw ?? '';
+                } else if (!isNaN(num)) {
                     nextTemp[name] = targetMode === 'chips'
                         ? String(effectiveBase + num)
                         : String(num - effectiveBase);
                 } else {
                     nextTemp[name] = '';
                 }
+                gameState.playerInputModes[name] = targetMode;
             });
             gameState.inputMode = targetMode;
             gameState.tempInputs = nextTemp;
             saveState();
             renderGameView();
-            showToast(targetMode === 'delta' ? '已切換：直接輸入輸贏 (+/-)' : '已切換：輸入手上現有籌碼', 'info');
+            showToast(targetMode === 'delta' ? '全部切換：直接輸入輸贏 (+/-)' : '全部切換：輸入手上現有籌碼', 'info');
         }
 
-        function onScoreInputChange(el) {
-            const mode = getScoreInputMode();
+        function onScoreInputChange(el, idx) {
+            const name = gameState.players[idx];
+            const mode = getPlayerInputMode(name);
             let v = el.value;
             if (mode === 'delta') {
                 // 允許開頭負號或正號與純數字
@@ -1157,18 +1195,16 @@
             renderSessionSummary();
             renderHistory();
 
-            const inputMode = getScoreInputMode();
             const container = document.getElementById('current-rows');
             container.innerHTML = gameState.players.map((p, idx) => {
                 const safeP = escapeHtml(p);
+                const pMode = getPlayerInputMode(p);
                 const lastVal = gameState.baseChips[p];
                 const topUpVal = gameState.topUps[p] || 0;
                 const effectiveBase = lastVal + topUpVal;
 
                 const hasTemp = gameState.tempInputs && gameState.tempInputs[p] !== undefined;
-                const tempVal = hasTemp
-                    ? gameState.tempInputs[p]
-                    : (inputMode === 'chips' ? effectiveBase : '');
+                const tempVal = hasTemp ? gameState.tempInputs[p] : '';
 
                 const topUpBadge = topUpVal !== 0
                     ? `<span class="ml-1 text-xs ${topUpVal > 0 ? 'text-emerald-300 bg-emerald-500/15 border border-emerald-400/35' : 'text-sky-300 bg-sky-500/15 border border-sky-400/35'} px-1.5 py-0.5 rounded font-bold tabular-nums">💰${topUpVal > 0 ? '+' : ''}${topUpVal}</span>`
@@ -1207,16 +1243,21 @@
                        </div>`
                     : '';
 
-                const inputAreaHtml = inputMode === 'delta'
+                const modePillCls = pMode === 'delta'
+                    ? 'bg-cyan-500/15 text-cyan-accent border-cyan-400/40'
+                    : 'bg-amber-500/15 text-amber-300 border-amber-400/45';
+                const modePillText = pMode === 'delta' ? '±輸贏 ⇄' : '🪙現有 ⇄';
+
+                const inputAreaHtml = pMode === 'delta'
                     ? `
                         <button type="button" id="sign-btn-${idx}" onclick="toggleInputSign(${idx})" aria-label="切換正負號" title="切換正(+) / 負(-)" class="w-10 h-12 sm:h-14 rounded-xl tech-pill border font-tech font-black text-xl flex items-center justify-center active:scale-90 transition shrink-0">±</button>
                         <input type="text" inputmode="numeric" autocomplete="off" class="chip-input input-box w-[90px] sm:w-28 h-12 sm:h-14 px-1 text-xl sm:text-2xl font-tech tabular-nums"
-                            value="${escapeHtml(tempVal)}" placeholder="0" oninput="onScoreInputChange(this)" onfocus="this.select()">
+                            value="${escapeHtml(tempVal)}" placeholder="0" oninput="onScoreInputChange(this, ${idx})" onfocus="this.select()">
                         <button type="button" onclick="openChipCalcModal(${idx})" aria-label="籌碼計算機" class="w-9 sm:w-11 h-12 sm:h-14 rounded-xl tech-pill hover:border-cyan-400 text-lg sm:text-xl flex items-center justify-center active:scale-95 transition shrink-0" title="籌碼計算機（自動扣底算輸贏）">🪙</button>
                     `
                     : `
                         <input type="text" inputmode="numeric" autocomplete="off" class="chip-input input-box w-[108px] sm:w-28 h-12 sm:h-14 px-1 text-xl sm:text-2xl font-tech tabular-nums"
-                            value="${escapeHtml(tempVal)}" placeholder="${effectiveBase}" oninput="onScoreInputChange(this)" onfocus="this.select()">
+                            value="${escapeHtml(tempVal)}" placeholder="${effectiveBase}" oninput="onScoreInputChange(this, ${idx})" onfocus="this.select()">
                         <button type="button" onclick="openChipCalcModal(${idx})" aria-label="籌碼計算機" class="w-10 sm:w-11 h-12 sm:h-14 rounded-xl tech-pill hover:border-cyan-400 text-xl flex items-center justify-center active:scale-95 transition shrink-0" title="籌碼計算機">🪙</button>
                     `;
 
@@ -1239,7 +1280,10 @@
                             </div>
                         </div>
                         <div class="flex flex-col items-end shrink-0">
-                            <div id="score-diff-${idx}" class="text-xs font-tech font-black text-dim whitespace-nowrap tabular-nums mb-1 score-diff">...</div>
+                            <div class="flex items-center gap-1.5 mb-1">
+                                <button type="button" onclick="togglePlayerInputMode(${idx})" title="單獨切換此玩家的輸入方式" class="text-[11px] font-black px-2 py-0.5 rounded-full border active:scale-90 transition whitespace-nowrap ${modePillCls}">${modePillText}</button>
+                                <div id="score-diff-${idx}" class="text-xs font-tech font-black text-dim whitespace-nowrap tabular-nums score-diff">...</div>
+                            </div>
                             <div class="flex items-center gap-1 sm:gap-1.5">
                                 ${inputAreaHtml}
                             </div>
@@ -1472,17 +1516,17 @@
         // --- 上傳本醬二次確認 ---
         function buildCurrentRoundData() {
             const rows = document.querySelectorAll('.chip-input');
-            const inputMode = getScoreInputMode();
             const payload = [];
             const nextBaseChips = {};
             gameState.players.forEach((name, idx) => {
+                const pMode = getPlayerInputMode(name);
                 const base = gameState.baseChips[name] || DEFAULT_BASE_CHIPS;
                 const topUp = gameState.topUps[name] || 0;
                 const effectiveBase = base + topUp;
                 const parsed = parseSignedInt(rows[idx].value);
                 const rawVal = isNaN(parsed) ? 0 : parsed;
-                const score = inputMode === 'delta' ? rawVal : (rawVal - effectiveBase);
-                nextBaseChips[name] = inputMode === 'delta' ? (effectiveBase + score) : rawVal;
+                const score = pMode === 'delta' ? rawVal : (rawVal - effectiveBase);
+                nextBaseChips[name] = pMode === 'delta' ? (effectiveBase + score) : rawVal;
                 const e = gameState.extras[name] || { penalty: 0, foul: 0, continuance: 0, bigHands: [] };
                 payload.push({
                     name: name,
@@ -1908,11 +1952,15 @@
 
             const applyBtn = document.getElementById('chip-apply-btn');
             if (applyBtn) {
-                if (activeChipTarget !== null && activeChipTarget !== 'standalone' && getScoreInputMode() === 'delta') {
+                if (activeChipTarget !== null && activeChipTarget !== 'standalone') {
                     const pName = gameState.players[activeChipTarget];
-                    const base = (gameState.baseChips[pName] || DEFAULT_BASE_CHIPS) + (gameState.topUps[pName] || 0);
-                    const delta = total - base;
-                    applyBtn.innerText = `套用 ${delta > 0 ? '+' : ''}${delta} (手頭$${total.toLocaleString()})`;
+                    if (getPlayerInputMode(pName) === 'delta') {
+                        const base = (gameState.baseChips[pName] || DEFAULT_BASE_CHIPS) + (gameState.topUps[pName] || 0);
+                        const delta = total - base;
+                        applyBtn.innerText = `套用 ${delta > 0 ? '+' : ''}${delta} (手頭$${total.toLocaleString()})`;
+                    } else {
+                        applyBtn.innerText = `套用 $${total.toLocaleString()}`;
+                    }
                 } else {
                     applyBtn.innerText = `套用 $${total.toLocaleString()}`;
                 }
@@ -1928,7 +1976,7 @@
             const pName = gameState.players[activeChipTarget];
             if (!pName) return;
             if (!gameState.tempInputs) gameState.tempInputs = {};
-            if (getScoreInputMode() === 'delta') {
+            if (getPlayerInputMode(pName) === 'delta') {
                 const base = (gameState.baseChips[pName] || DEFAULT_BASE_CHIPS) + (gameState.topUps[pName] || 0);
                 const delta = total - base;
                 gameState.tempInputs[pName] = String(delta);
@@ -1948,12 +1996,13 @@
         // --- Core Helpers ---
         function calculate() {
             const inputs = document.querySelectorAll('.chip-input');
-            const inputMode = getScoreInputMode();
             let totalScoreDiff = 0;
             let emptyCount = 0;
+            let lastEmptyIdx = -1;
 
             inputs.forEach((input, idx) => {
                 const name = gameState.players[idx];
+                const pMode = getPlayerInputMode(name);
                 const base = gameState.baseChips[name] || DEFAULT_BASE_CHIPS;
                 const topUp = gameState.topUps[name] || 0;
                 const effectiveBase = base + topUp;
@@ -1962,7 +2011,7 @@
                 const diffEl = document.getElementById(`score-diff-${idx}`);
                 const signBtn = document.getElementById(`sign-btn-${idx}`);
 
-                if (signBtn && inputMode === 'delta') {
+                if (signBtn && pMode === 'delta') {
                     if (rawStr.startsWith('-')) {
                         signBtn.innerText = '−';
                         signBtn.className = 'w-10 h-12 sm:h-14 rounded-xl bg-emerald-500/20 border border-emerald-400/60 text-score-lose font-tech font-black text-xl flex items-center justify-center active:scale-90 transition shrink-0';
@@ -1975,7 +2024,7 @@
                     }
                 }
 
-                if (inputMode === 'delta') {
+                if (pMode === 'delta') {
                     input.classList.remove('text-score-win', 'text-score-lose');
                     if (!isNaN(val) && val > 0) input.classList.add('text-score-win');
                     else if (!isNaN(val) && val < 0) input.classList.add('text-score-lose');
@@ -1987,21 +2036,22 @@
 
                 if (isNaN(val)) {
                     emptyCount++;
-                    diffEl.innerText = inputMode === 'delta' ? (rawStr === '-' ? '負數輸入中...' : '請輸入輸贏') : '...';
-                    diffEl.className = "text-xs font-tech font-black whitespace-nowrap tabular-nums mb-1 score-diff text-dim";
+                    lastEmptyIdx = idx;
+                    diffEl.innerText = pMode === 'delta' ? (rawStr === '-' ? '負數中...' : '未輸入') : '未輸入';
+                    diffEl.className = "text-xs font-tech font-black whitespace-nowrap tabular-nums score-diff text-dim";
                     return;
                 }
 
-                const diff = inputMode === 'delta' ? val : (val - effectiveBase);
+                const diff = pMode === 'delta' ? val : (val - effectiveBase);
                 totalScoreDiff += diff;
 
-                if (inputMode === 'delta') {
+                if (pMode === 'delta') {
                     const estChips = effectiveBase + diff;
                     diffEl.innerText = `手頭 ${estChips}`;
-                    diffEl.className = `text-xs font-tech font-black whitespace-nowrap tabular-nums mb-1 score-diff ${diff > 0 ? 'text-score-win' : (diff < 0 ? 'text-score-lose' : 'text-dim')}`;
+                    diffEl.className = `text-xs font-tech font-black whitespace-nowrap tabular-nums score-diff ${diff > 0 ? 'text-score-win' : (diff < 0 ? 'text-score-lose' : 'text-dim')}`;
                 } else {
                     diffEl.innerText = diff > 0 ? `+${diff}` : diff;
-                    diffEl.className = `text-xs font-tech font-black whitespace-nowrap tabular-nums mb-1 score-diff ${diff > 0 ? 'text-score-win' : (diff < 0 ? 'text-score-lose' : 'text-dim')}`;
+                    diffEl.className = `text-xs font-tech font-black whitespace-nowrap tabular-nums score-diff ${diff > 0 ? 'text-score-win' : (diff < 0 ? 'text-score-lose' : 'text-dim')}`;
                 }
             });
 
@@ -2009,12 +2059,19 @@
             const subBtn = document.getElementById('submit-btn');
 
             if (emptyCount > 0) {
-                if (emptyCount === 1 && inputs.length > 1) {
+                if (emptyCount === 1 && inputs.length > 1 && lastEmptyIdx !== -1) {
+                    const remName = gameState.players[lastEmptyIdx];
+                    const remMode = getPlayerInputMode(remName);
                     const needed = -totalScoreDiff;
-                    const neededStr = needed > 0 ? `+${needed}` : `${needed}`;
-                    checkEl.innerHTML = `<span class="text-cyan-accent font-black text-xs sm:text-sm tabular-nums">剩1家應為 ${neededStr}</span>`;
+                    if (remMode === 'chips') {
+                        const remBase = (gameState.baseChips[remName] || DEFAULT_BASE_CHIPS) + (gameState.topUps[remName] || 0);
+                        checkEl.innerHTML = `<span class="text-cyan-accent font-black text-xs sm:text-sm tabular-nums">剩1家手頭 ${remBase + needed}</span>`;
+                    } else {
+                        const neededStr = needed > 0 ? `+${needed}` : `${needed}`;
+                        checkEl.innerHTML = `<span class="text-cyan-accent font-black text-xs sm:text-sm tabular-nums">剩1家應為 ${neededStr}</span>`;
+                    }
                 } else {
-                    checkEl.innerHTML = `<span class="text-sub font-black text-sm">${inputMode === 'delta' ? '輸入輸贏中...' : '輸入籌碼中...'}</span>`;
+                    checkEl.innerHTML = `<span class="text-sub font-black text-sm">尚有 ${emptyCount} 家未填</span>`;
                 }
                 subBtn.disabled = true;
                 subBtn.className = "flex-[2] bg-slate-800/80 text-slate-400 border border-slate-600/40 font-black py-4 rounded-2xl cursor-not-allowed text-xl flex items-center justify-center gap-2";
@@ -2125,7 +2182,8 @@
                 }
 
                 if (!gameState.tempInputs) gameState.tempInputs = {};
-                gameState.tempInputs[newN] = getScoreInputMode() === 'chips' ? chips : '';
+                if (gameState.playerInputModes && oldN !== newN) delete gameState.playerInputModes[oldN];
+                gameState.tempInputs[newN] = '';
                 showToast(`已換由「${newN}」上桌 (底 ${chips})`, 'info');
             } else {
                 if (oldN !== newN) {
@@ -2135,6 +2193,7 @@
                     if (gameState.topUps[oldN]) { gameState.topUps[newN] = gameState.topUps[oldN]; delete gameState.topUps[oldN]; }
                     if (gameState.extras[oldN]) { gameState.extras[newN] = gameState.extras[oldN]; delete gameState.extras[oldN]; }
                     if (gameState.tempInputs && gameState.tempInputs[oldN] !== undefined) { gameState.tempInputs[newN] = gameState.tempInputs[oldN]; delete gameState.tempInputs[oldN]; }
+                    if (gameState.playerInputModes && gameState.playerInputModes[oldN]) { gameState.playerInputModes[newN] = gameState.playerInputModes[oldN]; delete gameState.playerInputModes[oldN]; }
                     if (gameState.pokerCounts && gameState.pokerCounts[oldN]) { gameState.pokerCounts[newN] = gameState.pokerCounts[oldN]; delete gameState.pokerCounts[oldN]; }
                     showToast(`已將「${oldN}」改名為「${newN}」`, 'info');
                 }
@@ -2163,6 +2222,7 @@
             gameState.active = true;
             gameState.round = 1;
             gameState.inputMode = 'delta';
+            gameState.playerInputModes = {};
             gameState.players = pList;
             gameState.baseChips = {};
             gameState.topUps = {};
@@ -2192,7 +2252,7 @@
         function confirmExit() {
             localStorage.removeItem(KEY_GAME_STATE);
             closeExitModal();
-            gameState = { active: false, round: 1, inputMode: 'delta', baseChips: {}, history: [], topUps: {}, extras: {}, offlineChips: {}, tempInputs: {}, pokerCounts: {} };
+            gameState = { active: false, round: 1, inputMode: 'delta', playerInputModes: {}, baseChips: {}, history: [], topUps: {}, extras: {}, offlineChips: {}, tempInputs: {}, pokerCounts: {} };
             init();
             showToast('已結束牌局，系統已重置', 'info');
         }
