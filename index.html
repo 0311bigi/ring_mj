@@ -899,8 +899,11 @@
 
         function parseBigHandEntry(raw) {
             const s = String(raw || '').trim();
-            const m = s.match(/^(.+?)\((自摸|胡)\)$/);
-            if (m) return { base: m[1].trim(), mode: m[2] };
+            const m = s.match(/^(.+?)\s*[(（]\s*(自摸|摸|胡牌|胡)\s*[)）]$/);
+            if (m) {
+                const mode = (m[2] === '自摸' || m[2] === '摸') ? '自摸' : '胡';
+                return { base: m[1].trim(), mode };
+            }
             return { base: s, mode: '' };
         }
 

@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>188之戰 // 戰績分析終端</title>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&family=Orbitron:wght@600;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Noto+Sans+TC:wght@600;700;900&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="manifest" href="manifest.json">
@@ -28,7 +28,7 @@
                 extend: {
                     fontFamily: {
                         sans: ['"Noto Sans TC"', 'sans-serif'],
-                        tech: ['"Orbitron"', '"Noto Sans TC"', 'sans-serif']
+                        tech: ['"Chakra Petch"', '"Noto Sans TC"', 'sans-serif']
                     },
                     colors: {
                         cyber: {
@@ -49,35 +49,35 @@
     <style>
         :root {
             color-scheme: dark;
-            font-size: 16px;
+            font-size: 17px;
             --bg-main: #060b14;
-            --bg-surface: rgba(14, 23, 42, 0.86);
+            --bg-surface: rgba(14, 23, 42, 0.9);
             --bg-surface-solid: #0f192e;
-            --bg-elevated: rgba(20, 33, 58, 0.92);
+            --bg-elevated: rgba(20, 33, 58, 0.94);
             --bg-input: #081020;
-            --border-subtle: rgba(34, 211, 238, 0.22);
-            --border-strong: rgba(34, 211, 238, 0.5);
-            --text-primary: #f1f5f9;
-            --text-secondary: #94a3b8;
-            --text-muted: #64748b;
-            --accent-cyan: #22d3ee;
-            --accent-glow: rgba(34, 211, 238, 0.22);
+            --border-subtle: rgba(56, 232, 255, 0.28);
+            --border-strong: rgba(56, 232, 255, 0.58);
+            --text-primary: #ffffff;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            --accent-cyan: #38e8ff;
+            --accent-glow: rgba(34, 211, 238, 0.26);
         }
 
         html.light-tech {
             color-scheme: light;
             --bg-main: #eef4fa;
-            --bg-surface: rgba(255, 255, 255, 0.9);
+            --bg-surface: rgba(255, 255, 255, 0.94);
             --bg-surface-solid: #ffffff;
             --bg-elevated: #f1f6fc;
             --bg-input: #f8fbff;
-            --border-subtle: rgba(14, 116, 144, 0.2);
-            --border-strong: rgba(2, 132, 199, 0.45);
-            --text-primary: #0f172a;
-            --text-secondary: #475569;
-            --text-muted: #64748b;
-            --accent-cyan: #0284c7;
-            --accent-glow: rgba(2, 132, 199, 0.16);
+            --border-subtle: rgba(14, 116, 144, 0.26);
+            --border-strong: rgba(2, 132, 199, 0.5);
+            --text-primary: #020617;
+            --text-secondary: #334155;
+            --text-muted: #475569;
+            --accent-cyan: #0369a1;
+            --accent-glow: rgba(2, 132, 199, 0.18);
         }
 
         select option,
@@ -86,15 +86,25 @@
             color: var(--text-primary);
         }
 
+        /* 手機牌桌遠距閱讀字體加大＋高對比 */
         @media (max-width: 768px) {
-            .text-\[10px\] { font-size: 11.5px !important; }
-            .text-\[11px\] { font-size: 12.5px !important; }
-            .text-\[9px\] { font-size: 10.5px !important; }
-            .text-xs { font-size: 13.5px !important; line-height: 1.4 !important; }
-            .text-sm { font-size: 15px !important; line-height: 1.45 !important; }
-            .text-base { font-size: 16.5px !important; }
-            .calendar-day span { font-size: 15px !important; }
-            body.px-4 { padding-left: 12px !important; padding-right: 12px !important; }
+            :root { font-size: 18.5px; }
+            .text-\[9px\] { font-size: 12px !important; }
+            .text-\[10px\] { font-size: 13.5px !important; }
+            .text-\[11px\] { font-size: 14.5px !important; }
+            .text-xs { font-size: 15.5px !important; line-height: 1.45 !important; }
+            .text-sm { font-size: 17px !important; line-height: 1.45 !important; }
+            .text-base { font-size: 18.5px !important; line-height: 1.5 !important; }
+            .text-lg { font-size: 21px !important; line-height: 1.4 !important; }
+            .text-xl { font-size: 23px !important; line-height: 1.35 !important; }
+            .text-2xl { font-size: 27px !important; line-height: 1.25 !important; }
+            .text-3xl { font-size: 32px !important; line-height: 1.2 !important; }
+            .calendar-day span { font-size: 18px !important; font-weight: 900 !important; }
+            .tab-btn { font-size: 14px !important; }
+            body.px-4 { padding-left: 10px !important; padding-right: 10px !important; }
+        }
+        @media (max-width: 375px) {
+            .tab-btn { font-size: 13px !important; }
         }
 
         body {
@@ -109,6 +119,8 @@
             color: var(--text-primary);
             -webkit-tap-highlight-color: transparent;
             font-family: 'Noto Sans TC', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
             overflow-x: hidden;
             width: 100%;
             -webkit-font-smoothing: antialiased;
@@ -521,37 +533,37 @@
                 <div class="tech-card p-3.5 flex flex-col items-center text-center">
                     <div class="text-2xl mb-1">👑</div>
                     <div class="text-xs font-black text-amber-300 bg-amber-500/15 border border-amber-400/35 px-2.5 py-0.5 rounded-full mb-1">大牌王</div>
-                    <div class="font-black text-main text-sm w-full px-1 break-words leading-tight min-h-[1.5rem] flex items-center justify-center" id="king-big">...</div>
+                    <div class="font-black text-main text-base w-full px-1 break-words leading-tight min-h-[1.5rem] flex items-center justify-center" id="king-big">...</div>
                     <div class="text-xs text-sub font-tech font-bold tabular-nums" id="king-big-val">0次</div>
                 </div>
                 <div class="tech-card p-3.5 flex flex-col items-center text-center">
                     <div class="text-2xl mb-1">🔥</div>
                     <div class="text-xs font-black text-purple-300 bg-purple-500/15 border border-purple-400/35 px-2.5 py-0.5 rounded-full mb-1">連莊王</div>
-                    <div class="font-black text-main text-sm w-full px-1 break-words leading-tight min-h-[1.5rem] flex items-center justify-center" id="king-continuance">...</div>
+                    <div class="font-black text-main text-base w-full px-1 break-words leading-tight min-h-[1.5rem] flex items-center justify-center" id="king-continuance">...</div>
                     <div class="text-xs text-sub font-tech font-bold tabular-nums" id="king-continuance-val">0連莊</div>
                 </div>
                 <div class="tech-card p-3.5 flex flex-col items-center text-center">
                     <div class="text-2xl mb-1">🏦</div>
                     <div class="text-xs font-black text-emerald-300 bg-emerald-500/15 border border-emerald-400/35 px-2.5 py-0.5 rounded-full mb-1">瑞銀大戶</div>
-                    <div class="font-black text-main text-sm w-full px-1 break-words leading-tight min-h-[1.5rem] flex items-center justify-center" id="king-loan">...</div>
+                    <div class="font-black text-main text-base w-full px-1 break-words leading-tight min-h-[1.5rem] flex items-center justify-center" id="king-loan">...</div>
                     <div class="text-xs text-sub font-tech font-bold tabular-nums" id="king-loan-val">0次</div>
                 </div>
                 <div class="tech-card p-3.5 flex flex-col items-center text-center">
                     <div class="text-2xl mb-1">🎯</div>
                     <div class="text-xs font-black text-sky-300 bg-sky-500/15 border border-sky-400/35 px-2.5 py-0.5 rounded-full mb-1">勝率之神</div>
-                    <div class="font-black text-main text-sm w-full px-1 break-words leading-tight min-h-[1.5rem] flex items-center justify-center" id="king-winrate">...</div>
+                    <div class="font-black text-main text-base w-full px-1 break-words leading-tight min-h-[1.5rem] flex items-center justify-center" id="king-winrate">...</div>
                     <div class="text-xs text-sub font-tech font-bold tabular-nums" id="king-winrate-val">0%</div>
                 </div>
                 <div class="tech-card p-3.5 flex flex-col items-center text-center">
                     <div class="text-2xl mb-1">🙀</div>
                     <div class="text-xs font-black text-orange-300 bg-orange-500/15 border border-orange-400/35 px-2.5 py-0.5 rounded-full mb-1">相公王</div>
-                    <div class="font-black text-main text-sm w-full px-1 break-words leading-tight min-h-[1.5rem] flex items-center justify-center" id="king-penalty">...</div>
+                    <div class="font-black text-main text-base w-full px-1 break-words leading-tight min-h-[1.5rem] flex items-center justify-center" id="king-penalty">...</div>
                     <div class="text-xs text-sub font-tech font-bold tabular-nums" id="king-penalty-val">0次</div>
                 </div>
                 <div class="tech-card p-3.5 flex flex-col items-center text-center">
                     <div class="text-2xl mb-1">🤡</div>
                     <div class="text-xs font-black text-score-win bg-rose-500/15 border border-rose-400/35 px-2.5 py-0.5 rounded-full mb-1">詐胡王</div>
-                    <div class="font-black text-main text-sm w-full px-1 break-words leading-tight min-h-[1.5rem] flex items-center justify-center" id="king-foul">...</div>
+                    <div class="font-black text-main text-base w-full px-1 break-words leading-tight min-h-[1.5rem] flex items-center justify-center" id="king-foul">...</div>
                     <div class="text-xs text-sub font-tech font-bold tabular-nums" id="king-foul-val">0次</div>
                 </div>
             </div>
@@ -898,6 +910,10 @@
             { rep: 'Ring', members: ['Hiki', 'Ring'] },
             { rep: 'Bigi', members: ['Nissan', 'Bigi'] }
         ];
+        // 同醬同時達成大牌時的首殺指定（僅在該玩家確實於最早同醬達成時生效）
+        const FIRST_BLOOD_OVERRIDES = {
+            '碰碰胡': 'Bigi'
+        };
 
         const currentPath = window.location.pathname;
         const folderPath = currentPath.substring(0, currentPath.lastIndexOf('/'));
@@ -1274,6 +1290,23 @@
             return `${y}-${m}-${dd}`;
         }
 
+        function parseBigHandEntry(raw) {
+            const s = String(raw || '').trim();
+            const m = s.match(/^(.+?)\s*[(（]\s*(自摸|摸|胡牌|胡)\s*[)）]$/);
+            if (m) {
+                const mode = (m[2] === '自摸' || m[2] === '摸') ? '自摸' : '胡';
+                return { base: m[1].trim(), mode };
+            }
+            return { base: s, mode: '' };
+        }
+
+        function formatBigHandModeTag(zimo, hu) {
+            const parts = [];
+            if (zimo > 0) parts.push(`摸${zimo}`);
+            if (hu > 0) parts.push(`胡${hu}`);
+            return parts.length > 0 ? `(${parts.join('/')})` : '';
+        }
+
         function processData(allData, preserveSelectedDate = false) {
             const safeAllData = allData || [];
 
@@ -1311,7 +1344,7 @@
 
                 if (row.topUp) dailyStats[dateStr].loans.push(name);
                 if (row.bigNames) {
-                    const hands = String(row.bigNames).split(',').filter(h => h);
+                    const hands = String(row.bigNames).split(/[,，、]/).map(h => h.trim()).filter(Boolean);
                     hands.forEach(h => dailyStats[dateStr].bigHands.push({ name: name, type: h }));
                 }
                 if (!processedAllGames.has(gameKey)) {
@@ -1326,7 +1359,12 @@
             const players = {};
             const achievementMap = {};
             const targetTypes = (configBigTypes.length > 0) ? configBigTypes : ["天胡", "八仙過海", "字一色", "七搶一", "Migi", "大四喜", "小四喜", "清一色", "混一色", "大三元", "小三元", "碰碰胡", "五暗刻", "四暗刻"];
-            targetTypes.forEach(t => { achievementMap[t] = { count: 0, users: {}, firstBlood: null }; });
+            targetTypes.forEach(t => {
+                const base = parseBigHandEntry(t).base;
+                if (base && !achievementMap[base]) {
+                    achievementMap[base] = { count: 0, zimoCount: 0, huCount: 0, users: {}, firstBlood: null };
+                }
+            });
 
             let bestSingle = null;
             let worstSingle = null;
@@ -1339,7 +1377,8 @@
 
                 if (!players[name]) players[name] = {
                     name: name, total: 0, rounds: 0, wins: 0, losses: 0,
-                    bigCount: 0, penaltyCount: 0, foulCount: 0, bigHands: [], maxContinuance: 0,
+                    bigCount: 0, bigZimoCount: 0, bigHuCount: 0,
+                    penaltyCount: 0, foulCount: 0, bigHands: [], maxContinuance: 0,
                     loanTotal: 0, loanCount: 0, scoresHistory: [],
                     maxWin: null, maxWinDate: '', maxLoss: null, maxLossDate: ''
                 };
@@ -1385,21 +1424,44 @@
                 if (currentContinuance > players[name].maxContinuance) players[name].maxContinuance = currentContinuance;
 
                 if (row.bigNames) {
-                    const hands = String(row.bigNames).split(',').filter(h => h);
+                    const hands = String(row.bigNames).split(/[,，、]/).map(h => h.trim()).filter(Boolean);
                     players[name].bigCount += hands.length;
                     players[name].bigHands.push(...hands);
                     hands.forEach(h => {
-                        const type = h.trim();
-                        if (achievementMap[type]) {
-                            achievementMap[type].count++;
-                            if (!achievementMap[type].users[name]) achievementMap[type].users[name] = 0;
-                            achievementMap[type].users[name]++;
-                            const fbSortKey = `${dateStr}-${String(parseInt(row.round) || 0).padStart(4, '0')}-${String(rowIdx).padStart(6, '0')}`;
-                            if (!achievementMap[type].firstBlood || fbSortKey < achievementMap[type].firstBlood.sortKey) {
-                                achievementMap[type].firstBlood = { name, date: dateStr, sortKey: fbSortKey };
+                        const { base, mode } = parseBigHandEntry(h);
+                        if (mode === '自摸') players[name].bigZimoCount += 1;
+                        else if (mode === '胡') players[name].bigHuCount += 1;
+                        if (achievementMap[base]) {
+                            achievementMap[base].count++;
+                            if (mode === '自摸') achievementMap[base].zimoCount++;
+                            else if (mode === '胡') achievementMap[base].huCount++;
+                            if (!achievementMap[base].users[name]) achievementMap[base].users[name] = { total: 0, zimo: 0, hu: 0 };
+                            achievementMap[base].users[name].total++;
+                            if (mode === '自摸') achievementMap[base].users[name].zimo++;
+                            else if (mode === '胡') achievementMap[base].users[name].hu++;
+
+                            const roundKey = `${dateStr}-${String(parseInt(row.round) || 0).padStart(4, '0')}`;
+                            const fbSortKey = `${roundKey}-${String(rowIdx).padStart(6, '0')}`;
+                            const fb = achievementMap[base].firstBlood;
+                            if (!fb || roundKey < fb.roundKey) {
+                                achievementMap[base].firstBlood = { name, date: dateStr, roundKey, sortKey: fbSortKey, roundNames: [name] };
+                            } else if (roundKey === fb.roundKey) {
+                                if (!fb.roundNames.includes(name)) fb.roundNames.push(name);
+                                if (fbSortKey < fb.sortKey) {
+                                    fb.name = name;
+                                    fb.sortKey = fbSortKey;
+                                }
                             }
                         }
                     });
+                }
+            });
+
+            Object.keys(achievementMap).forEach(type => {
+                const fb = achievementMap[type].firstBlood;
+                const overrideName = FIRST_BLOOD_OVERRIDES[type];
+                if (fb && overrideName && fb.roundNames && fb.roundNames.includes(overrideName)) {
+                    fb.name = overrideName;
                 }
             });
 
@@ -1579,7 +1641,11 @@
                     });
                     grouped.forEach(g => {
                         const countTag = g.count > 1 ? ` ×${g.count}` : '';
-                        handsContainer.innerHTML += `<span class="text-xs bg-amber-500/15 text-amber-300 px-2.5 py-0.5 rounded-full font-bold border border-amber-400/40 mr-1 mb-1 inline-block tabular-nums">${escapeHtml(g.name)}:${escapeHtml(g.type)}${countTag}</span>`;
+                        const parsed = parseBigHandEntry(g.type);
+                        const chipCls = parsed.mode === '自摸'
+                            ? 'bg-rose-500/15 text-score-win border-rose-400/45'
+                            : 'bg-amber-500/15 text-amber-300 border-amber-400/40';
+                        handsContainer.innerHTML += `<span class="text-xs ${chipCls} px-2.5 py-0.5 rounded-full font-bold border mr-1 mb-1 inline-block tabular-nums">${escapeHtml(g.name)}:${escapeHtml(g.type)}${countTag}</span>`;
                     });
                 } else {
                     handsContainer.innerHTML = `<span class="text-xs text-dim">本日無特殊大牌</span>`;
@@ -2056,12 +2122,14 @@
 
                 const bhMap = {};
                 p.bigHands.forEach(h => {
-                    const key = String(h).trim();
-                    if (key) bhMap[key] = (bhMap[key] || 0) + 1;
+                    const { base, mode } = parseBigHandEntry(h);
+                    if (!base) return;
+                    if (!bhMap[base]) bhMap[base] = { type: base, count: 0, zimo: 0, hu: 0 };
+                    bhMap[base].count += 1;
+                    if (mode === '自摸') bhMap[base].zimo += 1;
+                    else if (mode === '胡') bhMap[base].hu += 1;
                 });
-                p.bigHandCounts = Object.entries(bhMap)
-                    .map(([type, count]) => ({ type, count }))
-                    .sort((a, b) => b.count - a.count);
+                p.bigHandCounts = Object.values(bhMap).sort((a, b) => b.count - a.count);
                 p.badges = [];
             });
 
@@ -2171,7 +2239,7 @@
                 <button type="button" onclick="openPlayerProfile(decodeURIComponent('${encodeURIComponent(best.name)}'))" class="tech-card p-3.5 flex flex-col items-center text-center hover:border-rose-400/60 active:scale-95 transition">
                     <div class="text-2xl mb-1">🚀</div>
                     <div class="text-xs font-black text-score-win bg-rose-500/15 border border-rose-400/35 px-2.5 py-0.5 rounded-full mb-1">單醬神蹟</div>
-                    <div class="font-black text-main text-sm w-full px-1 truncate">${escapeHtml(best.name)}</div>
+                    <div class="font-black text-main text-base w-full px-1 truncate">${escapeHtml(best.name)}</div>
                     <div class="font-tech font-black text-xl sm:text-2xl text-score-win tabular-nums leading-tight mt-0.5">+${best.score}</div>
                     <div class="text-[11px] font-tech font-bold text-dim tabular-nums mt-0.5">${formatShortDate(best.date)}</div>
                 </button>` : `<div class="tech-card p-3.5 text-center text-xs text-dim font-bold flex items-center justify-center">尚無單醬神蹟</div>`;
@@ -2180,7 +2248,7 @@
                 <button type="button" onclick="openPlayerProfile(decodeURIComponent('${encodeURIComponent(worst.name)}'))" class="tech-card p-3.5 flex flex-col items-center text-center hover:border-emerald-400/60 active:scale-95 transition">
                     <div class="text-2xl mb-1">💸</div>
                     <div class="text-xs font-black text-emerald-300 bg-emerald-500/15 border border-emerald-400/35 px-2.5 py-0.5 rounded-full mb-1">單醬慘案</div>
-                    <div class="font-black text-main text-sm w-full px-1 truncate">${escapeHtml(worst.name)}</div>
+                    <div class="font-black text-main text-base w-full px-1 truncate">${escapeHtml(worst.name)}</div>
                     <div class="font-tech font-black text-xl sm:text-2xl text-score-lose tabular-nums leading-tight mt-0.5">${worst.score}</div>
                     <div class="text-[11px] font-tech font-bold text-dim tabular-nums mt-0.5">${formatShortDate(worst.date)}</div>
                 </button>` : `<div class="tech-card p-3.5 text-center text-xs text-dim font-bold flex items-center justify-center">尚無單醬慘案</div>`;
@@ -2414,9 +2482,10 @@
                 </div>
             `;
 
+            const bigModeSub = formatBigHandModeTag(p.bigZimoCount, p.bigHuCount);
             document.getElementById('profile-fun-bar').innerHTML = `
                 <div class="text-center"><div class="text-[11px] text-sub font-bold">連莊</div><div class="font-tech font-black text-purple-300 tabular-nums">${p.maxContinuance}</div></div>
-                <div class="text-center"><div class="text-[11px] text-sub font-bold">大牌</div><div class="font-tech font-black text-amber-300 tabular-nums">${p.bigCount}</div></div>
+                <div class="text-center"><div class="text-[11px] text-sub font-bold">大牌</div><div class="font-tech font-black text-amber-300 tabular-nums">${p.bigCount}</div>${bigModeSub ? `<div class="text-[9px] text-sub font-bold leading-tight tabular-nums">${bigModeSub}</div>` : ''}</div>
                 <div class="text-center"><div class="text-[11px] text-sub font-bold">相公</div><div class="font-tech font-black text-orange-300 tabular-nums">${p.penaltyCount}</div></div>
                 <div class="text-center"><div class="text-[11px] text-sub font-bold">詐胡</div><div class="font-tech font-black text-score-win tabular-nums">${p.foulCount}</div></div>
                 <div class="text-center"><div class="text-[11px] text-sub font-bold">增貸</div><div class="font-tech font-black text-emerald-300 tabular-nums">${p.loanTotal > 0 ? '$' + p.loanTotal : p.loanCount + '次'}</div></div>
@@ -2460,9 +2529,10 @@
 
             const handsEl = document.getElementById('profile-big-hands');
             if (p.bigHandCounts.length > 0) {
-                handsEl.innerHTML = p.bigHandCounts.map(g =>
-                    `<span class="text-xs font-black bg-amber-500/15 text-amber-300 border border-amber-400/40 px-2.5 py-1 rounded-full tabular-nums">🀄 ${escapeHtml(g.type)} ×${g.count}</span>`
-                ).join('');
+                handsEl.innerHTML = p.bigHandCounts.map(g => {
+                    const modeTag = formatBigHandModeTag(g.zimo, g.hu);
+                    return `<span class="text-xs font-black bg-amber-500/15 text-amber-300 border border-amber-400/40 px-2.5 py-1 rounded-full tabular-nums">🀄 ${escapeHtml(g.type)} ×${g.count}${modeTag ? ` <span class="text-sub font-bold">${modeTag}</span>` : ''}</span>`;
+                }).join('');
             } else {
                 handsEl.innerHTML = `<span class="text-xs text-dim font-bold">目前還沒有胡過特殊大牌，繼續加油！</span>`;
             }
@@ -2480,6 +2550,7 @@
             if (!p) return;
             const titleStr = p.badges.slice(0, 2).map(b => b.text).join(' ');
             const thermo = getHandThermometer(p);
+            const bigModeInfo = formatBigHandModeTag(p.bigZimoCount, p.bigHuCount);
             const lines = [
                 `⚡ 【188之戰・2027 戰績卡】`,
                 `👤 ${p.name}（總榜第 ${p.totalRank} 名） ${titleStr}`,
@@ -2487,7 +2558,7 @@
                 `🎯 單局勝率：${p.winRate}%｜🔥 近5醬：${p.recent5Score > 0 ? '+' : ''}${p.recent5Score}`,
                 `🌡️ 手氣溫度：${thermo.icon} ${thermo.temp} ${thermo.label}（${thermo.quip}）`,
                 `🚀 單醬最神：${p.maxWin !== null ? '+' + p.maxWin : '-'}｜💸 最慘：${p.maxLoss !== null ? p.maxLoss : '-'}`,
-                `👑 最高連莊 ${p.maxContinuance}｜🀄 大牌 ${p.bigCount}｜🙀 相公 ${p.penaltyCount}｜🤡 詐胡 ${p.foulCount}`
+                `👑 最高連莊 ${p.maxContinuance}｜🀄 大牌 ${p.bigCount}${bigModeInfo}｜🙀 相公 ${p.penaltyCount}｜🤡 詐胡 ${p.foulCount}`
             ];
             copyTextToClipboard(lines.join('\n')).then(() => {
                 showToast(`已複製「${p.name}」的戰績卡！⚡`, 'success');
@@ -2562,9 +2633,9 @@
             return [
                 {
                     id: 'ssr', icon: '👑', title: '傳說降臨', desc: '胡過任一張 SSR 傳說級大牌',
-                    holders: list.filter(p => p.bigHands.some(h => SSR_BIG_HANDS.has(String(h).trim())))
+                    holders: list.filter(p => p.bigHands.some(h => SSR_BIG_HANDS.has(parseBigHandEntry(h).base)))
                         .map(p => {
-                            const ssrList = [...new Set(p.bigHands.map(h => String(h).trim()).filter(h => SSR_BIG_HANDS.has(h)))];
+                            const ssrList = [...new Set(p.bigHands.map(h => parseBigHandEntry(h).base).filter(b => SSR_BIG_HANDS.has(b)))];
                             return { name: p.name, val: ssrList.join('/'), sort: ssrList.length };
                         }).sort((a, b) => b.sort - a.sort)
                 },
@@ -2649,21 +2720,34 @@
                 const unlocked = data.count > 0;
 
                 if (unlocked) {
-                    const sortedUsers = Object.entries(data.users).sort((a, b) => b[1] - a[1]);
-                    const topCount = sortedUsers[0][1];
-                    const usersHtml = sortedUsers.map(([name, count]) => {
-                        const isChamp = count === topCount;
+                    const sortedUsers = Object.entries(data.users).sort((a, b) => b[1].total - a[1].total);
+                    const topCount = sortedUsers[0][1].total;
+                    const usersHtml = sortedUsers.map(([name, u]) => {
+                        const isChamp = u.total === topCount;
                         const encoded = encodeURIComponent(name);
+                        const uModeTag = formatBigHandModeTag(u.zimo, u.hu);
                         return `<button type="button" onclick="openPlayerProfile(decodeURIComponent('${encoded}'))" class="inline-flex items-center gap-1 tech-pill px-2.5 py-1 rounded-xl text-xs font-black ${isChamp ? 'border-amber-400/60' : ''} hover:border-cyan-400 active:scale-95 transition">
-                            ${isChamp ? '<span>👑</span>' : ''}<span>${escapeHtml(name)}</span><span class="font-tech text-cyan-accent tabular-nums">×${count}</span>
+                            ${isChamp ? '<span>👑</span>' : ''}<span>${escapeHtml(name)}</span><span class="font-tech text-cyan-accent tabular-nums">×${u.total}</span>${uModeTag ? `<span class="text-[11px] text-sub font-bold tabular-nums">${uModeTag}</span>` : ''}
                         </button>`;
                     }).join('');
 
                     const fbHtml = data.firstBlood
-                        ? `<div class="text-[11px] font-bold text-amber-300 bg-amber-500/15 border border-amber-400/35 px-2.5 py-1 rounded-lg inline-flex items-center gap-1 w-fit">
+                        ? `<div class="text-[11px] font-bold text-amber-300 bg-amber-500/15 border border-amber-400/35 px-2.5 py-1 rounded-lg inline-flex items-center gap-1">
                             <span>⚡ 首殺：</span><span class="font-black text-main">${escapeHtml(data.firstBlood.name)}</span>
                             <span class="font-tech text-sub tabular-nums">(${formatShortDate(data.firstBlood.date)})</span>
                            </div>`
+                        : '';
+
+                    const modeSplitHtml = (data.zimoCount > 0 || data.huCount > 0)
+                        ? `<div class="text-[11px] font-bold tech-subcard px-2.5 py-1 rounded-lg inline-flex items-center gap-2 tabular-nums">
+                            <span class="text-score-win">✋ 自摸 ${data.zimoCount}</span>
+                            <span class="text-dim">|</span>
+                            <span class="text-cyan-accent">🎯 胡 ${data.huCount}</span>
+                           </div>`
+                        : '';
+
+                    const metaRow = (fbHtml || modeSplitHtml)
+                        ? `<div class="flex flex-wrap items-center gap-1.5">${fbHtml}${modeSplitHtml}</div>`
                         : '';
 
                     return `
@@ -2676,7 +2760,7 @@
                                 </div>
                                 <span class="text-xs font-tech font-black text-cyan-accent bg-cyan-500/15 border border-cyan-400/35 px-3 py-1 rounded-full shrink-0 tabular-nums">共 ${data.count} 次</span>
                             </div>
-                            ${fbHtml}
+                            ${metaRow}
                             <div class="flex flex-wrap gap-1.5">${usersHtml}</div>
                         </div>`;
                 }
@@ -2751,6 +2835,8 @@
             const totalTypes = entries.length;
             const unlockedTypes = entries.filter(([, d]) => d.count > 0).length;
             const totalHits = entries.reduce((acc, [, d]) => acc + d.count, 0);
+            const totalZimo = entries.reduce((acc, [, d]) => acc + (d.zimoCount || 0), 0);
+            const totalHu = entries.reduce((acc, [, d]) => acc + (d.huCount || 0), 0);
             const pct = totalTypes > 0 ? Math.round((unlockedTypes / totalTypes) * 100) : 0;
 
             const pctEl = document.getElementById('ach-progress-pct');
@@ -2760,7 +2846,10 @@
             if (pctEl) pctEl.innerText = `${pct}%`;
             if (barEl) barEl.style.width = `${pct}%`;
             if (subEl) subEl.innerText = `2027 大牌圖鑑已解鎖 ${unlockedTypes} / ${totalTypes} 種`;
-            if (totalEl) totalEl.innerText = `${totalHits} 次`;
+            if (totalEl) {
+                const modeSub = formatBigHandModeTag(totalZimo, totalHu);
+                totalEl.innerHTML = `${totalHits} 次${modeSub ? ` <span class="text-xs text-sub font-bold">${modeSub}</span>` : ''}`;
+            }
 
             renderBigHandEncyclopedia();
             renderMilestones();
