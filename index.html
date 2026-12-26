@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>麻將 // 188之戰</title>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&family=Orbitron:wght@600;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Noto+Sans+TC:wght@600;700;900&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="manifest" href="manifest.json">
@@ -28,7 +28,7 @@
                 extend: {
                     fontFamily: {
                         sans: ['"Noto Sans TC"', 'sans-serif'],
-                        tech: ['"Orbitron"', '"Noto Sans TC"', 'sans-serif']
+                        tech: ['"Chakra Petch"', '"Noto Sans TC"', 'sans-serif']
                     },
                     colors: {
                         cyber: {
@@ -49,34 +49,35 @@
     <style>
         :root {
             color-scheme: dark;
+            font-size: 17px;
             --bg-main: #060b14;
-            --bg-surface: rgba(14, 23, 42, 0.84);
+            --bg-surface: rgba(14, 23, 42, 0.9);
             --bg-surface-solid: #0f192e;
-            --bg-elevated: rgba(20, 33, 58, 0.9);
+            --bg-elevated: rgba(20, 33, 58, 0.94);
             --bg-input: #081020;
-            --border-subtle: rgba(34, 211, 238, 0.22);
-            --border-strong: rgba(34, 211, 238, 0.5);
-            --text-primary: #f1f5f9;
-            --text-secondary: #94a3b8;
-            --text-muted: #64748b;
-            --accent-cyan: #22d3ee;
-            --accent-glow: rgba(34, 211, 238, 0.22);
+            --border-subtle: rgba(56, 232, 255, 0.28);
+            --border-strong: rgba(56, 232, 255, 0.58);
+            --text-primary: #ffffff;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            --accent-cyan: #38e8ff;
+            --accent-glow: rgba(34, 211, 238, 0.26);
         }
 
         html.light-tech {
             color-scheme: light;
             --bg-main: #eef4fa;
-            --bg-surface: rgba(255, 255, 255, 0.88);
+            --bg-surface: rgba(255, 255, 255, 0.94);
             --bg-surface-solid: #ffffff;
             --bg-elevated: #f1f6fc;
             --bg-input: #f8fbff;
-            --border-subtle: rgba(14, 116, 144, 0.2);
-            --border-strong: rgba(2, 132, 199, 0.45);
-            --text-primary: #0f172a;
-            --text-secondary: #475569;
-            --text-muted: #64748b;
-            --accent-cyan: #0284c7;
-            --accent-glow: rgba(2, 132, 199, 0.16);
+            --border-subtle: rgba(14, 116, 144, 0.26);
+            --border-strong: rgba(2, 132, 199, 0.5);
+            --text-primary: #020617;
+            --text-secondary: #334155;
+            --text-muted: #475569;
+            --accent-cyan: #0369a1;
+            --accent-glow: rgba(2, 132, 199, 0.18);
         }
 
         select option,
@@ -97,7 +98,9 @@
             color: var(--text-primary);
             -webkit-tap-highlight-color: transparent;
             font-family: 'Noto Sans TC', sans-serif;
-            font-size: 16px;
+            font-size: 1rem;
+            font-weight: 600;
+            -webkit-font-smoothing: antialiased;
         }
 
         html.light-tech body {
@@ -218,20 +221,26 @@
         .ring-spin { animation: spinSlow 4s linear infinite; }
         .ring-spin-rev { animation: spinReverse 6s linear infinite; }
 
-        /* 手機牌桌遠距閱讀字體加大 */
+        /* 手機牌桌遠距閱讀字體加大＋高對比 */
         @media (max-width: 768px) {
-            :root { font-size: 17.5px; }
-            .text-\[9px\] { font-size: 11px !important; }
-            .text-\[10px\] { font-size: 12.5px !important; }
-            .text-\[11px\] { font-size: 13.5px !important; }
-            .text-xs { font-size: 14.5px !important; line-height: 1.45 !important; }
-            .text-sm { font-size: 16px !important; line-height: 1.45 !important; }
-            .text-base { font-size: 17.5px !important; line-height: 1.5 !important; }
-            .text-lg { font-size: 19.5px !important; }
+            :root { font-size: 18.5px; }
+            .text-\[9px\] { font-size: 12px !important; }
+            .text-\[10px\] { font-size: 13.5px !important; }
+            .text-\[11px\] { font-size: 14.5px !important; }
+            .text-xs { font-size: 15.5px !important; line-height: 1.45 !important; }
+            .text-sm { font-size: 17px !important; line-height: 1.45 !important; }
+            .text-base { font-size: 18.5px !important; line-height: 1.5 !important; }
+            .text-lg { font-size: 21px !important; line-height: 1.4 !important; }
+            .text-xl { font-size: 23px !important; line-height: 1.35 !important; }
+            .text-2xl { font-size: 27px !important; line-height: 1.25 !important; }
+            .text-3xl { font-size: 32px !important; line-height: 1.2 !important; }
+            #view-lobby .tech-pill,
+            #view-game .sticky .tech-pill { font-size: 13.5px !important; }
         }
         @media (max-width: 390px) {
             #view-lobby .tech-pill,
-            #view-game .sticky .tech-pill { font-size: 13px !important; }
+            #view-game .sticky .tech-pill { font-size: 12.5px !important; }
+            #lobby-players .player-name-display { font-size: 15px !important; }
         }
         .safe-pt { padding-top: max(0.875rem, env(safe-area-inset-top)); }
         .safe-pb { padding-bottom: max(1rem, env(safe-area-inset-bottom)); }
@@ -398,21 +407,27 @@
             </div>
         </div>
 
-        <div class="p-4 max-w-md mx-auto w-full space-y-4">
+        <div class="px-3 py-4 sm:p-4 max-w-md mx-auto w-full space-y-4">
             <!-- 本日累計總覽與一鍵結算 -->
             <div id="session-summary-container" class="hidden"></div>
 
             <div id="history-container" class="space-y-2.5"></div>
 
-            <div class="tech-card p-4 sm:p-5 relative overflow-hidden">
+            <div class="tech-card p-3 sm:p-5 relative overflow-hidden">
                 <div class="neon-line h-[2px] w-full absolute top-0 left-0 right-0"></div>
-                <div class="flex justify-between items-center mb-4 pt-1">
+                <div class="flex justify-between items-center mb-3 pt-1">
                     <div class="bg-cyan-500/15 border border-cyan-400/40 text-cyan-accent text-xs font-black px-3.5 py-1.5 rounded-full inline-flex items-center gap-1.5 tracking-wide">
                         <i class="fa-solid fa-satellite-dish text-[11px]"></i> 戰況即時輸入
                     </div>
                     <button type="button" onclick="openTopUpModal()" class="bg-emerald-500/15 text-emerald-300 text-xs sm:text-sm font-black px-3.5 py-2 rounded-full hover:bg-emerald-500/25 transition border border-emerald-400/40 flex items-center gap-1.5 active:scale-95">
                         <i class="fa-solid fa-money-bill-wave"></i> 瑞銀增貸
                     </button>
+                </div>
+
+                <!-- 輸入模式切換：預設 ± 輸入輸贏，可切換現有籌碼 -->
+                <div class="grid grid-cols-2 gap-1.5 tech-subcard p-1 mb-3.5">
+                    <button type="button" id="input-mode-delta" onclick="setScoreInputMode('delta')" class="py-1.5 rounded-xl text-xs font-black transition btn-cyber-primary">± 輸入輸贏</button>
+                    <button type="button" id="input-mode-chips" onclick="setScoreInputMode('chips')" class="py-1.5 rounded-xl text-xs font-black transition text-sub hover:text-main">🪙 現有籌碼</button>
                 </div>
 
                 <div id="current-rows" class="space-y-3.5"></div>
@@ -559,12 +574,17 @@
         <div class="absolute inset-0 bg-black/75 backdrop-blur-sm" onclick="closeBigHandModal()"></div>
         <div class="relative tech-modal w-full max-w-sm rounded-t-[2rem] p-6 safe-sheet-pb modal-enter flex flex-col max-h-[85vh]">
             <div class="w-12 h-1 bg-amber-400/50 rounded-full mx-auto mb-4 shrink-0"></div>
-            <div class="flex justify-between items-center mb-2 shrink-0">
+            <div class="flex justify-between items-center mb-3 shrink-0">
                 <h3 class="text-xl font-black text-main flex items-center gap-2"><span class="text-2xl">🀄</span> 選擇大牌</h3>
                 <span id="big-hand-player-name" class="tech-subcard px-3.5 py-1 rounded-full text-xs font-black text-cyan-accent">Player</span>
             </div>
-            <div class="flex items-center justify-between mb-4 px-1 shrink-0">
-                <span class="text-xs font-bold text-sub">點卡片 +1 次，可重複累加</span>
+            <!-- 胡牌 / 自摸 切換（預設胡牌） -->
+            <div class="grid grid-cols-2 gap-1.5 tech-subcard p-1 mb-3 shrink-0">
+                <button type="button" id="big-mode-hu" onclick="setBigHandMode('胡')" class="py-2 rounded-xl text-sm font-black transition btn-cyber-primary">🎯 胡牌</button>
+                <button type="button" id="big-mode-zimo" onclick="setBigHandMode('自摸')" class="py-2 rounded-xl text-sm font-black transition text-sub hover:text-main">✋ 自摸</button>
+            </div>
+            <div class="flex items-center justify-between mb-3 px-1 shrink-0">
+                <span class="text-xs font-bold text-sub">點卡片 +1 次，可切換胡牌/自摸</span>
                 <div class="flex items-center gap-2">
                     <span id="big-hand-total-badge" class="text-xs font-black text-amber-300 bg-amber-500/15 border border-amber-400/40 px-2.5 py-1 rounded-full tabular-nums">已選 0 次</span>
                     <button type="button" id="big-hand-clear-btn" onclick="clearBigHandsForCurrentPlayer()" class="hidden text-xs font-black text-score-win bg-rose-500/15 border border-rose-400/35 px-2.5 py-1 rounded-full hover:bg-rose-500/25 active:scale-95 transition">清空</button>
@@ -653,10 +673,11 @@
         if (![4, 5, 6].includes(lobbyPlayerCount)) lobbyPlayerCount = 4;
         let configBigTypes = ["天胡","八仙過海","字一色","七搶一", "Migi", "大四喜", "小四喜", "清一色", "混一色", "大三元", "小三元", "碰碰胡", "五暗刻", "四暗刻"];
 
-        let gameState = { active: false, round: 1, baseChips: {}, history: [], topUps: {}, extras: {}, offlineChips: {}, tempInputs: {}, pokerCounts: {} };
+        let gameState = { active: false, round: 1, inputMode: 'delta', baseChips: {}, history: [], topUps: {}, extras: {}, offlineChips: {}, tempInputs: {}, pokerCounts: {} };
 
         let editingPlayerName = null;
         let currentBigHandPlayer = null;
+        let currentBigHandMode = '胡'; // 預設停在胡牌 ('胡' | '自摸')
         let currentGameSettle = null;
         let lastGameSettleText = '';
         let activeChipTarget = null;
@@ -876,11 +897,34 @@
             return Array.from(counts.entries()).map(([type, count]) => ({ type, count }));
         }
 
+        function parseBigHandEntry(raw) {
+            const s = String(raw || '').trim();
+            const m = s.match(/^(.+?)\((自摸|胡)\)$/);
+            if (m) return { base: m[1].trim(), mode: m[2] };
+            return { base: s, mode: '' };
+        }
+
+        function setBigHandMode(mode) {
+            currentBigHandMode = (mode === '自摸') ? '自摸' : '胡';
+            const huBtn = document.getElementById('big-mode-hu');
+            const zimoBtn = document.getElementById('big-mode-zimo');
+            if (huBtn && zimoBtn) {
+                if (currentBigHandMode === '胡') {
+                    huBtn.className = 'py-2 rounded-xl text-sm font-black transition btn-cyber-primary';
+                    zimoBtn.className = 'py-2 rounded-xl text-sm font-black transition text-sub hover:text-main';
+                } else {
+                    huBtn.className = 'py-2 rounded-xl text-sm font-black transition text-sub hover:text-main';
+                    zimoBtn.className = 'py-2 rounded-xl text-sm font-black transition bg-gradient-to-r from-amber-400 to-rose-500 text-slate-950 shadow-[0_0_16px_rgba(251,191,36,0.35)]';
+                }
+            }
+            renderBigHandModalContent();
+        }
+
         function openBigHandModal(player) {
             currentBigHandPlayer = player;
             ensureExtras(player);
             document.getElementById('big-hand-player-name').innerText = player;
-            renderBigHandModalContent();
+            setBigHandMode('胡'); // 每次打開預設停在胡牌
             document.getElementById('big-hand-modal').classList.remove('hidden');
         }
 
@@ -899,25 +943,43 @@
             }
 
             if (configBigTypes.length > 0) {
-                const countMap = {};
-                currentHands.forEach(h => { countMap[h] = (countMap[h] || 0) + 1; });
+                const statsByBase = {};
+                currentHands.forEach(h => {
+                    const parsed = parseBigHandEntry(h);
+                    if (!statsByBase[parsed.base]) statsByBase[parsed.base] = { total: 0, hu: 0, zimo: 0, legacy: 0 };
+                    statsByBase[parsed.base].total += 1;
+                    if (parsed.mode === '自摸') statsByBase[parsed.base].zimo += 1;
+                    else if (parsed.mode === '胡') statsByBase[parsed.base].hu += 1;
+                    else statsByBase[parsed.base].legacy += 1;
+                });
 
                 container.innerHTML = configBigTypes.map((type, idx) => {
-                    const count = countMap[type] || 0;
+                    const st = statsByBase[type] || { total: 0, hu: 0, zimo: 0, legacy: 0 };
                     const safeType = escapeHtml(type);
-                    const isSelected = count > 0;
+                    const isSelected = st.total > 0;
                     const cardClass = isSelected
-                        ? 'bg-gradient-to-r from-cyan-500 to-blue-600 text-white border-cyan-300 shadow-[0_0_16px_rgba(34,211,238,0.35)]'
+                        ? (currentBigHandMode === '自摸'
+                            ? 'bg-gradient-to-r from-amber-500 to-rose-500 text-white border-amber-200 shadow-[0_0_16px_rgba(251,191,36,0.35)]'
+                            : 'bg-gradient-to-r from-cyan-500 to-blue-600 text-white border-cyan-300 shadow-[0_0_16px_rgba(34,211,238,0.35)]')
                         : 'tech-subcard text-main hover:border-cyan-400/60';
 
+                    const subParts = [];
+                    if (st.hu > 0) subParts.push(`胡${st.hu}`);
+                    if (st.zimo > 0) subParts.push(`摸${st.zimo}`);
+                    if (st.legacy > 0) subParts.push(`舊${st.legacy}`);
+                    const subTag = subParts.length > 0
+                        ? `<span class="text-[11px] font-bold opacity-90 leading-none mt-1 tabular-nums">${subParts.join(' · ')}</span>`
+                        : '';
+
                     return `
-                        <div role="button" onclick="addBigHandByIdx(${idx})" class="relative cursor-pointer select-none rounded-2xl border px-3 py-4 text-center transition active:scale-95 flex items-center justify-center min-h-[58px] ${cardClass}">
+                        <div role="button" onclick="addBigHandByIdx(${idx})" class="relative cursor-pointer select-none rounded-2xl border px-3 py-3.5 text-center transition active:scale-95 flex flex-col items-center justify-center min-h-[62px] ${cardClass}">
                             ${isSelected ? `
                                 <button type="button" onclick="event.stopPropagation(); removeBigHandByIdx(${idx})" aria-label="減少一次" class="absolute left-1.5 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-black/25 hover:bg-black/40 text-white flex items-center justify-center text-xs font-black active:scale-90 transition">
                                     <i class="fa-solid fa-minus"></i>
                                 </button>
                                 <span class="font-black text-base px-6 leading-tight">${safeType}</span>
-                                <span class="absolute -top-2 -right-2 min-w-[1.75rem] h-7 px-1.5 rounded-full bg-amber-400 text-slate-950 border-2 border-slate-900 shadow font-tech font-black text-xs flex items-center justify-center tabular-nums">×${count}</span>
+                                ${subTag}
+                                <span class="absolute -top-2 -right-2 min-w-[1.75rem] h-7 px-1.5 rounded-full bg-amber-400 text-slate-950 border-2 border-slate-900 shadow font-tech font-black text-xs flex items-center justify-center tabular-nums">×${st.total}</span>
                             ` : `
                                 <span class="font-bold text-base leading-tight">${safeType}</span>
                                 <i class="fa-solid fa-plus text-[10px] text-cyan-accent opacity-60 absolute top-2 right-2"></i>
@@ -934,7 +996,9 @@
             if (!currentBigHandPlayer || configBigTypes[idx] === undefined) return;
             syncInputs();
             ensureExtras(currentBigHandPlayer);
-            gameState.extras[currentBigHandPlayer].bigHands.push(configBigTypes[idx]);
+            const ex = gameState.extras[currentBigHandPlayer];
+            ex.bigHands.push(`${configBigTypes[idx]}(${currentBigHandMode})`);
+            if (!ex.firstBigAt) ex.firstBigAt = Date.now();
             saveState();
             renderBigHandModalContent();
             renderGameView();
@@ -944,11 +1008,22 @@
             if (!currentBigHandPlayer || configBigTypes[idx] === undefined) return;
             syncInputs();
             ensureExtras(currentBigHandPlayer);
-            const targetType = configBigTypes[idx];
-            const hands = gameState.extras[currentBigHandPlayer].bigHands;
-            const lastIdx = hands.lastIndexOf(targetType);
+            const baseType = configBigTypes[idx];
+            const ex = gameState.extras[currentBigHandPlayer];
+            const hands = ex.bigHands;
+            // 優先移除目前所選模式（胡 / 自摸），若目前模式為 0 則移除該牌型最後一筆
+            let lastIdx = hands.lastIndexOf(`${baseType}(${currentBigHandMode})`);
+            if (lastIdx === -1) {
+                for (let i = hands.length - 1; i >= 0; i--) {
+                    if (parseBigHandEntry(hands[i]).base === baseType) {
+                        lastIdx = i;
+                        break;
+                    }
+                }
+            }
             if (lastIdx !== -1) {
                 hands.splice(lastIdx, 1);
+                if (hands.length === 0) delete ex.firstBigAt;
                 saveState();
                 renderBigHandModalContent();
                 renderGameView();
@@ -960,6 +1035,7 @@
             syncInputs();
             ensureExtras(currentBigHandPlayer);
             gameState.extras[currentBigHandPlayer].bigHands = [];
+            delete gameState.extras[currentBigHandPlayer].firstBigAt;
             saveState();
             renderBigHandModalContent();
             renderGameView();
@@ -970,10 +1046,101 @@
             currentBigHandPlayer = null;
         }
 
+        function getScoreInputMode() {
+            return gameState.inputMode === 'chips' ? 'chips' : 'delta';
+        }
+
+        function parseSignedInt(raw) {
+            const s = String(raw ?? '').trim();
+            if (!s || s === '-' || s === '+') return NaN;
+            if (!/^[+-]?\d+$/.test(s)) return NaN;
+            return parseInt(s, 10);
+        }
+
+        function syncScoreInputModeButtons() {
+            const mode = getScoreInputMode();
+            const deltaBtn = document.getElementById('input-mode-delta');
+            const chipsBtn = document.getElementById('input-mode-chips');
+            if (!deltaBtn || !chipsBtn) return;
+            if (mode === 'delta') {
+                deltaBtn.className = 'py-1.5 rounded-xl text-xs font-black transition btn-cyber-primary';
+                chipsBtn.className = 'py-1.5 rounded-xl text-xs font-black transition text-sub hover:text-main';
+            } else {
+                deltaBtn.className = 'py-1.5 rounded-xl text-xs font-black transition text-sub hover:text-main';
+                chipsBtn.className = 'py-1.5 rounded-xl text-xs font-black transition btn-cyber-primary';
+            }
+        }
+
+        function setScoreInputMode(nextMode) {
+            const curMode = getScoreInputMode();
+            const targetMode = nextMode === 'chips' ? 'chips' : 'delta';
+            if (curMode === targetMode) return;
+
+            syncInputs();
+            const nextTemp = {};
+            (gameState.players || []).forEach(name => {
+                const base = gameState.baseChips[name] || DEFAULT_BASE_CHIPS;
+                const topUp = gameState.topUps[name] || 0;
+                const effectiveBase = base + topUp;
+                const raw = gameState.tempInputs ? gameState.tempInputs[name] : '';
+                const num = parseSignedInt(raw);
+                if (!isNaN(num)) {
+                    nextTemp[name] = targetMode === 'chips'
+                        ? String(effectiveBase + num)
+                        : String(num - effectiveBase);
+                } else {
+                    nextTemp[name] = '';
+                }
+            });
+            gameState.inputMode = targetMode;
+            gameState.tempInputs = nextTemp;
+            saveState();
+            renderGameView();
+            showToast(targetMode === 'delta' ? '已切換：直接輸入輸贏 (+/-)' : '已切換：輸入手上現有籌碼', 'info');
+        }
+
+        function onScoreInputChange(el) {
+            const mode = getScoreInputMode();
+            let v = el.value;
+            if (mode === 'delta') {
+                // 允許開頭負號或正號與純數字
+                v = v.replace(/[^\d+-]/g, '');
+                const sign = (v.startsWith('-') || v.startsWith('+')) ? v[0] : '';
+                v = sign + v.slice(sign ? 1 : 0).replace(/[+-]/g, '');
+            } else {
+                v = v.replace(/[^\d]/g, '');
+            }
+            if (el.value !== v) el.value = v;
+            calculate();
+        }
+
+        function toggleInputSign(idx) {
+            const inputs = document.querySelectorAll('.chip-input');
+            const input = inputs[idx];
+            if (!input) return;
+            const cur = String(input.value || '').trim();
+            if (!cur) {
+                input.value = '-';
+                input.focus();
+            } else if (cur === '-') {
+                input.value = '';
+                input.focus();
+            } else if (cur.startsWith('-')) {
+                input.value = cur.slice(1);
+            } else {
+                const clean = cur.startsWith('+') ? cur.slice(1) : cur;
+                input.value = clean === '0' ? '0' : `-${clean}`;
+            }
+            syncInputs();
+            saveState();
+            calculate();
+        }
+
         function renderGameView() {
             document.getElementById('view-lobby').classList.add('hidden');
             document.getElementById('view-game').classList.remove('hidden');
             document.getElementById('game-round-display').innerText = gameState.round;
+            syncScoreInputModeButtons();
             const modeBadge = document.getElementById('game-mode-badge');
             if (modeBadge) {
                 const count = (gameState.players || []).length;
@@ -987,6 +1154,7 @@
             renderSessionSummary();
             renderHistory();
 
+            const inputMode = getScoreInputMode();
             const container = document.getElementById('current-rows');
             container.innerHTML = gameState.players.map((p, idx) => {
                 const safeP = escapeHtml(p);
@@ -994,7 +1162,10 @@
                 const topUpVal = gameState.topUps[p] || 0;
                 const effectiveBase = lastVal + topUpVal;
 
-                const tempVal = (gameState.tempInputs && gameState.tempInputs[p] !== undefined) ? gameState.tempInputs[p] : effectiveBase;
+                const hasTemp = gameState.tempInputs && gameState.tempInputs[p] !== undefined;
+                const tempVal = hasTemp
+                    ? gameState.tempInputs[p]
+                    : (inputMode === 'chips' ? effectiveBase : '');
 
                 const topUpBadge = topUpVal !== 0
                     ? `<span class="ml-1 text-xs ${topUpVal > 0 ? 'text-emerald-300 bg-emerald-500/15 border border-emerald-400/35' : 'text-sky-300 bg-sky-500/15 border border-sky-400/35'} px-1.5 py-0.5 rounded font-bold tabular-nums">💰${topUpVal > 0 ? '+' : ''}${topUpVal}</span>`
@@ -1021,21 +1192,42 @@
                 const groupedHands = groupBigHands(ex.bigHands);
                 const bigHandList = groupedHands.length > 0
                     ? `<div class="flex flex-wrap gap-1.5 mt-2.5">
-                        ${groupedHands.map(g => `<span class="text-xs bg-amber-500/15 text-amber-300 px-2.5 py-0.5 rounded-md font-bold border border-amber-400/40 tabular-nums">🀄 ${escapeHtml(g.type)}${g.count > 1 ? ` ×${g.count}` : ''}</span>`).join('')}
+                        ${groupedHands.map(g => {
+                            const parsed = parseBigHandEntry(g.type);
+                            const isZimo = parsed.mode === '自摸';
+                            const cls = isZimo
+                                ? 'bg-rose-500/15 text-score-win border-rose-400/45'
+                                : 'bg-amber-500/15 text-amber-300 border-amber-400/40';
+                            const icon = isZimo ? '✋' : '🀄';
+                            return `<span class="text-xs ${cls} px-2.5 py-0.5 rounded-md font-bold border tabular-nums">${icon} ${escapeHtml(g.type)}${g.count > 1 ? ` ×${g.count}` : ''}</span>`;
+                        }).join('')}
                        </div>`
                     : '';
 
+                const inputAreaHtml = inputMode === 'delta'
+                    ? `
+                        <button type="button" id="sign-btn-${idx}" onclick="toggleInputSign(${idx})" aria-label="切換正負號" title="切換正(+) / 負(-)" class="w-10 h-12 sm:h-14 rounded-xl tech-pill border font-tech font-black text-xl flex items-center justify-center active:scale-90 transition shrink-0">±</button>
+                        <input type="text" inputmode="numeric" autocomplete="off" class="chip-input input-box w-[90px] sm:w-28 h-12 sm:h-14 px-1 text-xl sm:text-2xl font-tech tabular-nums"
+                            value="${escapeHtml(tempVal)}" placeholder="0" oninput="onScoreInputChange(this)" onfocus="this.select()">
+                        <button type="button" onclick="openChipCalcModal(${idx})" aria-label="籌碼計算機" class="w-9 sm:w-11 h-12 sm:h-14 rounded-xl tech-pill hover:border-cyan-400 text-lg sm:text-xl flex items-center justify-center active:scale-95 transition shrink-0" title="籌碼計算機（自動扣底算輸贏）">🪙</button>
+                    `
+                    : `
+                        <input type="text" inputmode="numeric" autocomplete="off" class="chip-input input-box w-[108px] sm:w-28 h-12 sm:h-14 px-1 text-xl sm:text-2xl font-tech tabular-nums"
+                            value="${escapeHtml(tempVal)}" placeholder="${effectiveBase}" oninput="onScoreInputChange(this)" onfocus="this.select()">
+                        <button type="button" onclick="openChipCalcModal(${idx})" aria-label="籌碼計算機" class="w-10 sm:w-11 h-12 sm:h-14 rounded-xl tech-pill hover:border-cyan-400 text-xl flex items-center justify-center active:scale-95 transition shrink-0" title="籌碼計算機">🪙</button>
+                    `;
+
                 return `
-                <div class="tech-subcard p-3.5 transition hover:border-cyan-400/50">
-                    <div class="flex items-center justify-between gap-2 mb-3.5">
-                        <div class="flex-1 flex items-center gap-2.5 min-w-0">
+                <div class="tech-subcard p-3 sm:p-3.5 transition hover:border-cyan-400/50">
+                    <div class="flex items-center justify-between gap-1.5 sm:gap-2 mb-3">
+                        <div class="flex-1 flex items-center gap-2 min-w-0">
                             <button type="button" onclick="openSubModalByIdx(${idx})" class="shrink-0 active:scale-95 transition">
-                                ${buildTechAvatarHtml(p.charAt(0), idx, 'w-12 h-12 text-lg')}
+                                ${buildTechAvatarHtml(p.charAt(0), idx, 'w-10 h-10 sm:w-12 sm:h-12 text-base sm:text-lg')}
                             </button>
                             <div class="min-w-0 flex-1">
-                                <button type="button" onclick="openSubModalByIdx(${idx})" class="font-black text-xl text-main hover:text-cyan-accent transition flex items-center gap-1.5 max-w-full text-left active:scale-95">
+                                <button type="button" onclick="openSubModalByIdx(${idx})" class="font-black text-lg sm:text-xl text-main hover:text-cyan-accent transition flex items-center gap-1 max-w-full text-left active:scale-95">
                                     <span class="truncate">${safeP}</span>
-                                    <i class="fa-solid fa-arrows-rotate text-[11px] text-cyan-accent bg-cyan-500/15 border border-cyan-400/30 px-1.5 py-0.5 rounded-md shrink-0"></i>
+                                    <i class="fa-solid fa-arrows-rotate text-[10px] text-cyan-accent bg-cyan-500/15 border border-cyan-400/30 px-1 py-0.5 rounded-md shrink-0"></i>
                                 </button>
                                 <div class="flex items-center flex-wrap gap-1 mt-0.5">
                                     <span class="text-xs text-sub font-bold tabular-nums">底:${lastVal}</span>
@@ -1044,11 +1236,9 @@
                             </div>
                         </div>
                         <div class="flex flex-col items-end shrink-0">
-                            <div id="score-diff-${idx}" class="text-sm font-tech font-black text-dim whitespace-nowrap tabular-nums mb-1 score-diff">0</div>
-                            <div class="flex items-center gap-1.5">
-                                <input type="number" inputmode="numeric" class="chip-input input-box w-[108px] sm:w-28 h-14 px-1 text-xl sm:text-2xl font-tech tabular-nums"
-                                    value="${escapeHtml(tempVal)}" placeholder="${effectiveBase}" oninput="calculate()" onfocus="this.select()">
-                                <button type="button" onclick="openChipCalcModal(${idx})" aria-label="籌碼計算機" class="w-11 h-14 rounded-xl tech-pill hover:border-cyan-400 text-xl flex items-center justify-center active:scale-95 transition shrink-0" title="籌碼計算機">🪙</button>
+                            <div id="score-diff-${idx}" class="text-xs font-tech font-black text-dim whitespace-nowrap tabular-nums mb-1 score-diff">...</div>
+                            <div class="flex items-center gap-1 sm:gap-1.5">
+                                ${inputAreaHtml}
                             </div>
                         </div>
                     </div>
@@ -1279,15 +1469,17 @@
         // --- 上傳本醬二次確認 ---
         function buildCurrentRoundData() {
             const rows = document.querySelectorAll('.chip-input');
+            const inputMode = getScoreInputMode();
             const payload = [];
             const nextBaseChips = {};
             gameState.players.forEach((name, idx) => {
-                const base = gameState.baseChips[name];
+                const base = gameState.baseChips[name] || DEFAULT_BASE_CHIPS;
                 const topUp = gameState.topUps[name] || 0;
                 const effectiveBase = base + topUp;
-                const inputVal = parseInt(rows[idx].value) || 0;
-                const score = inputVal - effectiveBase;
-                nextBaseChips[name] = inputVal;
+                const parsed = parseSignedInt(rows[idx].value);
+                const rawVal = isNaN(parsed) ? 0 : parsed;
+                const score = inputMode === 'delta' ? rawVal : (rawVal - effectiveBase);
+                nextBaseChips[name] = inputMode === 'delta' ? (effectiveBase + score) : rawVal;
                 const e = gameState.extras[name] || { penalty: 0, foul: 0, continuance: 0, bigHands: [] };
                 payload.push({
                     name: name,
@@ -1324,7 +1516,11 @@
                 if (p.bigNames) {
                     const grouped = groupBigHands(p.bigNames.split(',').filter(Boolean));
                     grouped.forEach(g => {
-                        badges.push(`<span class="bg-amber-500/15 text-amber-300 border border-amber-400/40 px-1.5 py-0.5 rounded text-[11px] font-bold tabular-nums">🀄${escapeHtml(g.type)}${g.count > 1 ? ` ×${g.count}` : ''}</span>`);
+                        const isZimo = parseBigHandEntry(g.type).mode === '自摸';
+                        const cls = isZimo
+                            ? 'bg-rose-500/15 text-score-win border-rose-400/45'
+                            : 'bg-amber-500/15 text-amber-300 border-amber-400/40';
+                        badges.push(`<span class="${cls} border px-1.5 py-0.5 rounded text-[11px] font-bold tabular-nums">${isZimo ? '✋' : '🀄'}${escapeHtml(g.type)}${g.count > 1 ? ` ×${g.count}` : ''}</span>`);
                     });
                 }
                 return `
@@ -1360,9 +1556,19 @@
             try {
                 const dateStr = gameState.sessionDate || new Date().toISOString().split('T')[0];
 
+                // 依本醬記錄大牌的先後順序排序上傳，讓同醬先胡大牌的玩家自動取得首殺順位
+                const uploadPayload = payload
+                    .map((row, seatIdx) => {
+                        const ex = gameState.extras[row.name] || {};
+                        const bigTs = (row.bigCount > 0 && ex.firstBigAt) ? ex.firstBigAt : Number.MAX_SAFE_INTEGER;
+                        return { row, seatIdx, bigTs };
+                    })
+                    .sort((a, b) => (a.bigTs !== b.bigTs ? a.bigTs - b.bigTs : a.seatIdx - b.seatIdx))
+                    .map(item => item.row);
+
                 await fetch(API_URL, {
                     method: 'POST', mode: 'no-cors',
-                    body: JSON.stringify({ date: dateStr, round: uploadedRound, fund: 0, data: payload })
+                    body: JSON.stringify({ date: dateStr, round: uploadedRound, fund: 0, data: uploadPayload })
                 });
 
                 gameState.history.push({ round: uploadedRound, scores: payload });
@@ -1698,7 +1904,16 @@
             }).join('');
 
             const applyBtn = document.getElementById('chip-apply-btn');
-            if (applyBtn) applyBtn.innerText = `套用 $${total.toLocaleString()}`;
+            if (applyBtn) {
+                if (activeChipTarget !== null && activeChipTarget !== 'standalone' && getScoreInputMode() === 'delta') {
+                    const pName = gameState.players[activeChipTarget];
+                    const base = (gameState.baseChips[pName] || DEFAULT_BASE_CHIPS) + (gameState.topUps[pName] || 0);
+                    const delta = total - base;
+                    applyBtn.innerText = `套用 ${delta > 0 ? '+' : ''}${delta} (手頭$${total.toLocaleString()})`;
+                } else {
+                    applyBtn.innerText = `套用 $${total.toLocaleString()}`;
+                }
+            }
         }
 
         function applyChipCalc() {
@@ -1710,47 +1925,94 @@
             const pName = gameState.players[activeChipTarget];
             if (!pName) return;
             if (!gameState.tempInputs) gameState.tempInputs = {};
-            gameState.tempInputs[pName] = String(total);
-            saveState();
-            closeChipCalcModal();
-            renderGameView();
-            showToast(`${pName} 已套用 $${total.toLocaleString()}`, 'success');
+            if (getScoreInputMode() === 'delta') {
+                const base = (gameState.baseChips[pName] || DEFAULT_BASE_CHIPS) + (gameState.topUps[pName] || 0);
+                const delta = total - base;
+                gameState.tempInputs[pName] = String(delta);
+                saveState();
+                closeChipCalcModal();
+                renderGameView();
+                showToast(`${pName} 輸贏已套用 ${delta > 0 ? '+' : ''}${delta}（手頭 $${total.toLocaleString()}）`, 'success');
+            } else {
+                gameState.tempInputs[pName] = String(total);
+                saveState();
+                closeChipCalcModal();
+                renderGameView();
+                showToast(`${pName} 已套用 $${total.toLocaleString()}`, 'success');
+            }
         }
 
         // --- Core Helpers ---
         function calculate() {
             const inputs = document.querySelectorAll('.chip-input');
+            const inputMode = getScoreInputMode();
             let totalScoreDiff = 0;
-            let hasEmptyInput = false;
+            let emptyCount = 0;
 
             inputs.forEach((input, idx) => {
                 const name = gameState.players[idx];
-                const base = gameState.baseChips[name];
+                const base = gameState.baseChips[name] || DEFAULT_BASE_CHIPS;
                 const topUp = gameState.topUps[name] || 0;
                 const effectiveBase = base + topUp;
-                const val = parseInt(input.value);
+                const rawStr = String(input.value || '').trim();
+                const val = parseSignedInt(rawStr);
                 const diffEl = document.getElementById(`score-diff-${idx}`);
+                const signBtn = document.getElementById(`sign-btn-${idx}`);
+
+                if (signBtn && inputMode === 'delta') {
+                    if (rawStr.startsWith('-')) {
+                        signBtn.innerText = '−';
+                        signBtn.className = 'w-10 h-12 sm:h-14 rounded-xl bg-emerald-500/20 border border-emerald-400/60 text-score-lose font-tech font-black text-xl flex items-center justify-center active:scale-90 transition shrink-0';
+                    } else if (!isNaN(val) && val > 0) {
+                        signBtn.innerText = '+';
+                        signBtn.className = 'w-10 h-12 sm:h-14 rounded-xl bg-rose-500/20 border border-rose-400/60 text-score-win font-tech font-black text-xl flex items-center justify-center active:scale-90 transition shrink-0';
+                    } else {
+                        signBtn.innerText = '±';
+                        signBtn.className = 'w-10 h-12 sm:h-14 rounded-xl tech-pill border font-tech font-black text-xl flex items-center justify-center active:scale-90 transition shrink-0';
+                    }
+                }
+
+                if (inputMode === 'delta') {
+                    input.classList.remove('text-score-win', 'text-score-lose');
+                    if (!isNaN(val) && val > 0) input.classList.add('text-score-win');
+                    else if (!isNaN(val) && val < 0) input.classList.add('text-score-lose');
+                } else {
+                    input.classList.remove('text-score-win', 'text-score-lose');
+                }
+
                 if (!diffEl) return;
 
                 if (isNaN(val)) {
-                    hasEmptyInput = true;
-                    diffEl.innerText = "...";
-                    diffEl.className = "text-sm font-tech font-black whitespace-nowrap tabular-nums mb-1 score-diff text-dim";
+                    emptyCount++;
+                    diffEl.innerText = inputMode === 'delta' ? (rawStr === '-' ? '負數輸入中...' : '請輸入輸贏') : '...';
+                    diffEl.className = "text-xs font-tech font-black whitespace-nowrap tabular-nums mb-1 score-diff text-dim";
                     return;
                 }
 
-                const diff = val - effectiveBase;
+                const diff = inputMode === 'delta' ? val : (val - effectiveBase);
                 totalScoreDiff += diff;
 
-                diffEl.innerText = diff > 0 ? `+${diff}` : diff;
-                diffEl.className = `text-sm font-tech font-black whitespace-nowrap tabular-nums mb-1 score-diff ${diff > 0 ? 'text-score-win' : (diff < 0 ? 'text-score-lose' : 'text-dim')}`;
+                if (inputMode === 'delta') {
+                    const estChips = effectiveBase + diff;
+                    diffEl.innerText = `手頭 ${estChips}`;
+                    diffEl.className = `text-xs font-tech font-black whitespace-nowrap tabular-nums mb-1 score-diff ${diff > 0 ? 'text-score-win' : (diff < 0 ? 'text-score-lose' : 'text-dim')}`;
+                } else {
+                    diffEl.innerText = diff > 0 ? `+${diff}` : diff;
+                    diffEl.className = `text-xs font-tech font-black whitespace-nowrap tabular-nums mb-1 score-diff ${diff > 0 ? 'text-score-win' : (diff < 0 ? 'text-score-lose' : 'text-dim')}`;
+                }
             });
 
             const checkEl = document.getElementById('check-sum');
             const subBtn = document.getElementById('submit-btn');
 
-            if (hasEmptyInput) {
-                checkEl.innerHTML = `<span class="text-sub font-black text-sm">輸入籌碼中...</span>`;
+            if (emptyCount > 0) {
+                if (emptyCount === 1 && inputs.length > 1) {
+                    const needed = -totalScoreDiff;
+                    const neededStr = needed > 0 ? `+${needed}` : `${needed}`;
+                    checkEl.innerHTML = `<span class="text-cyan-accent font-black text-xs sm:text-sm tabular-nums">剩1家應為 ${neededStr}</span>`;
+                } else {
+                    checkEl.innerHTML = `<span class="text-sub font-black text-sm">${inputMode === 'delta' ? '輸入輸贏中...' : '輸入籌碼中...'}</span>`;
+                }
                 subBtn.disabled = true;
                 subBtn.className = "flex-[2] bg-slate-800/80 text-slate-400 border border-slate-600/40 font-black py-4 rounded-2xl cursor-not-allowed text-xl flex items-center justify-center gap-2";
             } else if (totalScoreDiff === 0) {
@@ -1860,7 +2122,7 @@
                 }
 
                 if (!gameState.tempInputs) gameState.tempInputs = {};
-                gameState.tempInputs[newN] = chips;
+                gameState.tempInputs[newN] = getScoreInputMode() === 'chips' ? chips : '';
                 showToast(`已換由「${newN}」上桌 (底 ${chips})`, 'info');
             } else {
                 if (oldN !== newN) {
@@ -1897,6 +2159,7 @@
 
             gameState.active = true;
             gameState.round = 1;
+            gameState.inputMode = 'delta';
             gameState.players = pList;
             gameState.baseChips = {};
             gameState.topUps = {};
@@ -1926,7 +2189,7 @@
         function confirmExit() {
             localStorage.removeItem(KEY_GAME_STATE);
             closeExitModal();
-            gameState = { active: false, round: 1, baseChips: {}, history: [], topUps: {}, extras: {}, offlineChips: {}, tempInputs: {}, pokerCounts: {} };
+            gameState = { active: false, round: 1, inputMode: 'delta', baseChips: {}, history: [], topUps: {}, extras: {}, offlineChips: {}, tempInputs: {}, pokerCounts: {} };
             init();
             showToast('已結束牌局，系統已重置', 'info');
         }
